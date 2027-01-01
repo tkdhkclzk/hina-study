@@ -1353,227 +1353,227 @@ const QUESTIONS = {
   {
    "id": "ko-sss01",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「혜량」의 뜻은 무엇일까요?",
-   "speak": "혜량",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「부족한 점을 너그러이 ____해 주시면 다음에는 같은 실수를 반복하지 않겠습니다.」",
+   "speak": "부족한 점을 너그러이 혜량해 주시면 다음에는 같은 실수를 반복하지 않겠습니다.",
    "choices": [
-    "헤아려 살펴봄",
-    "근본 원인을 찾아 없앰",
-    "자기에게 유리하게 해석함",
-    "한눈에 환히 알 수 있음"
+    "혜량",
+    "발본색원",
+    "아전인수",
+    "일목요연"
    ],
-   "answer": "헤아려 살펴봄",
-   "explain": "「혜량」은(는) ‘헤아려 살펴봄’라는 뜻이에요."
+   "answer": "혜량",
+   "explain": "정답은 「혜량」예요. ‘헤아려 살펴봄’라는 뜻이에요."
   },
   {
    "id": "ko-sss02",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「고식적」의 뜻은 무엇일까요?",
-   "speak": "고식적",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「근본 대책 없이 예산만 임시로 메우는 ____ 처방으로는 문제를 해결할 수 없다.」",
+   "speak": "근본 대책 없이 예산만 임시로 메우는 고식적 처방으로는 문제를 해결할 수 없다.",
    "choices": [
-    "자기 행동에 자기가 얽매임",
-    "임시방편으로 버티는",
-    "변화를 모르고 낡은 것만 고집함",
-    "이치에 맞지 않게 억지로 끌어붙임"
+    "자승자박",
+    "고식적",
+    "각주구검",
+    "견강부회"
    ],
-   "answer": "임시방편으로 버티는",
-   "explain": "「고식적」은(는) ‘임시방편으로 버티는’라는 뜻이에요."
+   "answer": "고식적",
+   "explain": "정답은 「고식적」예요. ‘임시방편으로 버티는’라는 뜻이에요."
   },
   {
    "id": "ko-sss03",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「천착」의 뜻은 무엇일까요?",
-   "speak": "천착",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「그는 한 가지 주제에 수십 년간 ____하여 마침내 새로운 사실을 밝혀냈다.」",
+   "speak": "그는 한 가지 주제에 수십 년간 천착하여 마침내 새로운 사실을 밝혀냈다.",
    "choices": [
-    "잘못한 사람이 도리어 화를 냄",
-    "남의 잘못에서 배우는 교훈",
-    "깊이 파고들어 연구함",
-    "불가능한 일을 하려 함"
+    "적반하장",
+    "타산지석",
+    "천착",
+    "연목구어"
    ],
-   "answer": "깊이 파고들어 연구함",
-   "explain": "「천착」은(는) ‘깊이 파고들어 연구함’라는 뜻이에요."
+   "answer": "천착",
+   "explain": "정답은 「천착」예요. ‘깊이 파고들어 연구함’라는 뜻이에요."
   },
   {
    "id": "ko-sss04",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「발본색원」의 뜻은 무엇일까요?",
-   "speak": "발본색원",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「비리를 뿌리째 없애려면 관련 제도를 ____해야 한다.」",
+   "speak": "비리를 뿌리째 없애려면 관련 제도를 발본색원해야 한다.",
    "choices": [
-    "겉과 속이 다름",
-    "갈피를 잡을 수 없음",
-    "재앙이 오히려 복이 됨",
-    "근본 원인을 찾아 없앰"
+    "표리부동",
+    "오리무중",
+    "전화위복",
+    "발본색원"
    ],
-   "answer": "근본 원인을 찾아 없앰",
-   "explain": "「발본색원」은(는) ‘근본 원인을 찾아 없앰’라는 뜻이에요."
+   "answer": "발본색원",
+   "explain": "정답은 「발본색원」예요. ‘근본 원인을 찾아 없앰’라는 뜻이에요."
   },
   {
    "id": "ko-sss05",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「각주구검」의 뜻은 무엇일까요?",
-   "speak": "각주구검",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「시대가 바뀌었는데도 옛 방식만 고집하는 것은 ____와 다름없다.」",
+   "speak": "시대가 바뀌었는데도 옛 방식만 고집하는 것은 각주구검와 다름없다.",
    "choices": [
-    "변화를 모르고 낡은 것만 고집함",
-    "자기에게 유리하게 해석함",
-    "한눈에 환히 알 수 있음",
-    "헤아려 살펴봄"
+    "각주구검",
+    "아전인수",
+    "일목요연",
+    "혜량"
    ],
-   "answer": "변화를 모르고 낡은 것만 고집함",
-   "explain": "「각주구검」은(는) ‘변화를 모르고 낡은 것만 고집함’라는 뜻이에요."
+   "answer": "각주구검",
+   "explain": "정답은 「각주구검」예요. ‘변화를 모르고 낡은 것만 고집함’라는 뜻이에요."
   },
   {
    "id": "ko-sss06",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「연목구어」의 뜻은 무엇일까요?",
-   "speak": "연목구어",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「준비도 없이 우승을 기대하는 것은 ____와 같다.」",
+   "speak": "준비도 없이 우승을 기대하는 것은 연목구어와 같다.",
    "choices": [
-    "임시방편으로 버티는",
-    "불가능한 일을 하려 함",
-    "이치에 맞지 않게 억지로 끌어붙임",
-    "자기 행동에 자기가 얽매임"
+    "고식적",
+    "연목구어",
+    "견강부회",
+    "자승자박"
    ],
-   "answer": "불가능한 일을 하려 함",
-   "explain": "「연목구어」은(는) ‘불가능한 일을 하려 함’라는 뜻이에요."
+   "answer": "연목구어",
+   "explain": "정답은 「연목구어」예요. ‘불가능한 일을 하려 함’라는 뜻이에요."
   },
   {
    "id": "ko-sss07",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「표리부동」의 뜻은 무엇일까요?",
-   "speak": "표리부동",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「앞에서는 찬성하고 뒤에서는 반대하는 그의 ____한 태도에 모두가 실망했다.」",
+   "speak": "앞에서는 찬성하고 뒤에서는 반대하는 그의 표리부동한 태도에 모두가 실망했다.",
    "choices": [
-    "남의 잘못에서 배우는 교훈",
-    "깊이 파고들어 연구함",
-    "겉과 속이 다름",
-    "잘못한 사람이 도리어 화를 냄"
+    "타산지석",
+    "천착",
+    "표리부동",
+    "적반하장"
    ],
-   "answer": "겉과 속이 다름",
-   "explain": "「표리부동」은(는) ‘겉과 속이 다름’라는 뜻이에요."
+   "answer": "표리부동",
+   "explain": "정답은 「표리부동」예요. ‘겉과 속이 다름’라는 뜻이에요."
   },
   {
    "id": "ko-sss08",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「아전인수」의 뜻은 무엇일까요?",
-   "speak": "아전인수",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「그는 모든 규정을 자기에게 유리하게만 해석하는 ____식 주장을 폈다.」",
+   "speak": "그는 모든 규정을 자기에게 유리하게만 해석하는 아전인수식 주장을 폈다.",
    "choices": [
-    "갈피를 잡을 수 없음",
-    "재앙이 오히려 복이 됨",
-    "근본 원인을 찾아 없앰",
-    "자기에게 유리하게 해석함"
+    "오리무중",
+    "전화위복",
+    "발본색원",
+    "아전인수"
    ],
-   "answer": "자기에게 유리하게 해석함",
-   "explain": "「아전인수」은(는) ‘자기에게 유리하게 해석함’라는 뜻이에요."
+   "answer": "아전인수",
+   "explain": "정답은 「아전인수」예요. ‘자기에게 유리하게 해석함’라는 뜻이에요."
   },
   {
    "id": "ko-sss09",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「견강부회」의 뜻은 무엇일까요?",
-   "speak": "견강부회",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「근거 없는 소문을 억지로 사건과 연결하는 ____를 경계해야 한다.」",
+   "speak": "근거 없는 소문을 억지로 사건과 연결하는 견강부회를 경계해야 한다.",
    "choices": [
-    "이치에 맞지 않게 억지로 끌어붙임",
-    "한눈에 환히 알 수 있음",
-    "헤아려 살펴봄",
-    "변화를 모르고 낡은 것만 고집함"
+    "견강부회",
+    "일목요연",
+    "혜량",
+    "각주구검"
    ],
-   "answer": "이치에 맞지 않게 억지로 끌어붙임",
-   "explain": "「견강부회」은(는) ‘이치에 맞지 않게 억지로 끌어붙임’라는 뜻이에요."
+   "answer": "견강부회",
+   "explain": "정답은 「견강부회」예요. ‘이치에 맞지 않게 억지로 끌어붙임’라는 뜻이에요."
   },
   {
    "id": "ko-sss10",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「적반하장」의 뜻은 무엇일까요?",
-   "speak": "적반하장",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「잘못을 지적받자 오히려 화를 내는 ____ 같은 태도를 보였다.」",
+   "speak": "잘못을 지적받자 오히려 화를 내는 적반하장 같은 태도를 보였다.",
    "choices": [
-    "불가능한 일을 하려 함",
-    "잘못한 사람이 도리어 화를 냄",
-    "자기 행동에 자기가 얽매임",
-    "임시방편으로 버티는"
+    "연목구어",
+    "적반하장",
+    "자승자박",
+    "고식적"
    ],
-   "answer": "잘못한 사람이 도리어 화를 냄",
-   "explain": "「적반하장」은(는) ‘잘못한 사람이 도리어 화를 냄’라는 뜻이에요."
+   "answer": "적반하장",
+   "explain": "정답은 「적반하장」예요. ‘잘못한 사람이 도리어 화를 냄’라는 뜻이에요."
   },
   {
    "id": "ko-sss11",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「오리무중」의 뜻은 무엇일까요?",
-   "speak": "오리무중",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「단서가 전혀 없어 사건의 진상은 ____에 빠졌다.」",
+   "speak": "단서가 전혀 없어 사건의 진상은 오리무중에 빠졌다.",
    "choices": [
-    "깊이 파고들어 연구함",
-    "겉과 속이 다름",
-    "갈피를 잡을 수 없음",
-    "남의 잘못에서 배우는 교훈"
+    "천착",
+    "표리부동",
+    "오리무중",
+    "타산지석"
    ],
-   "answer": "갈피를 잡을 수 없음",
-   "explain": "「오리무중」은(는) ‘갈피를 잡을 수 없음’라는 뜻이에요."
+   "answer": "오리무중",
+   "explain": "정답은 「오리무중」예요. ‘갈피를 잡을 수 없음’라는 뜻이에요."
   },
   {
    "id": "ko-sss12",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「일목요연」의 뜻은 무엇일까요?",
-   "speak": "일목요연",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「복잡한 자료를 표 하나로 정리하자 내용이 ____하게 드러났다.」",
+   "speak": "복잡한 자료를 표 하나로 정리하자 내용이 일목요연하게 드러났다.",
    "choices": [
-    "재앙이 오히려 복이 됨",
-    "근본 원인을 찾아 없앰",
-    "자기에게 유리하게 해석함",
-    "한눈에 환히 알 수 있음"
+    "전화위복",
+    "발본색원",
+    "아전인수",
+    "일목요연"
    ],
-   "answer": "한눈에 환히 알 수 있음",
-   "explain": "「일목요연」은(는) ‘한눈에 환히 알 수 있음’라는 뜻이에요."
+   "answer": "일목요연",
+   "explain": "정답은 「일목요연」예요. ‘한눈에 환히 알 수 있음’라는 뜻이에요."
   },
   {
    "id": "ko-sss13",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「자승자박」의 뜻은 무엇일까요?",
-   "speak": "자승자박",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「거짓말을 감추려다 또 다른 거짓말에 얽매이는 ____에 빠졌다.」",
+   "speak": "거짓말을 감추려다 또 다른 거짓말에 얽매이는 자승자박에 빠졌다.",
    "choices": [
-    "자기 행동에 자기가 얽매임",
-    "헤아려 살펴봄",
-    "변화를 모르고 낡은 것만 고집함",
-    "이치에 맞지 않게 억지로 끌어붙임"
+    "자승자박",
+    "혜량",
+    "각주구검",
+    "견강부회"
    ],
-   "answer": "자기 행동에 자기가 얽매임",
-   "explain": "「자승자박」은(는) ‘자기 행동에 자기가 얽매임’라는 뜻이에요."
+   "answer": "자승자박",
+   "explain": "정답은 「자승자박」예요. ‘자기 행동에 자기가 얽매임’라는 뜻이에요."
   },
   {
    "id": "ko-sss14",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「타산지석」의 뜻은 무엇일까요?",
-   "speak": "타산지석",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「남의 실패를 ____로 삼아 같은 실수를 피해야 한다.」",
+   "speak": "남의 실패를 타산지석로 삼아 같은 실수를 피해야 한다.",
    "choices": [
-    "잘못한 사람이 도리어 화를 냄",
-    "남의 잘못에서 배우는 교훈",
-    "임시방편으로 버티는",
-    "불가능한 일을 하려 함"
+    "적반하장",
+    "타산지석",
+    "고식적",
+    "연목구어"
    ],
-   "answer": "남의 잘못에서 배우는 교훈",
-   "explain": "「타산지석」은(는) ‘남의 잘못에서 배우는 교훈’라는 뜻이에요."
+   "answer": "타산지석",
+   "explain": "정답은 「타산지석」예요. ‘남의 잘못에서 배우는 교훈’라는 뜻이에요."
   },
   {
    "id": "ko-sss15",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「전화위복」의 뜻은 무엇일까요?",
-   "speak": "전화위복",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「부상으로 쉬는 동안 새로운 기술을 익혔으니 오히려 ____가 되었다.」",
+   "speak": "부상으로 쉬는 동안 새로운 기술을 익혔으니 오히려 전화위복가 되었다.",
    "choices": [
-    "겉과 속이 다름",
-    "갈피를 잡을 수 없음",
-    "재앙이 오히려 복이 됨",
-    "깊이 파고들어 연구함"
+    "표리부동",
+    "오리무중",
+    "전화위복",
+    "천착"
    ],
-   "answer": "재앙이 오히려 복이 됨",
-   "explain": "「전화위복」은(는) ‘재앙이 오히려 복이 됨’라는 뜻이에요."
+   "answer": "전화위복",
+   "explain": "정답은 「전화위복」예요. ‘재앙이 오히려 복이 됨’라는 뜻이에요."
   }
  ],
  "en": [
@@ -2930,227 +2930,227 @@ const QUESTIONS = {
   {
    "id": "en-sss01",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「meticulous」의 뜻은 무엇일까요?",
-   "speak": "meticulous",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「She checked every figure three times; her ____ attention to detail prevented even a minor error from slipping through.」",
+   "speak": "She checked every figure three times; her meticulous attention to detail prevented even a minor error from slipping through.",
    "choices": [
-    "꼼꼼한",
-    "면밀히 살피다",
-    "약화시키다",
-    "함의"
+    "meticulous",
+    "scrutinize",
+    "undermine",
+    "implication"
    ],
-   "answer": "꼼꼼한",
-   "explain": "「meticulous」은(는) ‘꼼꼼한’라는 뜻이에요."
+   "answer": "meticulous",
+   "explain": "정답은 「meticulous」예요. ‘꼼꼼한’라는 뜻이에요."
   },
   {
    "id": "en-sss02",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「ephemeral」의 뜻은 무엇일까요?",
-   "speak": "ephemeral",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「Fame built on a viral moment proved ____, vanishing as quickly as it had appeared.」",
+   "speak": "Fame built on a viral moment proved ephemeral, vanishing as quickly as it had appeared.",
    "choices": [
-    "역설",
-    "덧없는",
-    "솔직한",
-    "임의적인"
+    "paradox",
+    "ephemeral",
+    "candid",
+    "arbitrary"
    ],
-   "answer": "덧없는",
-   "explain": "「ephemeral」은(는) ‘덧없는’라는 뜻이에요."
+   "answer": "ephemeral",
+   "explain": "정답은 「ephemeral」예요. ‘덧없는’라는 뜻이에요."
   },
   {
    "id": "en-sss03",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「resilient」의 뜻은 무엇일까요?",
-   "speak": "resilient",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「Despite repeated setbacks, the ____ team adapted, recovered, and ultimately prevailed.」",
+   "speak": "Despite repeated setbacks, the resilient team adapted, recovered, and ultimately prevailed.",
    "choices": [
-    "모순",
-    "미묘한 차이",
-    "회복력 있는",
-    "완화하다"
+    "contradiction",
+    "nuance",
+    "resilient",
+    "mitigate"
    ],
-   "answer": "회복력 있는",
-   "explain": "「resilient」은(는) ‘회복력 있는’라는 뜻이에요."
+   "answer": "resilient",
+   "explain": "정답은 「resilient」예요. ‘회복력 있는’라는 뜻이에요."
   },
   {
    "id": "en-sss04",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「scrutinize」의 뜻은 무엇일까요?",
-   "speak": "scrutinize",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「Before approving the contract, the lawyers will ____ every clause for hidden obligations.」",
+   "speak": "Before approving the contract, the lawyers will scrutinize every clause for hidden obligations.",
    "choices": [
-    "그럴듯한",
-    "전제",
-    "철저한",
-    "면밀히 살피다"
+    "plausible",
+    "premise",
+    "thorough",
+    "scrutinize"
    ],
-   "answer": "면밀히 살피다",
-   "explain": "「scrutinize」은(는) ‘면밀히 살피다’라는 뜻이에요."
+   "answer": "scrutinize",
+   "explain": "정답은 「scrutinize」예요. ‘면밀히 살피다’라는 뜻이에요."
   },
   {
    "id": "en-sss05",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「candid」의 뜻은 무엇일까요?",
-   "speak": "candid",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「In a ____ assessment, she admitted that the strategy had failed despite its initial promise.」",
+   "speak": "In a candid assessment, she admitted that the strategy had failed despite its initial promise.",
    "choices": [
-    "솔직한",
-    "약화시키다",
-    "함의",
-    "꼼꼼한"
+    "candid",
+    "undermine",
+    "implication",
+    "meticulous"
    ],
-   "answer": "솔직한",
-   "explain": "「candid」은(는) ‘솔직한’라는 뜻이에요."
+   "answer": "candid",
+   "explain": "정답은 「candid」예요. ‘솔직한’라는 뜻이에요."
   },
   {
    "id": "en-sss06",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「mitigate」의 뜻은 무엇일까요?",
-   "speak": "mitigate",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「Planting trees along the river can ____ the impact of flooding during heavy rain.」",
+   "speak": "Planting trees along the river can mitigate the impact of flooding during heavy rain.",
    "choices": [
-    "덧없는",
-    "완화하다",
-    "임의적인",
-    "역설"
+    "ephemeral",
+    "mitigate",
+    "arbitrary",
+    "paradox"
    ],
-   "answer": "완화하다",
-   "explain": "「mitigate」은(는) ‘완화하다’라는 뜻이에요."
+   "answer": "mitigate",
+   "explain": "정답은 「mitigate」예요. ‘완화하다’라는 뜻이에요."
   },
   {
    "id": "en-sss07",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「plausible」의 뜻은 무엇일까요?",
-   "speak": "plausible",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「His explanation sounded ____, yet none of the evidence actually supported it.」",
+   "speak": "His explanation sounded plausible, yet none of the evidence actually supported it.",
    "choices": [
-    "미묘한 차이",
-    "회복력 있는",
-    "그럴듯한",
-    "모순"
+    "nuance",
+    "resilient",
+    "plausible",
+    "contradiction"
    ],
-   "answer": "그럴듯한",
-   "explain": "「plausible」은(는) ‘그럴듯한’라는 뜻이에요."
+   "answer": "plausible",
+   "explain": "정답은 「plausible」예요. ‘그럴듯한’라는 뜻이에요."
   },
   {
    "id": "en-sss08",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「undermine」의 뜻은 무엇일까요?",
-   "speak": "undermine",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「Constant public criticism may ____ confidence in the institution.」",
+   "speak": "Constant public criticism may undermine confidence in the institution.",
    "choices": [
-    "전제",
-    "철저한",
-    "면밀히 살피다",
-    "약화시키다"
+    "premise",
+    "thorough",
+    "scrutinize",
+    "undermine"
    ],
-   "answer": "약화시키다",
-   "explain": "「undermine」은(는) ‘약화시키다’라는 뜻이에요."
+   "answer": "undermine",
+   "explain": "정답은 「undermine」예요. ‘약화시키다’라는 뜻이에요."
   },
   {
    "id": "en-sss09",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「arbitrary」의 뜻은 무엇일까요?",
-   "speak": "arbitrary",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「The deadline seemed ____, chosen without any clear rule or justification.」",
+   "speak": "The deadline seemed arbitrary, chosen without any clear rule or justification.",
    "choices": [
-    "임의적인",
-    "함의",
-    "꼼꼼한",
-    "솔직한"
+    "arbitrary",
+    "implication",
+    "meticulous",
+    "candid"
    ],
-   "answer": "임의적인",
-   "explain": "「arbitrary」은(는) ‘임의적인’라는 뜻이에요."
+   "answer": "arbitrary",
+   "explain": "정답은 「arbitrary」예요. ‘임의적인’라는 뜻이에요."
   },
   {
    "id": "en-sss10",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「contradiction」의 뜻은 무엇일까요?",
-   "speak": "contradiction",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「Claiming to support free speech while silencing critics is a clear ____.」",
+   "speak": "Claiming to support free speech while silencing critics is a clear contradiction.",
    "choices": [
-    "완화하다",
-    "모순",
-    "역설",
-    "덧없는"
+    "mitigate",
+    "contradiction",
+    "paradox",
+    "ephemeral"
    ],
-   "answer": "모순",
-   "explain": "「contradiction」은(는) ‘모순’라는 뜻이에요."
+   "answer": "contradiction",
+   "explain": "정답은 「contradiction」예요. ‘모순’라는 뜻이에요."
   },
   {
    "id": "en-sss11",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「premise」의 뜻은 무엇일까요?",
-   "speak": "premise",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「The argument rests on the ____ that economic growth automatically reduces inequality.」",
+   "speak": "The argument rests on the premise that economic growth automatically reduces inequality.",
    "choices": [
-    "회복력 있는",
-    "그럴듯한",
-    "전제",
-    "미묘한 차이"
+    "resilient",
+    "plausible",
+    "premise",
+    "nuance"
    ],
-   "answer": "전제",
-   "explain": "「premise」은(는) ‘전제’라는 뜻이에요."
+   "answer": "premise",
+   "explain": "정답은 「premise」예요. ‘전제’라는 뜻이에요."
   },
   {
    "id": "en-sss12",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「implication」의 뜻은 무엇일까요?",
-   "speak": "implication",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「His silence carried an ____ that he disagreed, even though he said nothing directly.」",
+   "speak": "His silence carried an implication that he disagreed, even though he said nothing directly.",
    "choices": [
-    "철저한",
-    "면밀히 살피다",
-    "약화시키다",
-    "함의"
+    "thorough",
+    "scrutinize",
+    "undermine",
+    "implication"
    ],
-   "answer": "함의",
-   "explain": "「implication」은(는) ‘함의’라는 뜻이에요."
+   "answer": "implication",
+   "explain": "정답은 「implication」예요. ‘함의’라는 뜻이에요."
   },
   {
    "id": "en-sss13",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「paradox」의 뜻은 무엇일까요?",
-   "speak": "paradox",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「It is a ____ that the more choices we have, the less satisfied we often feel.」",
+   "speak": "It is a paradox that the more choices we have, the less satisfied we often feel.",
    "choices": [
-    "역설",
-    "꼼꼼한",
-    "솔직한",
-    "임의적인"
+    "paradox",
+    "meticulous",
+    "candid",
+    "arbitrary"
    ],
-   "answer": "역설",
-   "explain": "「paradox」은(는) ‘역설’라는 뜻이에요."
+   "answer": "paradox",
+   "explain": "정답은 「paradox」예요. ‘역설’라는 뜻이에요."
   },
   {
    "id": "en-sss14",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「nuance」의 뜻은 무엇일까요?",
-   "speak": "nuance",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「A skilled translator must preserve every ____ of tone and meaning.」",
+   "speak": "A skilled translator must preserve every nuance of tone and meaning.",
    "choices": [
-    "모순",
-    "미묘한 차이",
-    "덧없는",
-    "완화하다"
+    "contradiction",
+    "nuance",
+    "ephemeral",
+    "mitigate"
    ],
-   "answer": "미묘한 차이",
-   "explain": "「nuance」은(는) ‘미묘한 차이’라는 뜻이에요."
+   "answer": "nuance",
+   "explain": "정답은 「nuance」예요. ‘미묘한 차이’라는 뜻이에요."
   },
   {
    "id": "en-sss15",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「thorough」의 뜻은 무엇일까요?",
-   "speak": "thorough",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「The committee conducted a ____ investigation, leaving no relevant document unexamined.」",
+   "speak": "The committee conducted a thorough investigation, leaving no relevant document unexamined.",
    "choices": [
-    "그럴듯한",
-    "전제",
-    "철저한",
-    "회복력 있는"
+    "plausible",
+    "premise",
+    "thorough",
+    "resilient"
    ],
-   "answer": "철저한",
-   "explain": "「thorough」은(는) ‘철저한’라는 뜻이에요."
+   "answer": "thorough",
+   "explain": "정답은 「thorough」예요. ‘철저한’라는 뜻이에요."
   }
  ],
  "ja": [
@@ -4507,227 +4507,227 @@ const QUESTIONS = {
   {
    "id": "ja-sss01",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「綿密な」의 뜻은 무엇일까요?",
-   "speak": "綿密な",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「彼女は数字を三度確認するほど____性格で、小さな誤りも見逃さなかった。」",
+   "speak": "彼女は数字を三度確認するほど綿密な性格で、小さな誤りも見逃さなかった。",
    "choices": [
-    "꼼꼼한",
-    "면밀히 살피다",
-    "약화시키다",
-    "함의"
+    "綿密な",
+    "精査する",
+    "損なう",
+    "含意"
    ],
-   "answer": "꼼꼼한",
-   "explain": "「綿密な」은(는) ‘꼼꼼한’라는 뜻이에요."
+   "answer": "綿密な",
+   "explain": "정답은 「綿密な」예요. ‘꼼꼼한’라는 뜻이에요."
   },
   {
    "id": "ja-sss02",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「儚い」의 뜻은 무엇일까요?",
-   "speak": "儚い",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「一瞬の流行で得た名声は____もので、現れたときと同じくらい早く消えた。」",
+   "speak": "一瞬の流行で得た名声は儚いもので、現れたときと同じくらい早く消えた。",
    "choices": [
-    "역설",
-    "덧없는",
-    "솔직한",
-    "임의적인"
+    "逆説",
+    "儚い",
+    "率直な",
+    "任意の"
    ],
-   "answer": "덧없는",
-   "explain": "「儚い」은(는) ‘덧없는’라는 뜻이에요."
+   "answer": "儚い",
+   "explain": "정답은 「儚い」예요. ‘덧없는’라는 뜻이에요."
   },
   {
    "id": "ja-sss03",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「回復力のある」의 뜻은 무엇일까요?",
-   "speak": "回復力のある",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「何度も挫折しながら適応し立ち直ったそのチームは、____集団だった。」",
+   "speak": "何度も挫折しながら適応し立ち直ったそのチームは、回復力のある集団だった。",
    "choices": [
-    "모순",
-    "미묘한 차이",
-    "회복력 있는",
-    "완화하다"
+    "矛盾",
+    "ニュアンス",
+    "回復力のある",
+    "緩和する"
    ],
-   "answer": "회복력 있는",
-   "explain": "「回復力のある」은(는) ‘회복력 있는’라는 뜻이에요."
+   "answer": "回復力のある",
+   "explain": "정답은 「回復力のある」예요. ‘회복력 있는’라는 뜻이에요."
   },
   {
    "id": "ja-sss04",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「精査する」의 뜻은 무엇일까요?",
-   "speak": "精査する",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「契約を承認する前に、弁護士はすべての条項を____つもりだ。」",
+   "speak": "契約を承認する前に、弁護士はすべての条項を精査するつもりだ。",
    "choices": [
-    "그럴듯한",
-    "전제",
-    "철저한",
-    "면밀히 살피다"
+    "もっともらしい",
+    "前提",
+    "徹底した",
+    "精査する"
    ],
-   "answer": "면밀히 살피다",
-   "explain": "「精査する」은(는) ‘면밀히 살피다’라는 뜻이에요."
+   "answer": "精査する",
+   "explain": "정답은 「精査する」예요. ‘면밀히 살피다’라는 뜻이에요."
   },
   {
    "id": "ja-sss05",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「率直な」의 뜻은 무엇일까요?",
-   "speak": "率直な",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「彼女は____評価の中で、その戦略が失敗したと認めた。」",
+   "speak": "彼女は率直な評価の中で、その戦略が失敗したと認めた。",
    "choices": [
-    "솔직한",
-    "약화시키다",
-    "함의",
-    "꼼꼼한"
+    "率直な",
+    "損なう",
+    "含意",
+    "綿密な"
    ],
-   "answer": "솔직한",
-   "explain": "「率直な」은(는) ‘솔직한’라는 뜻이에요."
+   "answer": "率直な",
+   "explain": "정답은 「率直な」예요. ‘솔직한’라는 뜻이에요."
   },
   {
    "id": "ja-sss06",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「緩和する」의 뜻은 무엇일까요?",
-   "speak": "緩和する",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「川沿いに木を植えることで、大雨時の洪水の影響を____ことができる。」",
+   "speak": "川沿いに木を植えることで、大雨時の洪水の影響を緩和することができる。",
    "choices": [
-    "덧없는",
-    "완화하다",
-    "임의적인",
-    "역설"
+    "儚い",
+    "緩和する",
+    "任意の",
+    "逆説"
    ],
-   "answer": "완화하다",
-   "explain": "「緩和する」은(는) ‘완화하다’라는 뜻이에요."
+   "answer": "緩和する",
+   "explain": "정답은 「緩和する」예요. ‘완화하다’라는 뜻이에요."
   },
   {
    "id": "ja-sss07",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「もっともらしい」의 뜻은 무엇일까요?",
-   "speak": "もっともらしい",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「彼の説明は____ものだったが、証拠はどれもそれを裏付けていなかった。」",
+   "speak": "彼の説明はもっともらしいものだったが、証拠はどれもそれを裏付けていなかった。",
    "choices": [
-    "미묘한 차이",
-    "회복력 있는",
-    "그럴듯한",
-    "모순"
+    "ニュアンス",
+    "回復力のある",
+    "もっともらしい",
+    "矛盾"
    ],
-   "answer": "그럴듯한",
-   "explain": "「もっともらしい」은(는) ‘그럴듯한’라는 뜻이에요."
+   "answer": "もっともらしい",
+   "explain": "정답은 「もっともらしい」예요. ‘그럴듯한’라는 뜻이에요."
   },
   {
    "id": "ja-sss08",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「損なう」의 뜻은 무엇일까요?",
-   "speak": "損なう",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「絶え間ない公の批判は、制度への信頼を____おそれがある。」",
+   "speak": "絶え間ない公の批判は、制度への信頼を損なうおそれがある。",
    "choices": [
-    "전제",
-    "철저한",
-    "면밀히 살피다",
-    "약화시키다"
+    "前提",
+    "徹底した",
+    "精査する",
+    "損なう"
    ],
-   "answer": "약화시키다",
-   "explain": "「損なう」은(는) ‘약화시키다’라는 뜻이에요."
+   "answer": "損なう",
+   "explain": "정답은 「損なう」예요. ‘약화시키다’라는 뜻이에요."
   },
   {
    "id": "ja-sss09",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「任意の」의 뜻은 무엇일까요?",
-   "speak": "任意の",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「その締め切りは明確な基準もなく決められた____ものに思えた。」",
+   "speak": "その締め切りは明確な基準もなく決められた任意のものに思えた。",
    "choices": [
-    "임의적인",
-    "함의",
-    "꼼꼼한",
-    "솔직한"
+    "任意の",
+    "含意",
+    "綿密な",
+    "率直な"
    ],
-   "answer": "임의적인",
-   "explain": "「任意の」은(는) ‘임의적인’라는 뜻이에요."
+   "answer": "任意の",
+   "explain": "정답은 「任意の」예요. ‘임의적인’라는 뜻이에요."
   },
   {
    "id": "ja-sss10",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「矛盾」의 뜻은 무엇일까요?",
-   "speak": "矛盾",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「言論の自由を支持すると言いながら批判者を黙らせるのは、明らかな____だ。」",
+   "speak": "言論の自由を支持すると言いながら批判者を黙らせるのは、明らかな矛盾だ。",
    "choices": [
-    "완화하다",
-    "모순",
-    "역설",
-    "덧없는"
+    "緩和する",
+    "矛盾",
+    "逆説",
+    "儚い"
    ],
-   "answer": "모순",
-   "explain": "「矛盾」은(는) ‘모순’라는 뜻이에요."
+   "answer": "矛盾",
+   "explain": "정답은 「矛盾」예요. ‘모순’라는 뜻이에요."
   },
   {
    "id": "ja-sss11",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「前提」의 뜻은 무엇일까요?",
-   "speak": "前提",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「その議論は、経済成長が自動的に格差を縮めるという____に立っている。」",
+   "speak": "その議論は、経済成長が自動的に格差を縮めるという前提に立っている。",
    "choices": [
-    "회복력 있는",
-    "그럴듯한",
-    "전제",
-    "미묘한 차이"
+    "回復力のある",
+    "もっともらしい",
+    "前提",
+    "ニュアンス"
    ],
-   "answer": "전제",
-   "explain": "「前提」은(는) ‘전제’라는 뜻이에요."
+   "answer": "前提",
+   "explain": "정답은 「前提」예요. ‘전제’라는 뜻이에요."
   },
   {
    "id": "ja-sss12",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「含意」의 뜻은 무엇일까요?",
-   "speak": "含意",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「彼の沈黙には、直接言わなくても反対しているという____があった。」",
+   "speak": "彼の沈黙には、直接言わなくても反対しているという含意があった。",
    "choices": [
-    "철저한",
-    "면밀히 살피다",
-    "약화시키다",
-    "함의"
+    "徹底した",
+    "精査する",
+    "損なう",
+    "含意"
    ],
-   "answer": "함의",
-   "explain": "「含意」은(는) ‘함의’라는 뜻이에요."
+   "answer": "含意",
+   "explain": "정답은 「含意」예요. ‘함의’라는 뜻이에요."
   },
   {
    "id": "ja-sss13",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「逆説」의 뜻은 무엇일까요?",
-   "speak": "逆説",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「選択肢が増えるほど満足度が下がることがあるのは、一つの____だ。」",
+   "speak": "選択肢が増えるほど満足度が下がることがあるのは、一つの逆説だ。",
    "choices": [
-    "역설",
-    "꼼꼼한",
-    "솔직한",
-    "임의적인"
+    "逆説",
+    "綿密な",
+    "率直な",
+    "任意の"
    ],
-   "answer": "역설",
-   "explain": "「逆説」은(는) ‘역설’라는 뜻이에요."
+   "answer": "逆説",
+   "explain": "정답은 「逆説」예요. ‘역설’라는 뜻이에요."
   },
   {
    "id": "ja-sss14",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「ニュアンス」의 뜻은 무엇일까요?",
-   "speak": "ニュアンス",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「熟練した翻訳者は、語調と意味のあらゆる____を保たなければならない。」",
+   "speak": "熟練した翻訳者は、語調と意味のあらゆるニュアンスを保たなければならない。",
    "choices": [
-    "모순",
-    "미묘한 차이",
-    "덧없는",
-    "완화하다"
+    "矛盾",
+    "ニュアンス",
+    "儚い",
+    "緩和する"
    ],
-   "answer": "미묘한 차이",
-   "explain": "「ニュアンス」은(는) ‘미묘한 차이’라는 뜻이에요."
+   "answer": "ニュアンス",
+   "explain": "정답은 「ニュアンス」예요. ‘미묘한 차이’라는 뜻이에요."
   },
   {
    "id": "ja-sss15",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「徹底した」의 뜻은 무엇일까요?",
-   "speak": "徹底した",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「委員会は関連文書を一つも残さず調べる____調査を行った。」",
+   "speak": "委員会は関連文書を一つも残さず調べる徹底した調査を行った。",
    "choices": [
-    "그럴듯한",
-    "전제",
-    "철저한",
-    "회복력 있는"
+    "もっともらしい",
+    "前提",
+    "徹底した",
+    "回復力のある"
    ],
-   "answer": "철저한",
-   "explain": "「徹底した」은(는) ‘철저한’라는 뜻이에요."
+   "answer": "徹底した",
+   "explain": "정답은 「徹底した」예요. ‘철저한’라는 뜻이에요."
   }
  ],
  "zh": [
@@ -6084,227 +6084,227 @@ const QUESTIONS = {
   {
    "id": "zh-sss01",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「细致的」의 뜻은 무엇일까요?",
-   "speak": "细致的",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「她把每个数字核对了三遍，____态度使她没有放过任何小错误。」",
+   "speak": "她把每个数字核对了三遍，细致的态度使她没有放过任何小错误。",
    "choices": [
-    "꼼꼼한",
-    "면밀히 살피다",
-    "약화시키다",
-    "함의"
+    "细致的",
+    "仔细审查",
+    "削弱",
+    "含义"
    ],
-   "answer": "꼼꼼한",
-   "explain": "「细致的」은(는) ‘꼼꼼한’라는 뜻이에요."
+   "answer": "细致的",
+   "explain": "정답은 「细致的」예요. ‘꼼꼼한’라는 뜻이에요."
   },
   {
    "id": "zh-sss02",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「短暂的」의 뜻은 무엇일까요?",
-   "speak": "短暂的",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「靠一时走红获得的名声是____，出现得快，消失得也快。」",
+   "speak": "靠一时走红获得的名声是短暂的，出现得快，消失得也快。",
    "choices": [
-    "역설",
-    "덧없는",
-    "솔직한",
-    "임의적인"
+    "悖论",
+    "短暂的",
+    "坦率的",
+    "任意的"
    ],
-   "answer": "덧없는",
-   "explain": "「短暂的」은(는) ‘덧없는’라는 뜻이에요."
+   "answer": "短暂的",
+   "explain": "정답은 「短暂的」예요. ‘덧없는’라는 뜻이에요."
   },
   {
    "id": "zh-sss03",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「有韧性的」의 뜻은 무엇일까요?",
-   "speak": "有韧性的",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「尽管屡遭挫折，这支____团队仍能适应、恢复并最终获胜。」",
+   "speak": "尽管屡遭挫折，这支有韧性的团队仍能适应、恢复并最终获胜。",
    "choices": [
-    "모순",
-    "미묘한 차이",
-    "회복력 있는",
-    "완화하다"
+    "矛盾",
+    "细微差别",
+    "有韧性的",
+    "缓解"
    ],
-   "answer": "회복력 있는",
-   "explain": "「有韧性的」은(는) ‘회복력 있는’라는 뜻이에요."
+   "answer": "有韧性的",
+   "explain": "정답은 「有韧性的」예요. ‘회복력 있는’라는 뜻이에요."
   },
   {
    "id": "zh-sss04",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「仔细审查」의 뜻은 무엇일까요?",
-   "speak": "仔细审查",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「在批准合同之前，律师会____每一个条款，查找隐藏的义务。」",
+   "speak": "在批准合同之前，律师会仔细审查每一个条款，查找隐藏的义务。",
    "choices": [
-    "그럴듯한",
-    "전제",
-    "철저한",
-    "면밀히 살피다"
+    "貌似合理的",
+    "前提",
+    "彻底的",
+    "仔细审查"
    ],
-   "answer": "면밀히 살피다",
-   "explain": "「仔细审查」은(는) ‘면밀히 살피다’라는 뜻이에요."
+   "answer": "仔细审查",
+   "explain": "정답은 「仔细审查」예요. ‘면밀히 살피다’라는 뜻이에요."
   },
   {
    "id": "zh-sss05",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「坦率的」의 뜻은 무엇일까요?",
-   "speak": "坦率的",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「在一次____评估中，她承认该策略尽管起初很有希望，最终却失败了。」",
+   "speak": "在一次坦率的评估中，她承认该策略尽管起初很有希望，最终却失败了。",
    "choices": [
-    "솔직한",
-    "약화시키다",
-    "함의",
-    "꼼꼼한"
+    "坦率的",
+    "削弱",
+    "含义",
+    "细致的"
    ],
-   "answer": "솔직한",
-   "explain": "「坦率的」은(는) ‘솔직한’라는 뜻이에요."
+   "answer": "坦率的",
+   "explain": "정답은 「坦率的」예요. ‘솔직한’라는 뜻이에요."
   },
   {
    "id": "zh-sss06",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「缓解」의 뜻은 무엇일까요?",
-   "speak": "缓解",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「在河边植树可以____暴雨期间洪水造成的影响。」",
+   "speak": "在河边植树可以缓解暴雨期间洪水造成的影响。",
    "choices": [
-    "덧없는",
-    "완화하다",
-    "임의적인",
-    "역설"
+    "短暂的",
+    "缓解",
+    "任意的",
+    "悖论"
    ],
-   "answer": "완화하다",
-   "explain": "「缓解」은(는) ‘완화하다’라는 뜻이에요."
+   "answer": "缓解",
+   "explain": "정답은 「缓解」예요. ‘완화하다’라는 뜻이에요."
   },
   {
    "id": "zh-sss07",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「貌似合理的」의 뜻은 무엇일까요?",
-   "speak": "貌似合理的",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「他的解释是____，但没有任何证据真正支持它。」",
+   "speak": "他的解释是貌似合理的，但没有任何证据真正支持它。",
    "choices": [
-    "미묘한 차이",
-    "회복력 있는",
-    "그럴듯한",
-    "모순"
+    "细微差别",
+    "有韧性的",
+    "貌似合理的",
+    "矛盾"
    ],
-   "answer": "그럴듯한",
-   "explain": "「貌似合理的」은(는) ‘그럴듯한’라는 뜻이에요."
+   "answer": "貌似合理的",
+   "explain": "정답은 「貌似合理的」예요. ‘그럴듯한’라는 뜻이에요."
   },
   {
    "id": "zh-sss08",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「削弱」의 뜻은 무엇일까요?",
-   "speak": "削弱",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「持续的公开批评可能会____公众对该机构的信心。」",
+   "speak": "持续的公开批评可能会削弱公众对该机构的信心。",
    "choices": [
-    "전제",
-    "철저한",
-    "면밀히 살피다",
-    "약화시키다"
+    "前提",
+    "彻底的",
+    "仔细审查",
+    "削弱"
    ],
-   "answer": "약화시키다",
-   "explain": "「削弱」은(는) ‘약화시키다’라는 뜻이에요."
+   "answer": "削弱",
+   "explain": "정답은 「削弱」예요. ‘약화시키다’라는 뜻이에요."
   },
   {
    "id": "zh-sss09",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「任意的」의 뜻은 무엇일까요?",
-   "speak": "任意的",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「这个截止日期似乎是____，没有任何明确的规则或理由。」",
+   "speak": "这个截止日期似乎是任意的，没有任何明确的规则或理由。",
    "choices": [
-    "임의적인",
-    "함의",
-    "꼼꼼한",
-    "솔직한"
+    "任意的",
+    "含义",
+    "细致的",
+    "坦率的"
    ],
-   "answer": "임의적인",
-   "explain": "「任意的」은(는) ‘임의적인’라는 뜻이에요."
+   "answer": "任意的",
+   "explain": "정답은 「任意的」예요. ‘임의적인’라는 뜻이에요."
   },
   {
    "id": "zh-sss10",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「矛盾」의 뜻은 무엇일까요?",
-   "speak": "矛盾",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「声称支持言论自由却让批评者沉默，显然是一种____。」",
+   "speak": "声称支持言论自由却让批评者沉默，显然是一种矛盾。",
    "choices": [
-    "완화하다",
-    "모순",
-    "역설",
-    "덧없는"
+    "缓解",
+    "矛盾",
+    "悖论",
+    "短暂的"
    ],
-   "answer": "모순",
-   "explain": "「矛盾」은(는) ‘모순’라는 뜻이에요."
+   "answer": "矛盾",
+   "explain": "정답은 「矛盾」예요. ‘모순’라는 뜻이에요."
   },
   {
    "id": "zh-sss11",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「前提」의 뜻은 무엇일까요?",
-   "speak": "前提",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「这一论点建立在经济增长会自动缩小不平等这一____之上。」",
+   "speak": "这一论点建立在经济增长会自动缩小不平等这一前提之上。",
    "choices": [
-    "회복력 있는",
-    "그럴듯한",
-    "전제",
-    "미묘한 차이"
+    "有韧性的",
+    "貌似合理的",
+    "前提",
+    "细微差别"
    ],
-   "answer": "전제",
-   "explain": "「前提」은(는) ‘전제’라는 뜻이에요."
+   "answer": "前提",
+   "explain": "정답은 「前提」예요. ‘전제’라는 뜻이에요."
   },
   {
    "id": "zh-sss12",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「含义」의 뜻은 무엇일까요?",
-   "speak": "含义",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「他的沉默带有一种____，即他并不赞同，尽管他没有直接说出来。」",
+   "speak": "他的沉默带有一种含义，即他并不赞同，尽管他没有直接说出来。",
    "choices": [
-    "철저한",
-    "면밀히 살피다",
-    "약화시키다",
-    "함의"
+    "彻底的",
+    "仔细审查",
+    "削弱",
+    "含义"
    ],
-   "answer": "함의",
-   "explain": "「含义」은(는) ‘함의’라는 뜻이에요."
+   "answer": "含义",
+   "explain": "정답은 「含义」예요. ‘함의’라는 뜻이에요."
   },
   {
    "id": "zh-sss13",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「悖论」의 뜻은 무엇일까요?",
-   "speak": "悖论",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「选择越多，我们反而越不满足，这是一个____。」",
+   "speak": "选择越多，我们反而越不满足，这是一个悖论。",
    "choices": [
-    "역설",
-    "꼼꼼한",
-    "솔직한",
-    "임의적인"
+    "悖论",
+    "细致的",
+    "坦率的",
+    "任意的"
    ],
-   "answer": "역설",
-   "explain": "「悖论」은(는) ‘역설’라는 뜻이에요."
+   "answer": "悖论",
+   "explain": "정답은 「悖论」예요. ‘역설’라는 뜻이에요."
   },
   {
    "id": "zh-sss14",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「细微差别」의 뜻은 무엇일까요?",
-   "speak": "细微差别",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「熟练的译者必须保留语气和意义上的每一个____。」",
+   "speak": "熟练的译者必须保留语气和意义上的每一个细微差别。",
    "choices": [
-    "모순",
-    "미묘한 차이",
-    "덧없는",
-    "완화하다"
+    "矛盾",
+    "细微差别",
+    "短暂的",
+    "缓解"
    ],
-   "answer": "미묘한 차이",
-   "explain": "「细微差别」은(는) ‘미묘한 차이’라는 뜻이에요."
+   "answer": "细微差别",
+   "explain": "정답은 「细微差别」예요. ‘미묘한 차이’라는 뜻이에요."
   },
   {
    "id": "zh-sss15",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「彻底的」의 뜻은 무엇일까요?",
-   "speak": "彻底的",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「委员会进行了____调查，没有遗漏任何相关文件。」",
+   "speak": "委员会进行了彻底的调查，没有遗漏任何相关文件。",
    "choices": [
-    "그럴듯한",
-    "전제",
-    "철저한",
-    "회복력 있는"
+    "貌似合理的",
+    "前提",
+    "彻底的",
+    "有韧性的"
    ],
-   "answer": "철저한",
-   "explain": "「彻底的」은(는) ‘철저한’라는 뜻이에요."
+   "answer": "彻底的",
+   "explain": "정답은 「彻底的」예요. ‘철저한’라는 뜻이에요."
   }
  ],
  "es": [
@@ -6986,227 +6986,227 @@ const QUESTIONS = {
   {
    "id": "es-sss01",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「meticuloso」의 뜻은 무엇일까요?",
-   "speak": "meticuloso",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「Revisó cada cifra tres veces; su carácter ____ evitó que se le escapara incluso un error menor.」",
+   "speak": "Revisó cada cifra tres veces; su carácter meticuloso evitó que se le escapara incluso un error menor.",
    "choices": [
-    "꼼꼼한",
-    "면밀히 살피다",
-    "약화시키다",
-    "함의"
+    "meticuloso",
+    "escudriñar",
+    "socavar",
+    "implicación"
    ],
-   "answer": "꼼꼼한",
-   "explain": "「meticuloso」은(는) ‘꼼꼼한’라는 뜻이에요."
+   "answer": "meticuloso",
+   "explain": "정답은 「meticuloso」예요. ‘꼼꼼한’라는 뜻이에요."
   },
   {
    "id": "es-sss02",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「efímero」의 뜻은 무엇일까요?",
-   "speak": "efímero",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「El éxito obtenido por un momento viral resultó ____, desapareciendo tan rápido como había aparecido.」",
+   "speak": "El éxito obtenido por un momento viral resultó efímero, desapareciendo tan rápido como había aparecido.",
    "choices": [
-    "역설",
-    "덧없는",
-    "솔직한",
-    "임의적인"
+    "paradoja",
+    "efímero",
+    "franco",
+    "arbitrario"
    ],
-   "answer": "덧없는",
-   "explain": "「efímero」은(는) ‘덧없는’라는 뜻이에요."
+   "answer": "efímero",
+   "explain": "정답은 「efímero」예요. ‘덧없는’라는 뜻이에요."
   },
   {
    "id": "es-sss03",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「resiliente」의 뜻은 무엇일까요?",
-   "speak": "resiliente",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「A pesar de repetidos contratiempos, el equipo ____ se adaptó, se recuperó y finalmente venció.」",
+   "speak": "A pesar de repetidos contratiempos, el equipo resiliente se adaptó, se recuperó y finalmente venció.",
    "choices": [
-    "모순",
-    "미묘한 차이",
-    "회복력 있는",
-    "완화하다"
+    "contradicción",
+    "matiz",
+    "resiliente",
+    "mitigar"
    ],
-   "answer": "회복력 있는",
-   "explain": "「resiliente」은(는) ‘회복력 있는’라는 뜻이에요."
+   "answer": "resiliente",
+   "explain": "정답은 「resiliente」예요. ‘회복력 있는’라는 뜻이에요."
   },
   {
    "id": "es-sss04",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「escudriñar」의 뜻은 무엇일까요?",
-   "speak": "escudriñar",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「Antes de aprobar el contrato, los abogados van a ____ cada cláusula en busca de obligaciones ocultas.」",
+   "speak": "Antes de aprobar el contrato, los abogados van a escudriñar cada cláusula en busca de obligaciones ocultas.",
    "choices": [
-    "그럴듯한",
-    "전제",
-    "철저한",
-    "면밀히 살피다"
+    "plausible",
+    "premisa",
+    "exhaustivo",
+    "escudriñar"
    ],
-   "answer": "면밀히 살피다",
-   "explain": "「escudriñar」은(는) ‘면밀히 살피다’라는 뜻이에요."
+   "answer": "escudriñar",
+   "explain": "정답은 「escudriñar」예요. ‘면밀히 살피다’라는 뜻이에요."
   },
   {
    "id": "es-sss05",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「franco」의 뜻은 무엇일까요?",
-   "speak": "franco",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「En un informe ____, admitió que la estrategia había fracasado pese a su prometedor comienzo.」",
+   "speak": "En un informe franco, admitió que la estrategia había fracasado pese a su prometedor comienzo.",
    "choices": [
-    "솔직한",
-    "약화시키다",
-    "함의",
-    "꼼꼼한"
+    "franco",
+    "socavar",
+    "implicación",
+    "meticuloso"
    ],
-   "answer": "솔직한",
-   "explain": "「franco」은(는) ‘솔직한’라는 뜻이에요."
+   "answer": "franco",
+   "explain": "정답은 「franco」예요. ‘솔직한’라는 뜻이에요."
   },
   {
    "id": "es-sss06",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「mitigar」의 뜻은 무엇일까요?",
-   "speak": "mitigar",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「Plantar árboles junto al río puede ____ el impacto de las inundaciones durante las lluvias intensas.」",
+   "speak": "Plantar árboles junto al río puede mitigar el impacto de las inundaciones durante las lluvias intensas.",
    "choices": [
-    "덧없는",
-    "완화하다",
-    "임의적인",
-    "역설"
+    "efímero",
+    "mitigar",
+    "arbitrario",
+    "paradoja"
    ],
-   "answer": "완화하다",
-   "explain": "「mitigar」은(는) ‘완화하다’라는 뜻이에요."
+   "answer": "mitigar",
+   "explain": "정답은 「mitigar」예요. ‘완화하다’라는 뜻이에요."
   },
   {
    "id": "es-sss07",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「plausible」의 뜻은 무엇일까요?",
-   "speak": "plausible",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「Su explicación parecía ____, pero ninguna prueba la respaldaba realmente.」",
+   "speak": "Su explicación parecía plausible, pero ninguna prueba la respaldaba realmente.",
    "choices": [
-    "미묘한 차이",
-    "회복력 있는",
-    "그럴듯한",
-    "모순"
+    "matiz",
+    "resiliente",
+    "plausible",
+    "contradicción"
    ],
-   "answer": "그럴듯한",
-   "explain": "「plausible」은(는) ‘그럴듯한’라는 뜻이에요."
+   "answer": "plausible",
+   "explain": "정답은 「plausible」예요. ‘그럴듯한’라는 뜻이에요."
   },
   {
    "id": "es-sss08",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「socavar」의 뜻은 무엇일까요?",
-   "speak": "socavar",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「Las críticas públicas constantes pueden ____ la confianza en la institución.」",
+   "speak": "Las críticas públicas constantes pueden socavar la confianza en la institución.",
    "choices": [
-    "전제",
-    "철저한",
-    "면밀히 살피다",
-    "약화시키다"
+    "premisa",
+    "exhaustivo",
+    "escudriñar",
+    "socavar"
    ],
-   "answer": "약화시키다",
-   "explain": "「socavar」은(는) ‘약화시키다’라는 뜻이에요."
+   "answer": "socavar",
+   "explain": "정답은 「socavar」예요. ‘약화시키다’라는 뜻이에요."
   },
   {
    "id": "es-sss09",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「arbitrario」의 뜻은 무엇일까요?",
-   "speak": "arbitrario",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「El plazo parecía ____, elegido sin ninguna regla ni justificación clara.」",
+   "speak": "El plazo parecía arbitrario, elegido sin ninguna regla ni justificación clara.",
    "choices": [
-    "임의적인",
-    "함의",
-    "꼼꼼한",
-    "솔직한"
+    "arbitrario",
+    "implicación",
+    "meticuloso",
+    "franco"
    ],
-   "answer": "임의적인",
-   "explain": "「arbitrario」은(는) ‘임의적인’라는 뜻이에요."
+   "answer": "arbitrario",
+   "explain": "정답은 「arbitrario」예요. ‘임의적인’라는 뜻이에요."
   },
   {
    "id": "es-sss10",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「contradicción」의 뜻은 무엇일까요?",
-   "speak": "contradicción",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「Afirmar que se defiende la libertad de expresión mientras se silencia a los críticos es una clara ____.」",
+   "speak": "Afirmar que se defiende la libertad de expresión mientras se silencia a los críticos es una clara contradicción.",
    "choices": [
-    "완화하다",
-    "모순",
-    "역설",
-    "덧없는"
+    "mitigar",
+    "contradicción",
+    "paradoja",
+    "efímero"
    ],
-   "answer": "모순",
-   "explain": "「contradicción」은(는) ‘모순’라는 뜻이에요."
+   "answer": "contradicción",
+   "explain": "정답은 「contradicción」예요. ‘모순’라는 뜻이에요."
   },
   {
    "id": "es-sss11",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「premisa」의 뜻은 무엇일까요?",
-   "speak": "premisa",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「El argumento se basa en la ____ de que el crecimiento económico reduce automáticamente la desigualdad.」",
+   "speak": "El argumento se basa en la premisa de que el crecimiento económico reduce automáticamente la desigualdad.",
    "choices": [
-    "회복력 있는",
-    "그럴듯한",
-    "전제",
-    "미묘한 차이"
+    "resiliente",
+    "plausible",
+    "premisa",
+    "matiz"
    ],
-   "answer": "전제",
-   "explain": "「premisa」은(는) ‘전제’라는 뜻이에요."
+   "answer": "premisa",
+   "explain": "정답은 「premisa」예요. ‘전제’라는 뜻이에요."
   },
   {
    "id": "es-sss12",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「implicación」의 뜻은 무엇일까요?",
-   "speak": "implicación",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「Su silencio tenía una ____: no estaba de acuerdo, aunque no lo dijera directamente.」",
+   "speak": "Su silencio tenía una implicación: no estaba de acuerdo, aunque no lo dijera directamente.",
    "choices": [
-    "철저한",
-    "면밀히 살피다",
-    "약화시키다",
-    "함의"
+    "exhaustivo",
+    "escudriñar",
+    "socavar",
+    "implicación"
    ],
-   "answer": "함의",
-   "explain": "「implicación」은(는) ‘함의’라는 뜻이에요."
+   "answer": "implicación",
+   "explain": "정답은 「implicación」예요. ‘함의’라는 뜻이에요."
   },
   {
    "id": "es-sss13",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「paradoja」의 뜻은 무엇일까요?",
-   "speak": "paradoja",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「Es una ____ que cuantas más opciones tenemos, menos satisfechos nos sentimos a menudo.」",
+   "speak": "Es una paradoja que cuantas más opciones tenemos, menos satisfechos nos sentimos a menudo.",
    "choices": [
-    "역설",
-    "꼼꼼한",
-    "솔직한",
-    "임의적인"
+    "paradoja",
+    "meticuloso",
+    "franco",
+    "arbitrario"
    ],
-   "answer": "역설",
-   "explain": "「paradoja」은(는) ‘역설’라는 뜻이에요."
+   "answer": "paradoja",
+   "explain": "정답은 「paradoja」예요. ‘역설’라는 뜻이에요."
   },
   {
    "id": "es-sss14",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「matiz」의 뜻은 무엇일까요?",
-   "speak": "matiz",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「Un traductor hábil debe conservar cada ____ de tono y significado.」",
+   "speak": "Un traductor hábil debe conservar cada matiz de tono y significado.",
    "choices": [
-    "모순",
-    "미묘한 차이",
-    "덧없는",
-    "완화하다"
+    "contradicción",
+    "matiz",
+    "efímero",
+    "mitigar"
    ],
-   "answer": "미묘한 차이",
-   "explain": "「matiz」은(는) ‘미묘한 차이’라는 뜻이에요."
+   "answer": "matiz",
+   "explain": "정답은 「matiz」예요. ‘미묘한 차이’라는 뜻이에요."
   },
   {
    "id": "es-sss15",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「exhaustivo」의 뜻은 무엇일까요?",
-   "speak": "exhaustivo",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「El comité llevó a cabo un análisis ____, sin dejar ningún documento relevante sin examinar.」",
+   "speak": "El comité llevó a cabo un análisis exhaustivo, sin dejar ningún documento relevante sin examinar.",
    "choices": [
-    "그럴듯한",
-    "전제",
-    "철저한",
-    "회복력 있는"
+    "plausible",
+    "premisa",
+    "exhaustivo",
+    "resiliente"
    ],
-   "answer": "철저한",
-   "explain": "「exhaustivo」은(는) ‘철저한’라는 뜻이에요."
+   "answer": "exhaustivo",
+   "explain": "정답은 「exhaustivo」예요. ‘철저한’라는 뜻이에요."
   }
  ],
  "fr": [
@@ -7888,227 +7888,227 @@ const QUESTIONS = {
   {
    "id": "fr-sss01",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「méticuleux」의 뜻은 무엇일까요?",
-   "speak": "méticuleux",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「Elle a vérifié chaque chiffre trois fois ; son caractère ____ a empêché la moindre erreur de passer.」",
+   "speak": "Elle a vérifié chaque chiffre trois fois ; son caractère méticuleux a empêché la moindre erreur de passer.",
    "choices": [
-    "꼼꼼한",
-    "면밀히 살피다",
-    "약화시키다",
-    "함의"
+    "méticuleux",
+    "examiner minutieusement",
+    "saper",
+    "implication"
    ],
-   "answer": "꼼꼼한",
-   "explain": "「méticuleux」은(는) ‘꼼꼼한’라는 뜻이에요."
+   "answer": "méticuleux",
+   "explain": "정답은 「méticuleux」예요. ‘꼼꼼한’라는 뜻이에요."
   },
   {
    "id": "fr-sss02",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「éphémère」의 뜻은 무엇일까요?",
-   "speak": "éphémère",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「Le succès né d'un moment viral s'est révélé ____, disparaissant aussi vite qu'il était apparu.」",
+   "speak": "Le succès né d'un moment viral s'est révélé éphémère, disparaissant aussi vite qu'il était apparu.",
    "choices": [
-    "역설",
-    "덧없는",
-    "솔직한",
-    "임의적인"
+    "paradoxe",
+    "éphémère",
+    "franc",
+    "arbitraire"
    ],
-   "answer": "덧없는",
-   "explain": "「éphémère」은(는) ‘덧없는’라는 뜻이에요."
+   "answer": "éphémère",
+   "explain": "정답은 「éphémère」예요. ‘덧없는’라는 뜻이에요."
   },
   {
    "id": "fr-sss03",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「résilient」의 뜻은 무엇일까요?",
-   "speak": "résilient",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「Malgré des revers répétés, le groupe ____ s'est adapté, s'est relevé et a fini par l'emporter.」",
+   "speak": "Malgré des revers répétés, le groupe résilient s'est adapté, s'est relevé et a fini par l'emporter.",
    "choices": [
-    "모순",
-    "미묘한 차이",
-    "회복력 있는",
-    "완화하다"
+    "contradiction",
+    "nuance",
+    "résilient",
+    "atténuer"
    ],
-   "answer": "회복력 있는",
-   "explain": "「résilient」은(는) ‘회복력 있는’라는 뜻이에요."
+   "answer": "résilient",
+   "explain": "정답은 「résilient」예요. ‘회복력 있는’라는 뜻이에요."
   },
   {
    "id": "fr-sss04",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「examiner minutieusement」의 뜻은 무엇일까요?",
-   "speak": "examiner minutieusement",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「Avant d'approuver le contrat, les avocats vont ____ chaque clause à la recherche d'obligations cachées.」",
+   "speak": "Avant d'approuver le contrat, les avocats vont examiner minutieusement chaque clause à la recherche d'obligations cachées.",
    "choices": [
-    "그럴듯한",
-    "전제",
-    "철저한",
-    "면밀히 살피다"
+    "plausible",
+    "prémisse",
+    "exhaustif",
+    "examiner minutieusement"
    ],
-   "answer": "면밀히 살피다",
-   "explain": "「examiner minutieusement」은(는) ‘면밀히 살피다’라는 뜻이에요."
+   "answer": "examiner minutieusement",
+   "explain": "정답은 「examiner minutieusement」예요. ‘면밀히 살피다’라는 뜻이에요."
   },
   {
    "id": "fr-sss05",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「franc」의 뜻은 무엇일까요?",
-   "speak": "franc",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「Dans un rapport ____, elle a admis que la stratégie avait échoué malgré ses débuts prometteurs.」",
+   "speak": "Dans un rapport franc, elle a admis que la stratégie avait échoué malgré ses débuts prometteurs.",
    "choices": [
-    "솔직한",
-    "약화시키다",
-    "함의",
-    "꼼꼼한"
+    "franc",
+    "saper",
+    "implication",
+    "méticuleux"
    ],
-   "answer": "솔직한",
-   "explain": "「franc」은(는) ‘솔직한’라는 뜻이에요."
+   "answer": "franc",
+   "explain": "정답은 「franc」예요. ‘솔직한’라는 뜻이에요."
   },
   {
    "id": "fr-sss06",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「atténuer」의 뜻은 무엇일까요?",
-   "speak": "atténuer",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「Planter des arbres le long de la rivière peut ____ l'impact des inondations pendant les fortes pluies.」",
+   "speak": "Planter des arbres le long de la rivière peut atténuer l'impact des inondations pendant les fortes pluies.",
    "choices": [
-    "덧없는",
-    "완화하다",
-    "임의적인",
-    "역설"
+    "éphémère",
+    "atténuer",
+    "arbitraire",
+    "paradoxe"
    ],
-   "answer": "완화하다",
-   "explain": "「atténuer」은(는) ‘완화하다’라는 뜻이에요."
+   "answer": "atténuer",
+   "explain": "정답은 「atténuer」예요. ‘완화하다’라는 뜻이에요."
   },
   {
    "id": "fr-sss07",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「plausible」의 뜻은 무엇일까요?",
-   "speak": "plausible",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「Son explication semblait ____, mais aucune preuve ne l'étayait vraiment.」",
+   "speak": "Son explication semblait plausible, mais aucune preuve ne l'étayait vraiment.",
    "choices": [
-    "미묘한 차이",
-    "회복력 있는",
-    "그럴듯한",
-    "모순"
+    "nuance",
+    "résilient",
+    "plausible",
+    "contradiction"
    ],
-   "answer": "그럴듯한",
-   "explain": "「plausible」은(는) ‘그럴듯한’라는 뜻이에요."
+   "answer": "plausible",
+   "explain": "정답은 「plausible」예요. ‘그럴듯한’라는 뜻이에요."
   },
   {
    "id": "fr-sss08",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「saper」의 뜻은 무엇일까요?",
-   "speak": "saper",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「Des critiques publiques constantes peuvent ____ la confiance dans l'institution.」",
+   "speak": "Des critiques publiques constantes peuvent saper la confiance dans l'institution.",
    "choices": [
-    "전제",
-    "철저한",
-    "면밀히 살피다",
-    "약화시키다"
+    "prémisse",
+    "exhaustif",
+    "examiner minutieusement",
+    "saper"
    ],
-   "answer": "약화시키다",
-   "explain": "「saper」은(는) ‘약화시키다’라는 뜻이에요."
+   "answer": "saper",
+   "explain": "정답은 「saper」예요. ‘약화시키다’라는 뜻이에요."
   },
   {
    "id": "fr-sss09",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「arbitraire」의 뜻은 무엇일까요?",
-   "speak": "arbitraire",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「Le délai semblait ____, choisi sans règle ni justification claire.」",
+   "speak": "Le délai semblait arbitraire, choisi sans règle ni justification claire.",
    "choices": [
-    "임의적인",
-    "함의",
-    "꼼꼼한",
-    "솔직한"
+    "arbitraire",
+    "implication",
+    "méticuleux",
+    "franc"
    ],
-   "answer": "임의적인",
-   "explain": "「arbitraire」은(는) ‘임의적인’라는 뜻이에요."
+   "answer": "arbitraire",
+   "explain": "정답은 「arbitraire」예요. ‘임의적인’라는 뜻이에요."
   },
   {
    "id": "fr-sss10",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「contradiction」의 뜻은 무엇일까요?",
-   "speak": "contradiction",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「Prétendre défendre la liberté d'expression tout en réduisant les critiques au silence est une ____ évidente.」",
+   "speak": "Prétendre défendre la liberté d'expression tout en réduisant les critiques au silence est une contradiction évidente.",
    "choices": [
-    "완화하다",
-    "모순",
-    "역설",
-    "덧없는"
+    "atténuer",
+    "contradiction",
+    "paradoxe",
+    "éphémère"
    ],
-   "answer": "모순",
-   "explain": "「contradiction」은(는) ‘모순’라는 뜻이에요."
+   "answer": "contradiction",
+   "explain": "정답은 「contradiction」예요. ‘모순’라는 뜻이에요."
   },
   {
    "id": "fr-sss11",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「prémisse」의 뜻은 무엇일까요?",
-   "speak": "prémisse",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「L'argument repose sur la ____ selon laquelle la croissance économique réduit automatiquement les inégalités.」",
+   "speak": "L'argument repose sur la prémisse selon laquelle la croissance économique réduit automatiquement les inégalités.",
    "choices": [
-    "회복력 있는",
-    "그럴듯한",
-    "전제",
-    "미묘한 차이"
+    "résilient",
+    "plausible",
+    "prémisse",
+    "nuance"
    ],
-   "answer": "전제",
-   "explain": "「prémisse」은(는) ‘전제’라는 뜻이에요."
+   "answer": "prémisse",
+   "explain": "정답은 「prémisse」예요. ‘전제’라는 뜻이에요."
   },
   {
    "id": "fr-sss12",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「implication」의 뜻은 무엇일까요?",
-   "speak": "implication",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「Son silence avait une ____ : il n'était pas d'accord, même s'il ne l'avait pas dit directement.」",
+   "speak": "Son silence avait une implication : il n'était pas d'accord, même s'il ne l'avait pas dit directement.",
    "choices": [
-    "철저한",
-    "면밀히 살피다",
-    "약화시키다",
-    "함의"
+    "exhaustif",
+    "examiner minutieusement",
+    "saper",
+    "implication"
    ],
-   "answer": "함의",
-   "explain": "「implication」은(는) ‘함의’라는 뜻이에요."
+   "answer": "implication",
+   "explain": "정답은 「implication」예요. ‘함의’라는 뜻이에요."
   },
   {
    "id": "fr-sss13",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「paradoxe」의 뜻은 무엇일까요?",
-   "speak": "paradoxe",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「C'est un ____ : plus nous avons de choix, moins nous nous sentons souvent satisfaits.」",
+   "speak": "C'est un paradoxe : plus nous avons de choix, moins nous nous sentons souvent satisfaits.",
    "choices": [
-    "역설",
-    "꼼꼼한",
-    "솔직한",
-    "임의적인"
+    "paradoxe",
+    "méticuleux",
+    "franc",
+    "arbitraire"
    ],
-   "answer": "역설",
-   "explain": "「paradoxe」은(는) ‘역설’라는 뜻이에요."
+   "answer": "paradoxe",
+   "explain": "정답은 「paradoxe」예요. ‘역설’라는 뜻이에요."
   },
   {
    "id": "fr-sss14",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「nuance」의 뜻은 무엇일까요?",
-   "speak": "nuance",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「Un traducteur habile doit préserver chaque ____ de ton et de sens.」",
+   "speak": "Un traducteur habile doit préserver chaque nuance de ton et de sens.",
    "choices": [
-    "모순",
-    "미묘한 차이",
-    "덧없는",
-    "완화하다"
+    "contradiction",
+    "nuance",
+    "éphémère",
+    "atténuer"
    ],
-   "answer": "미묘한 차이",
-   "explain": "「nuance」은(는) ‘미묘한 차이’라는 뜻이에요."
+   "answer": "nuance",
+   "explain": "정답은 「nuance」예요. ‘미묘한 차이’라는 뜻이에요."
   },
   {
    "id": "fr-sss15",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「exhaustif」의 뜻은 무엇일까요?",
-   "speak": "exhaustif",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「Le comité a mené un examen ____, sans laisser aucun document pertinent de côté.」",
+   "speak": "Le comité a mené un examen exhaustif, sans laisser aucun document pertinent de côté.",
    "choices": [
-    "그럴듯한",
-    "전제",
-    "철저한",
-    "회복력 있는"
+    "plausible",
+    "prémisse",
+    "exhaustif",
+    "résilient"
    ],
-   "answer": "철저한",
-   "explain": "「exhaustif」은(는) ‘철저한’라는 뜻이에요."
+   "answer": "exhaustif",
+   "explain": "정답은 「exhaustif」예요. ‘철저한’라는 뜻이에요."
   }
  ],
  "de": [
@@ -8790,227 +8790,227 @@ const QUESTIONS = {
   {
    "id": "de-sss01",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「sorgfältig」의 뜻은 무엇일까요?",
-   "speak": "sorgfältig",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「Sie war so ____, dass sie jede Zahl dreimal prüfte und keinen kleinen Fehler übersah.」",
+   "speak": "Sie war so sorgfältig, dass sie jede Zahl dreimal prüfte und keinen kleinen Fehler übersah.",
    "choices": [
-    "꼼꼼한",
-    "면밀히 살피다",
-    "약화시키다",
-    "함의"
+    "sorgfältig",
+    "genau prüfen",
+    "untergraben",
+    "Implikation"
    ],
-   "answer": "꼼꼼한",
-   "explain": "「sorgfältig」은(는) ‘꼼꼼한’라는 뜻이에요."
+   "answer": "sorgfältig",
+   "explain": "정답은 「sorgfältig」예요. ‘꼼꼼한’라는 뜻이에요."
   },
   {
    "id": "de-sss02",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「vergänglich」의 뜻은 무엇일까요?",
-   "speak": "vergänglich",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「Der durch einen viralen Moment entstandene Ruhm erwies sich als ____ und verschwand so schnell, wie er gekommen war.」",
+   "speak": "Der durch einen viralen Moment entstandene Ruhm erwies sich als vergänglich und verschwand so schnell, wie er gekommen war.",
    "choices": [
-    "역설",
-    "덧없는",
-    "솔직한",
-    "임의적인"
+    "Paradoxon",
+    "vergänglich",
+    "offen",
+    "willkürlich"
    ],
-   "answer": "덧없는",
-   "explain": "「vergänglich」은(는) ‘덧없는’라는 뜻이에요."
+   "answer": "vergänglich",
+   "explain": "정답은 「vergänglich」예요. ‘덧없는’라는 뜻이에요."
   },
   {
    "id": "de-sss03",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「widerstandsfähig」의 뜻은 무엇일까요?",
-   "speak": "widerstandsfähig",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「Das Team war ____: Trotz wiederholter Rückschläge passte es sich an, erholte sich und siegte schließlich.」",
+   "speak": "Das Team war widerstandsfähig: Trotz wiederholter Rückschläge passte es sich an, erholte sich und siegte schließlich.",
    "choices": [
-    "모순",
-    "미묘한 차이",
-    "회복력 있는",
-    "완화하다"
+    "Widerspruch",
+    "Nuance",
+    "widerstandsfähig",
+    "mildern"
    ],
-   "answer": "회복력 있는",
-   "explain": "「widerstandsfähig」은(는) ‘회복력 있는’라는 뜻이에요."
+   "answer": "widerstandsfähig",
+   "explain": "정답은 「widerstandsfähig」예요. ‘회복력 있는’라는 뜻이에요."
   },
   {
    "id": "de-sss04",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「genau prüfen」의 뜻은 무엇일까요?",
-   "speak": "genau prüfen",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「Bevor sie den Vertrag genehmigen, werden die Anwälte jede Klausel ____, um versteckte Pflichten zu finden.」",
+   "speak": "Bevor sie den Vertrag genehmigen, werden die Anwälte jede Klausel genau prüfen, um versteckte Pflichten zu finden.",
    "choices": [
-    "그럴듯한",
-    "전제",
-    "철저한",
-    "면밀히 살피다"
+    "plausibel",
+    "Voraussetzung",
+    "gründlich",
+    "genau prüfen"
    ],
-   "answer": "면밀히 살피다",
-   "explain": "「genau prüfen」은(는) ‘면밀히 살피다’라는 뜻이에요."
+   "answer": "genau prüfen",
+   "explain": "정답은 「genau prüfen」예요. ‘면밀히 살피다’라는 뜻이에요."
   },
   {
    "id": "de-sss05",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「offen」의 뜻은 무엇일까요?",
-   "speak": "offen",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「Sie war ____ und gab zu, dass die Strategie trotz ihres vielversprechenden Anfangs gescheitert war.」",
+   "speak": "Sie war offen und gab zu, dass die Strategie trotz ihres vielversprechenden Anfangs gescheitert war.",
    "choices": [
-    "솔직한",
-    "약화시키다",
-    "함의",
-    "꼼꼼한"
+    "offen",
+    "untergraben",
+    "Implikation",
+    "sorgfältig"
    ],
-   "answer": "솔직한",
-   "explain": "「offen」은(는) ‘솔직한’라는 뜻이에요."
+   "answer": "offen",
+   "explain": "정답은 「offen」예요. ‘솔직한’라는 뜻이에요."
   },
   {
    "id": "de-sss06",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「mildern」의 뜻은 무엇일까요?",
-   "speak": "mildern",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「Bäume entlang des Flusses zu pflanzen kann die Auswirkungen von Überschwemmungen bei starkem Regen ____.」",
+   "speak": "Bäume entlang des Flusses zu pflanzen kann die Auswirkungen von Überschwemmungen bei starkem Regen mildern.",
    "choices": [
-    "덧없는",
-    "완화하다",
-    "임의적인",
-    "역설"
+    "vergänglich",
+    "mildern",
+    "willkürlich",
+    "Paradoxon"
    ],
-   "answer": "완화하다",
-   "explain": "「mildern」은(는) ‘완화하다’라는 뜻이에요."
+   "answer": "mildern",
+   "explain": "정답은 「mildern」예요. ‘완화하다’라는 뜻이에요."
   },
   {
    "id": "de-sss07",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「plausibel」의 뜻은 무엇일까요?",
-   "speak": "plausibel",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「Seine Erklärung klang ____, doch kein Beweis stützte sie wirklich.」",
+   "speak": "Seine Erklärung klang plausibel, doch kein Beweis stützte sie wirklich.",
    "choices": [
-    "미묘한 차이",
-    "회복력 있는",
-    "그럴듯한",
-    "모순"
+    "Nuance",
+    "widerstandsfähig",
+    "plausibel",
+    "Widerspruch"
    ],
-   "answer": "그럴듯한",
-   "explain": "「plausibel」은(는) ‘그럴듯한’라는 뜻이에요."
+   "answer": "plausibel",
+   "explain": "정답은 「plausibel」예요. ‘그럴듯한’라는 뜻이에요."
   },
   {
    "id": "de-sss08",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「untergraben」의 뜻은 무엇일까요?",
-   "speak": "untergraben",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「Ständige öffentliche Kritik kann das Vertrauen in die Institution ____.」",
+   "speak": "Ständige öffentliche Kritik kann das Vertrauen in die Institution untergraben.",
    "choices": [
-    "전제",
-    "철저한",
-    "면밀히 살피다",
-    "약화시키다"
+    "Voraussetzung",
+    "gründlich",
+    "genau prüfen",
+    "untergraben"
    ],
-   "answer": "약화시키다",
-   "explain": "「untergraben」은(는) ‘약화시키다’라는 뜻이에요."
+   "answer": "untergraben",
+   "explain": "정답은 「untergraben」예요. ‘약화시키다’라는 뜻이에요."
   },
   {
    "id": "de-sss09",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「willkürlich」의 뜻은 무엇일까요?",
-   "speak": "willkürlich",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「Die Frist wirkte ____, ohne klare Regel oder Begründung gewählt.」",
+   "speak": "Die Frist wirkte willkürlich, ohne klare Regel oder Begründung gewählt.",
    "choices": [
-    "임의적인",
-    "함의",
-    "꼼꼼한",
-    "솔직한"
+    "willkürlich",
+    "Implikation",
+    "sorgfältig",
+    "offen"
    ],
-   "answer": "임의적인",
-   "explain": "「willkürlich」은(는) ‘임의적인’라는 뜻이에요."
+   "answer": "willkürlich",
+   "explain": "정답은 「willkürlich」예요. ‘임의적인’라는 뜻이에요."
   },
   {
    "id": "de-sss10",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「Widerspruch」의 뜻은 무엇일까요?",
-   "speak": "Widerspruch",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「Zu behaupten, man verteidige die Meinungsfreiheit, während man Kritiker zum Schweigen bringt, ist ein klarer ____.」",
+   "speak": "Zu behaupten, man verteidige die Meinungsfreiheit, während man Kritiker zum Schweigen bringt, ist ein klarer Widerspruch.",
    "choices": [
-    "완화하다",
-    "모순",
-    "역설",
-    "덧없는"
+    "mildern",
+    "Widerspruch",
+    "Paradoxon",
+    "vergänglich"
    ],
-   "answer": "모순",
-   "explain": "「Widerspruch」은(는) ‘모순’라는 뜻이에요."
+   "answer": "Widerspruch",
+   "explain": "정답은 「Widerspruch」예요. ‘모순’라는 뜻이에요."
   },
   {
    "id": "de-sss11",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「Voraussetzung」의 뜻은 무엇일까요?",
-   "speak": "Voraussetzung",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「Das Argument beruht auf der ____, dass Wirtschaftswachstum Ungleichheit automatisch verringert.」",
+   "speak": "Das Argument beruht auf der Voraussetzung, dass Wirtschaftswachstum Ungleichheit automatisch verringert.",
    "choices": [
-    "회복력 있는",
-    "그럴듯한",
-    "전제",
-    "미묘한 차이"
+    "widerstandsfähig",
+    "plausibel",
+    "Voraussetzung",
+    "Nuance"
    ],
-   "answer": "전제",
-   "explain": "「Voraussetzung」은(는) ‘전제’라는 뜻이에요."
+   "answer": "Voraussetzung",
+   "explain": "정답은 「Voraussetzung」예요. ‘전제’라는 뜻이에요."
   },
   {
    "id": "de-sss12",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「Implikation」의 뜻은 무엇일까요?",
-   "speak": "Implikation",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「Sein Schweigen hatte eine ____: Er war nicht einverstanden, auch wenn er es nicht direkt sagte.」",
+   "speak": "Sein Schweigen hatte eine Implikation: Er war nicht einverstanden, auch wenn er es nicht direkt sagte.",
    "choices": [
-    "철저한",
-    "면밀히 살피다",
-    "약화시키다",
-    "함의"
+    "gründlich",
+    "genau prüfen",
+    "untergraben",
+    "Implikation"
    ],
-   "answer": "함의",
-   "explain": "「Implikation」은(는) ‘함의’라는 뜻이에요."
+   "answer": "Implikation",
+   "explain": "정답은 「Implikation」예요. ‘함의’라는 뜻이에요."
   },
   {
    "id": "de-sss13",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「Paradoxon」의 뜻은 무엇일까요?",
-   "speak": "Paradoxon",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「Es ist ein ____, dass wir uns oft weniger zufrieden fühlen, je mehr Auswahl wir haben.」",
+   "speak": "Es ist ein Paradoxon, dass wir uns oft weniger zufrieden fühlen, je mehr Auswahl wir haben.",
    "choices": [
-    "역설",
-    "꼼꼼한",
-    "솔직한",
-    "임의적인"
+    "Paradoxon",
+    "sorgfältig",
+    "offen",
+    "willkürlich"
    ],
-   "answer": "역설",
-   "explain": "「Paradoxon」은(는) ‘역설’라는 뜻이에요."
+   "answer": "Paradoxon",
+   "explain": "정답은 「Paradoxon」예요. ‘역설’라는 뜻이에요."
   },
   {
    "id": "de-sss14",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「Nuance」의 뜻은 무엇일까요?",
-   "speak": "Nuance",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「Ein geschickter Übersetzer muss jede ____ von Ton und Bedeutung bewahren.」",
+   "speak": "Ein geschickter Übersetzer muss jede Nuance von Ton und Bedeutung bewahren.",
    "choices": [
-    "모순",
-    "미묘한 차이",
-    "덧없는",
-    "완화하다"
+    "Widerspruch",
+    "Nuance",
+    "vergänglich",
+    "mildern"
    ],
-   "answer": "미묘한 차이",
-   "explain": "「Nuance」은(는) ‘미묘한 차이’라는 뜻이에요."
+   "answer": "Nuance",
+   "explain": "정답은 「Nuance」예요. ‘미묘한 차이’라는 뜻이에요."
   },
   {
    "id": "de-sss15",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「gründlich」의 뜻은 무엇일까요?",
-   "speak": "gründlich",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「Die Untersuchung des Ausschusses war ____ und ließ kein relevantes Dokument ungeprüft.」",
+   "speak": "Die Untersuchung des Ausschusses war gründlich und ließ kein relevantes Dokument ungeprüft.",
    "choices": [
-    "그럴듯한",
-    "전제",
-    "철저한",
-    "회복력 있는"
+    "plausibel",
+    "Voraussetzung",
+    "gründlich",
+    "widerstandsfähig"
    ],
-   "answer": "철저한",
-   "explain": "「gründlich」은(는) ‘철저한’라는 뜻이에요."
+   "answer": "gründlich",
+   "explain": "정답은 「gründlich」예요. ‘철저한’라는 뜻이에요."
   }
  ],
  "vi": [
@@ -9692,227 +9692,227 @@ const QUESTIONS = {
   {
    "id": "vi-sss01",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「tỉ mỉ」의 뜻은 무엇일까요?",
-   "speak": "tỉ mỉ",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「Cô ấy kiểm tra mọi con số ba lần; sự ____ của cô ấy đã ngăn ngay cả một lỗi nhỏ lọt qua.」",
+   "speak": "Cô ấy kiểm tra mọi con số ba lần; sự tỉ mỉ của cô ấy đã ngăn ngay cả một lỗi nhỏ lọt qua.",
    "choices": [
-    "꼼꼼한",
-    "면밀히 살피다",
-    "약화시키다",
-    "함의"
+    "tỉ mỉ",
+    "xem xét kỹ",
+    "làm suy yếu",
+    "hàm ý"
    ],
-   "answer": "꼼꼼한",
-   "explain": "「tỉ mỉ」은(는) ‘꼼꼼한’라는 뜻이에요."
+   "answer": "tỉ mỉ",
+   "explain": "정답은 「tỉ mỉ」예요. ‘꼼꼼한’라는 뜻이에요."
   },
   {
    "id": "vi-sss02",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「phù du」의 뜻은 무엇일까요?",
-   "speak": "phù du",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「Danh tiếng có được từ một khoảnh khắc lan truyền hóa ra rất ____, biến mất nhanh như khi xuất hiện.」",
+   "speak": "Danh tiếng có được từ một khoảnh khắc lan truyền hóa ra rất phù du, biến mất nhanh như khi xuất hiện.",
    "choices": [
-    "역설",
-    "덧없는",
-    "솔직한",
-    "임의적인"
+    "nghịch lý",
+    "phù du",
+    "thẳng thắn",
+    "tùy ý"
    ],
-   "answer": "덧없는",
-   "explain": "「phù du」은(는) ‘덧없는’라는 뜻이에요."
+   "answer": "phù du",
+   "explain": "정답은 「phù du」예요. ‘덧없는’라는 뜻이에요."
   },
   {
    "id": "vi-sss03",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「kiên cường」의 뜻은 무엇일까요?",
-   "speak": "kiên cường",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「Dù liên tục gặp thất bại, đội ____ vẫn thích nghi, phục hồi và cuối cùng giành chiến thắng.」",
+   "speak": "Dù liên tục gặp thất bại, đội kiên cường vẫn thích nghi, phục hồi và cuối cùng giành chiến thắng.",
    "choices": [
-    "모순",
-    "미묘한 차이",
-    "회복력 있는",
-    "완화하다"
+    "mâu thuẫn",
+    "sắc thái",
+    "kiên cường",
+    "giảm nhẹ"
    ],
-   "answer": "회복력 있는",
-   "explain": "「kiên cường」은(는) ‘회복력 있는’라는 뜻이에요."
+   "answer": "kiên cường",
+   "explain": "정답은 「kiên cường」예요. ‘회복력 있는’라는 뜻이에요."
   },
   {
    "id": "vi-sss04",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「xem xét kỹ」의 뜻은 무엇일까요?",
-   "speak": "xem xét kỹ",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「Trước khi phê duyệt hợp đồng, các luật sư sẽ ____ mọi điều khoản để tìm nghĩa vụ ẩn.」",
+   "speak": "Trước khi phê duyệt hợp đồng, các luật sư sẽ xem xét kỹ mọi điều khoản để tìm nghĩa vụ ẩn.",
    "choices": [
-    "그럴듯한",
-    "전제",
-    "철저한",
-    "면밀히 살피다"
+    "có vẻ hợp lý",
+    "tiền đề",
+    "thấu đáo",
+    "xem xét kỹ"
    ],
-   "answer": "면밀히 살피다",
-   "explain": "「xem xét kỹ」은(는) ‘면밀히 살피다’라는 뜻이에요."
+   "answer": "xem xét kỹ",
+   "explain": "정답은 「xem xét kỹ」예요. ‘면밀히 살피다’라는 뜻이에요."
   },
   {
    "id": "vi-sss05",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「thẳng thắn」의 뜻은 무엇일까요?",
-   "speak": "thẳng thắn",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「Trong một đánh giá ____, cô ấy thừa nhận chiến lược đã thất bại dù ban đầu rất hứa hẹn.」",
+   "speak": "Trong một đánh giá thẳng thắn, cô ấy thừa nhận chiến lược đã thất bại dù ban đầu rất hứa hẹn.",
    "choices": [
-    "솔직한",
-    "약화시키다",
-    "함의",
-    "꼼꼼한"
+    "thẳng thắn",
+    "làm suy yếu",
+    "hàm ý",
+    "tỉ mỉ"
    ],
-   "answer": "솔직한",
-   "explain": "「thẳng thắn」은(는) ‘솔직한’라는 뜻이에요."
+   "answer": "thẳng thắn",
+   "explain": "정답은 「thẳng thắn」예요. ‘솔직한’라는 뜻이에요."
   },
   {
    "id": "vi-sss06",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「giảm nhẹ」의 뜻은 무엇일까요?",
-   "speak": "giảm nhẹ",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「Trồng cây dọc bờ sông có thể ____ tác động của lũ lụt trong những cơn mưa lớn.」",
+   "speak": "Trồng cây dọc bờ sông có thể giảm nhẹ tác động của lũ lụt trong những cơn mưa lớn.",
    "choices": [
-    "덧없는",
-    "완화하다",
-    "임의적인",
-    "역설"
+    "phù du",
+    "giảm nhẹ",
+    "tùy ý",
+    "nghịch lý"
    ],
-   "answer": "완화하다",
-   "explain": "「giảm nhẹ」은(는) ‘완화하다’라는 뜻이에요."
+   "answer": "giảm nhẹ",
+   "explain": "정답은 「giảm nhẹ」예요. ‘완화하다’라는 뜻이에요."
   },
   {
    "id": "vi-sss07",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「có vẻ hợp lý」의 뜻은 무엇일까요?",
-   "speak": "có vẻ hợp lý",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「Lời giải thích của anh ấy nghe ____, nhưng không có bằng chứng nào thực sự ủng hộ nó.」",
+   "speak": "Lời giải thích của anh ấy nghe có vẻ hợp lý, nhưng không có bằng chứng nào thực sự ủng hộ nó.",
    "choices": [
-    "미묘한 차이",
-    "회복력 있는",
-    "그럴듯한",
-    "모순"
+    "sắc thái",
+    "kiên cường",
+    "có vẻ hợp lý",
+    "mâu thuẫn"
    ],
-   "answer": "그럴듯한",
-   "explain": "「có vẻ hợp lý」은(는) ‘그럴듯한’라는 뜻이에요."
+   "answer": "có vẻ hợp lý",
+   "explain": "정답은 「có vẻ hợp lý」예요. ‘그럴듯한’라는 뜻이에요."
   },
   {
    "id": "vi-sss08",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「làm suy yếu」의 뜻은 무엇일까요?",
-   "speak": "làm suy yếu",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「Những lời chỉ trích công khai liên tục có thể ____ niềm tin vào tổ chức.」",
+   "speak": "Những lời chỉ trích công khai liên tục có thể làm suy yếu niềm tin vào tổ chức.",
    "choices": [
-    "전제",
-    "철저한",
-    "면밀히 살피다",
-    "약화시키다"
+    "tiền đề",
+    "thấu đáo",
+    "xem xét kỹ",
+    "làm suy yếu"
    ],
-   "answer": "약화시키다",
-   "explain": "「làm suy yếu」은(는) ‘약화시키다’라는 뜻이에요."
+   "answer": "làm suy yếu",
+   "explain": "정답은 「làm suy yếu」예요. ‘약화시키다’라는 뜻이에요."
   },
   {
    "id": "vi-sss09",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「tùy ý」의 뜻은 무엇일까요?",
-   "speak": "tùy ý",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「Thời hạn đó có vẻ ____, được chọn mà không có quy tắc hay lý do rõ ràng.」",
+   "speak": "Thời hạn đó có vẻ tùy ý, được chọn mà không có quy tắc hay lý do rõ ràng.",
    "choices": [
-    "임의적인",
-    "함의",
-    "꼼꼼한",
-    "솔직한"
+    "tùy ý",
+    "hàm ý",
+    "tỉ mỉ",
+    "thẳng thắn"
    ],
-   "answer": "임의적인",
-   "explain": "「tùy ý」은(는) ‘임의적인’라는 뜻이에요."
+   "answer": "tùy ý",
+   "explain": "정답은 「tùy ý」예요. ‘임의적인’라는 뜻이에요."
   },
   {
    "id": "vi-sss10",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「mâu thuẫn」의 뜻은 무엇일까요?",
-   "speak": "mâu thuẫn",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「Tuyên bố bảo vệ tự do ngôn luận trong khi bịt miệng những người chỉ trích rõ ràng là một ____.」",
+   "speak": "Tuyên bố bảo vệ tự do ngôn luận trong khi bịt miệng những người chỉ trích rõ ràng là một mâu thuẫn.",
    "choices": [
-    "완화하다",
-    "모순",
-    "역설",
-    "덧없는"
+    "giảm nhẹ",
+    "mâu thuẫn",
+    "nghịch lý",
+    "phù du"
    ],
-   "answer": "모순",
-   "explain": "「mâu thuẫn」은(는) ‘모순’라는 뜻이에요."
+   "answer": "mâu thuẫn",
+   "explain": "정답은 「mâu thuẫn」예요. ‘모순’라는 뜻이에요."
   },
   {
    "id": "vi-sss11",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「tiền đề」의 뜻은 무엇일까요?",
-   "speak": "tiền đề",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「Lập luận dựa trên ____ rằng tăng trưởng kinh tế tự động làm giảm bất bình đẳng.」",
+   "speak": "Lập luận dựa trên tiền đề rằng tăng trưởng kinh tế tự động làm giảm bất bình đẳng.",
    "choices": [
-    "회복력 있는",
-    "그럴듯한",
-    "전제",
-    "미묘한 차이"
+    "kiên cường",
+    "có vẻ hợp lý",
+    "tiền đề",
+    "sắc thái"
    ],
-   "answer": "전제",
-   "explain": "「tiền đề」은(는) ‘전제’라는 뜻이에요."
+   "answer": "tiền đề",
+   "explain": "정답은 「tiền đề」예요. ‘전제’라는 뜻이에요."
   },
   {
    "id": "vi-sss12",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「hàm ý」의 뜻은 무엇일까요?",
-   "speak": "hàm ý",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「Sự im lặng của anh ấy mang một ____ rằng anh ấy không đồng ý, dù không nói trực tiếp.」",
+   "speak": "Sự im lặng của anh ấy mang một hàm ý rằng anh ấy không đồng ý, dù không nói trực tiếp.",
    "choices": [
-    "철저한",
-    "면밀히 살피다",
-    "약화시키다",
-    "함의"
+    "thấu đáo",
+    "xem xét kỹ",
+    "làm suy yếu",
+    "hàm ý"
    ],
-   "answer": "함의",
-   "explain": "「hàm ý」은(는) ‘함의’라는 뜻이에요."
+   "answer": "hàm ý",
+   "explain": "정답은 「hàm ý」예요. ‘함의’라는 뜻이에요."
   },
   {
    "id": "vi-sss13",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「nghịch lý」의 뜻은 무엇일까요?",
-   "speak": "nghịch lý",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「Thật là một ____ khi càng có nhiều lựa chọn, chúng ta càng thường cảm thấy ít hài lòng.」",
+   "speak": "Thật là một nghịch lý khi càng có nhiều lựa chọn, chúng ta càng thường cảm thấy ít hài lòng.",
    "choices": [
-    "역설",
-    "꼼꼼한",
-    "솔직한",
-    "임의적인"
+    "nghịch lý",
+    "tỉ mỉ",
+    "thẳng thắn",
+    "tùy ý"
    ],
-   "answer": "역설",
-   "explain": "「nghịch lý」은(는) ‘역설’라는 뜻이에요."
+   "answer": "nghịch lý",
+   "explain": "정답은 「nghịch lý」예요. ‘역설’라는 뜻이에요."
   },
   {
    "id": "vi-sss14",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「sắc thái」의 뜻은 무엇일까요?",
-   "speak": "sắc thái",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「Một dịch giả giỏi phải giữ lại mọi ____ về giọng điệu và ý nghĩa.」",
+   "speak": "Một dịch giả giỏi phải giữ lại mọi sắc thái về giọng điệu và ý nghĩa.",
    "choices": [
-    "모순",
-    "미묘한 차이",
-    "덧없는",
-    "완화하다"
+    "mâu thuẫn",
+    "sắc thái",
+    "phù du",
+    "giảm nhẹ"
    ],
-   "answer": "미묘한 차이",
-   "explain": "「sắc thái」은(는) ‘미묘한 차이’라는 뜻이에요."
+   "answer": "sắc thái",
+   "explain": "정답은 「sắc thái」예요. ‘미묘한 차이’라는 뜻이에요."
   },
   {
    "id": "vi-sss15",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「thấu đáo」의 뜻은 무엇일까요?",
-   "speak": "thấu đáo",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「Ủy ban đã tiến hành một cuộc điều tra ____, không bỏ sót tài liệu liên quan nào.」",
+   "speak": "Ủy ban đã tiến hành một cuộc điều tra thấu đáo, không bỏ sót tài liệu liên quan nào.",
    "choices": [
-    "그럴듯한",
-    "전제",
-    "철저한",
-    "회복력 있는"
+    "có vẻ hợp lý",
+    "tiền đề",
+    "thấu đáo",
+    "kiên cường"
    ],
-   "answer": "철저한",
-   "explain": "「thấu đáo」은(는) ‘철저한’라는 뜻이에요."
+   "answer": "thấu đáo",
+   "explain": "정답은 「thấu đáo」예요. ‘철저한’라는 뜻이에요."
   }
  ],
  "th": [
@@ -10594,227 +10594,227 @@ const QUESTIONS = {
   {
    "id": "th-sss01",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「ละเอียดรอบคอบ」의 뜻은 무엇일까요?",
-   "speak": "ละเอียดรอบคอบ",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「เธอตรวจตัวเลขทุกตัวสามครั้ง ความ____ของเธอป้องกันไม่ให้ข้อผิดพลาดเล็ก ๆ หลุดรอดไปได้」",
+   "speak": "เธอตรวจตัวเลขทุกตัวสามครั้ง ความละเอียดรอบคอบของเธอป้องกันไม่ให้ข้อผิดพลาดเล็ก ๆ หลุดรอดไปได้",
    "choices": [
-    "꼼꼼한",
-    "면밀히 살피다",
-    "약화시키다",
-    "함의"
+    "ละเอียดรอบคอบ",
+    "ตรวจสอบอย่างละเอียด",
+    "บ่อนทำลาย",
+    "นัยยะ"
    ],
-   "answer": "꼼꼼한",
-   "explain": "「ละเอียดรอบคอบ」은(는) ‘꼼꼼한’라는 뜻이에요."
+   "answer": "ละเอียดรอบคอบ",
+   "explain": "정답은 「ละเอียดรอบคอบ」예요. ‘꼼꼼한’라는 뜻이에요."
   },
   {
    "id": "th-sss02",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「ชั่วคราว」의 뜻은 무엇일까요?",
-   "speak": "ชั่วคราว",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「ชื่อเสียงจากช่วงเวลาที่เป็นกระแสกลายเป็นสิ่ง____ หายไปเร็วพอ ๆ กับตอนที่ปรากฏ」",
+   "speak": "ชื่อเสียงจากช่วงเวลาที่เป็นกระแสกลายเป็นสิ่งชั่วคราว หายไปเร็วพอ ๆ กับตอนที่ปรากฏ",
    "choices": [
-    "역설",
-    "덧없는",
-    "솔직한",
-    "임의적인"
+    "ปฏิทรรศน์",
+    "ชั่วคราว",
+    "ตรงไปตรงมา",
+    "ตามอำเภอใจ"
    ],
-   "answer": "덧없는",
-   "explain": "「ชั่วคราว」은(는) ‘덧없는’라는 뜻이에요."
+   "answer": "ชั่วคราว",
+   "explain": "정답은 「ชั่วคราว」예요. ‘덧없는’라는 뜻이에요."
   },
   {
    "id": "th-sss03",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「ฟื้นตัวได้ดี」의 뜻은 무엇일까요?",
-   "speak": "ฟื้นตัวได้ดี",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「แม้จะเผชิญความพ่ายแพ้ซ้ำแล้วซ้ำเล่า ทีมที่____ก็ปรับตัว ฟื้นตัว และชนะในที่สุด」",
+   "speak": "แม้จะเผชิญความพ่ายแพ้ซ้ำแล้วซ้ำเล่า ทีมที่ฟื้นตัวได้ดีก็ปรับตัว ฟื้นตัว และชนะในที่สุด",
    "choices": [
-    "모순",
-    "미묘한 차이",
-    "회복력 있는",
-    "완화하다"
+    "ความขัดแย้ง",
+    "ความแตกต่างเล็กน้อย",
+    "ฟื้นตัวได้ดี",
+    "บรรเทา"
    ],
-   "answer": "회복력 있는",
-   "explain": "「ฟื้นตัวได้ดี」은(는) ‘회복력 있는’라는 뜻이에요."
+   "answer": "ฟื้นตัวได้ดี",
+   "explain": "정답은 「ฟื้นตัวได้ดี」예요. ‘회복력 있는’라는 뜻이에요."
   },
   {
    "id": "th-sss04",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「ตรวจสอบอย่างละเอียด」의 뜻은 무엇일까요?",
-   "speak": "ตรวจสอบอย่างละเอียด",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「ก่อนอนุมัติสัญญา ทนายความจะ____ทุกข้อเพื่อค้นหาภาระผูกพันที่ซ่อนอยู่」",
+   "speak": "ก่อนอนุมัติสัญญา ทนายความจะตรวจสอบอย่างละเอียดทุกข้อเพื่อค้นหาภาระผูกพันที่ซ่อนอยู่",
    "choices": [
-    "그럴듯한",
-    "전제",
-    "철저한",
-    "면밀히 살피다"
+    "ฟังดูสมเหตุสมผล",
+    "ข้อตั้งต้น",
+    "อย่างละเอียดถี่ถ้วน",
+    "ตรวจสอบอย่างละเอียด"
    ],
-   "answer": "면밀히 살피다",
-   "explain": "「ตรวจสอบอย่างละเอียด」은(는) ‘면밀히 살피다’라는 뜻이에요."
+   "answer": "ตรวจสอบอย่างละเอียด",
+   "explain": "정답은 「ตรวจสอบอย่างละเอียด」예요. ‘면밀히 살피다’라는 뜻이에요."
   },
   {
    "id": "th-sss05",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「ตรงไปตรงมา」의 뜻은 무엇일까요?",
-   "speak": "ตรงไปตรงมา",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「ในการประเมินอย่าง____ เธอยอมรับว่ากลยุทธ์นั้นล้มเหลวแม้ตอนแรกจะดูมีอนาคต」",
+   "speak": "ในการประเมินอย่างตรงไปตรงมา เธอยอมรับว่ากลยุทธ์นั้นล้มเหลวแม้ตอนแรกจะดูมีอนาคต",
    "choices": [
-    "솔직한",
-    "약화시키다",
-    "함의",
-    "꼼꼼한"
+    "ตรงไปตรงมา",
+    "บ่อนทำลาย",
+    "นัยยะ",
+    "ละเอียดรอบคอบ"
    ],
-   "answer": "솔직한",
-   "explain": "「ตรงไปตรงมา」은(는) ‘솔직한’라는 뜻이에요."
+   "answer": "ตรงไปตรงมา",
+   "explain": "정답은 「ตรงไปตรงมา」예요. ‘솔직한’라는 뜻이에요."
   },
   {
    "id": "th-sss06",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「บรรเทา」의 뜻은 무엇일까요?",
-   "speak": "บรรเทา",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「การปลูกต้นไม้ริมแม่น้ำสามารถ____ผลกระทบจากน้ำท่วมในช่วงฝนตกหนักได้」",
+   "speak": "การปลูกต้นไม้ริมแม่น้ำสามารถบรรเทาผลกระทบจากน้ำท่วมในช่วงฝนตกหนักได้",
    "choices": [
-    "덧없는",
-    "완화하다",
-    "임의적인",
-    "역설"
+    "ชั่วคราว",
+    "บรรเทา",
+    "ตามอำเภอใจ",
+    "ปฏิทรรศน์"
    ],
-   "answer": "완화하다",
-   "explain": "「บรรเทา」은(는) ‘완화하다’라는 뜻이에요."
+   "answer": "บรรเทา",
+   "explain": "정답은 「บรรเทา」예요. ‘완화하다’라는 뜻이에요."
   },
   {
    "id": "th-sss07",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「ฟังดูสมเหตุสมผล」의 뜻은 무엇일까요?",
-   "speak": "ฟังดูสมเหตุสมผล",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「คำอธิบายของเขา____ แต่ไม่มีหลักฐานใดสนับสนุนจริง ๆ」",
+   "speak": "คำอธิบายของเขาฟังดูสมเหตุสมผล แต่ไม่มีหลักฐานใดสนับสนุนจริง ๆ",
    "choices": [
-    "미묘한 차이",
-    "회복력 있는",
-    "그럴듯한",
-    "모순"
+    "ความแตกต่างเล็กน้อย",
+    "ฟื้นตัวได้ดี",
+    "ฟังดูสมเหตุสมผล",
+    "ความขัดแย้ง"
    ],
-   "answer": "그럴듯한",
-   "explain": "「ฟังดูสมเหตุสมผล」은(는) ‘그럴듯한’라는 뜻이에요."
+   "answer": "ฟังดูสมเหตุสมผล",
+   "explain": "정답은 「ฟังดูสมเหตุสมผล」예요. ‘그럴듯한’라는 뜻이에요."
   },
   {
    "id": "th-sss08",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「บ่อนทำลาย」의 뜻은 무엇일까요?",
-   "speak": "บ่อนทำลาย",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「คำวิจารณ์สาธารณะอย่างต่อเนื่องอาจ____ความเชื่อมั่นในสถาบัน」",
+   "speak": "คำวิจารณ์สาธารณะอย่างต่อเนื่องอาจบ่อนทำลายความเชื่อมั่นในสถาบัน",
    "choices": [
-    "전제",
-    "철저한",
-    "면밀히 살피다",
-    "약화시키다"
+    "ข้อตั้งต้น",
+    "อย่างละเอียดถี่ถ้วน",
+    "ตรวจสอบอย่างละเอียด",
+    "บ่อนทำลาย"
    ],
-   "answer": "약화시키다",
-   "explain": "「บ่อนทำลาย」은(는) ‘약화시키다’라는 뜻이에요."
+   "answer": "บ่อนทำลาย",
+   "explain": "정답은 「บ่อนทำลาย」예요. ‘약화시키다’라는 뜻이에요."
   },
   {
    "id": "th-sss09",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「ตามอำเภอใจ」의 뜻은 무엇일까요?",
-   "speak": "ตามอำเภอใจ",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「กำหนดเวลานั้นดูเหมือนถูกเลือก____ โดยไม่มีกฎหรือเหตุผลที่ชัดเจน」",
+   "speak": "กำหนดเวลานั้นดูเหมือนถูกเลือกตามอำเภอใจ โดยไม่มีกฎหรือเหตุผลที่ชัดเจน",
    "choices": [
-    "임의적인",
-    "함의",
-    "꼼꼼한",
-    "솔직한"
+    "ตามอำเภอใจ",
+    "นัยยะ",
+    "ละเอียดรอบคอบ",
+    "ตรงไปตรงมา"
    ],
-   "answer": "임의적인",
-   "explain": "「ตามอำเภอใจ」은(는) ‘임의적인’라는 뜻이에요."
+   "answer": "ตามอำเภอใจ",
+   "explain": "정답은 「ตามอำเภอใจ」예요. ‘임의적인’라는 뜻이에요."
   },
   {
    "id": "th-sss10",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「ความขัดแย้ง」의 뜻은 무엇일까요?",
-   "speak": "ความขัดแย้ง",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「การอ้างว่าปกป้องเสรีภาพในการแสดงออกขณะปิดปากผู้วิจารณ์เป็น____อย่างชัดเจน」",
+   "speak": "การอ้างว่าปกป้องเสรีภาพในการแสดงออกขณะปิดปากผู้วิจารณ์เป็นความขัดแย้งอย่างชัดเจน",
    "choices": [
-    "완화하다",
-    "모순",
-    "역설",
-    "덧없는"
+    "บรรเทา",
+    "ความขัดแย้ง",
+    "ปฏิทรรศน์",
+    "ชั่วคราว"
    ],
-   "answer": "모순",
-   "explain": "「ความขัดแย้ง」은(는) ‘모순’라는 뜻이에요."
+   "answer": "ความขัดแย้ง",
+   "explain": "정답은 「ความขัดแย้ง」예요. ‘모순’라는 뜻이에요."
   },
   {
    "id": "th-sss11",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「ข้อตั้งต้น」의 뜻은 무엇일까요?",
-   "speak": "ข้อตั้งต้น",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「ข้อโต้แย้งตั้งอยู่บน____ที่ว่าการเติบโตทางเศรษฐกิจจะลดความเหลื่อมล้ำโดยอัตโนมัติ」",
+   "speak": "ข้อโต้แย้งตั้งอยู่บนข้อตั้งต้นที่ว่าการเติบโตทางเศรษฐกิจจะลดความเหลื่อมล้ำโดยอัตโนมัติ",
    "choices": [
-    "회복력 있는",
-    "그럴듯한",
-    "전제",
-    "미묘한 차이"
+    "ฟื้นตัวได้ดี",
+    "ฟังดูสมเหตุสมผล",
+    "ข้อตั้งต้น",
+    "ความแตกต่างเล็กน้อย"
    ],
-   "answer": "전제",
-   "explain": "「ข้อตั้งต้น」은(는) ‘전제’라는 뜻이에요."
+   "answer": "ข้อตั้งต้น",
+   "explain": "정답은 「ข้อตั้งต้น」예요. ‘전제’라는 뜻이에요."
   },
   {
    "id": "th-sss12",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「นัยยะ」의 뜻은 무엇일까요?",
-   "speak": "นัยยะ",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「ความเงียบของเขามี____ว่าเขาไม่เห็นด้วย แม้เขาจะไม่ได้พูดตรง ๆ」",
+   "speak": "ความเงียบของเขามีนัยยะว่าเขาไม่เห็นด้วย แม้เขาจะไม่ได้พูดตรง ๆ",
    "choices": [
-    "철저한",
-    "면밀히 살피다",
-    "약화시키다",
-    "함의"
+    "อย่างละเอียดถี่ถ้วน",
+    "ตรวจสอบอย่างละเอียด",
+    "บ่อนทำลาย",
+    "นัยยะ"
    ],
-   "answer": "함의",
-   "explain": "「นัยยะ」은(는) ‘함의’라는 뜻이에요."
+   "answer": "นัยยะ",
+   "explain": "정답은 「นัยยะ」예요. ‘함의’라는 뜻이에요."
   },
   {
    "id": "th-sss13",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「ปฏิทรรศน์」의 뜻은 무엇일까요?",
-   "speak": "ปฏิทรรศน์",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「เป็น____ที่ยิ่งเรามีทางเลือกมาก เรากลับยิ่งรู้สึกพอใจน้อยลงบ่อยครั้ง」",
+   "speak": "เป็นปฏิทรรศน์ที่ยิ่งเรามีทางเลือกมาก เรากลับยิ่งรู้สึกพอใจน้อยลงบ่อยครั้ง",
    "choices": [
-    "역설",
-    "꼼꼼한",
-    "솔직한",
-    "임의적인"
+    "ปฏิทรรศน์",
+    "ละเอียดรอบคอบ",
+    "ตรงไปตรงมา",
+    "ตามอำเภอใจ"
    ],
-   "answer": "역설",
-   "explain": "「ปฏิทรรศน์」은(는) ‘역설’라는 뜻이에요."
+   "answer": "ปฏิทรรศน์",
+   "explain": "정답은 「ปฏิทรรศน์」예요. ‘역설’라는 뜻이에요."
   },
   {
    "id": "th-sss14",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「ความแตกต่างเล็กน้อย」의 뜻은 무엇일까요?",
-   "speak": "ความแตกต่างเล็กน้อย",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「นักแปลที่ชำนาญต้องรักษาทุก____ของน้ำเสียงและความหมายไว้」",
+   "speak": "นักแปลที่ชำนาญต้องรักษาทุกความแตกต่างเล็กน้อยของน้ำเสียงและความหมายไว้",
    "choices": [
-    "모순",
-    "미묘한 차이",
-    "덧없는",
-    "완화하다"
+    "ความขัดแย้ง",
+    "ความแตกต่างเล็กน้อย",
+    "ชั่วคราว",
+    "บรรเทา"
    ],
-   "answer": "미묘한 차이",
-   "explain": "「ความแตกต่างเล็กน้อย」은(는) ‘미묘한 차이’라는 뜻이에요."
+   "answer": "ความแตกต่างเล็กน้อย",
+   "explain": "정답은 「ความแตกต่างเล็กน้อย」예요. ‘미묘한 차이’라는 뜻이에요."
   },
   {
    "id": "th-sss15",
    "level": "트리플S급",
-   "type": "SSS 단어",
-   "q": "「อย่างละเอียดถี่ถ้วน」의 뜻은 무엇일까요?",
-   "speak": "อย่างละเอียดถี่ถ้วน",
+   "type": "SSS 문장",
+   "q": "다음 문장의 빈칸에 들어갈 말은 무엇일까요? 「คณะกรรมการดำเนินการสอบสวน____ โดยไม่ปล่อยเอกสารที่เกี่ยวข้องฉบับใดไว้โดยไม่ตรวจสอบ」",
+   "speak": "คณะกรรมการดำเนินการสอบสวนอย่างละเอียดถี่ถ้วน โดยไม่ปล่อยเอกสารที่เกี่ยวข้องฉบับใดไว้โดยไม่ตรวจสอบ",
    "choices": [
-    "그럴듯한",
-    "전제",
-    "철저한",
-    "회복력 있는"
+    "ฟังดูสมเหตุสมผล",
+    "ข้อตั้งต้น",
+    "อย่างละเอียดถี่ถ้วน",
+    "ฟื้นตัวได้ดี"
    ],
-   "answer": "철저한",
-   "explain": "「อย่างละเอียดถี่ถ้วน」은(는) ‘철저한’라는 뜻이에요."
+   "answer": "อย่างละเอียดถี่ถ้วน",
+   "explain": "정답은 「อย่างละเอียดถี่ถ้วน」예요. ‘철저한’라는 뜻이에요."
   }
  ]
 };
