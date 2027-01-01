@@ -330,6 +330,7 @@ function rankBadge(rank,size){
       +(operatorFixed?'<div class="ht-note" id="htOpStats">👑 <b>작가만 보이는 통계</b><br/><span id="htOpStatsBody">불러오는 중이야…</span></div>':'')
       +'<div class="ht-note">출석 하루 30점, 7일 연속 개근하면 보너스 100점!<br/>기록은 이 기기 브라우저에 저장돼. 기기를 바꿀 땐 아래 저장 코드를 복사해서 이어가줘.</div>'
       +'<div class="ht-code"><input id="htCodeText" type="text" placeholder="저장 코드 붙여넣기"/><div class="ht-code-btns"><button type="button" id="htCodeCopy">📋 코드 복사</button><button type="button" id="htCodeImport">✅ 이어하기</button></div><div id="htCodeStatus" class="ht-next"></div></div>';
+    try{var rb=document.getElementById('htRankingBox');var cont=document.getElementById('hinatoonAttendance');if(rb&&cont){var anchor=cont.querySelector('.ht-sub');if(anchor&&anchor.nextSibling)cont.insertBefore(rb,anchor.nextSibling);}}catch(e){}
     var RANK_API='https://firestore.googleapis.com/v1/projects/hina-ranking/databases/(default)/documents';
     var RANK_KEY='AIzaSyAL348mUbrT1TNrZVcLP4BSYSrA0VOy0rE';
     function htTodayStr(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
