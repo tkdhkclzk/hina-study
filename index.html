@@ -637,7 +637,7 @@ async function fetchRanking(app,season){
 function rankingHTML(list){
   if(!list.length)return '아직 순위가 없어요. 오늘 올리면 내일부터 보여요!';
   const medals=['🥇','🥈','🥉'];
-  return list.map((x,i)=>(medals[i]||(i+1)+'위')+' <b>'+x.nick.replace(/[<>&"]/g,'')+'</b> · '+x.points.toLocaleString()+'점').join('<br>');
+  return list.map((x,i)=>(medals[i]||(i+1)+'위')+' <b>'+x.nick.replace(/[<>&"]/g,'')+'</b> · '+rankInfo(x.points).cur.name+' · '+x.points.toLocaleString()+'점').join('<br>');
 }
 
 async function loadRanking(){
