@@ -41,7 +41,12 @@
   .rankladder figure.cur{opacity:1;transform:scale(1.08);background:rgba(255,209,102,.22);outline:1.5px solid rgba(255,209,102,.85)}
   .rankladder figcaption{margin-top:1px;white-space:nowrap}
   .rankladder figcaption small{display:block;font-size:8.5px;font-weight:700;opacity:.75;margin:0}
-  @media(prefers-reduced-motion:reduce){.rankbadge.big,.rankbadge.top svg,.rankbadge.star svg,.rankbadge.moon svg,.rankbadge.bronze svg,.rankbadge.silver svg,.rankbadge.gold svg,.rankspark,.rankrays,.rankladderwrap.open{animation:none}}
+  /* 운영자 다이아몬드 왕관: 3봉왕관처럼 제일 강하게 반짝인다 */
+  .ht-operator{margin:10px 0;padding:9px 12px;background:#14100a;border:1.5px solid #d4af37;border-radius:10px;color:#f5d76e;font-weight:800;text-align:center;animation:htOpGlow .8s ease-in-out infinite}
+  .ht-operator svg{display:inline-block;vertical-align:middle;overflow:visible;animation:rankGlowTop .8s ease-in-out infinite}
+  .ht-opspark{display:inline-block;color:#fff8c9;animation:rankTwinkleGold .8s ease-in-out infinite;filter:drop-shadow(0 0 7px rgba(255,215,64,1))}
+  @keyframes htOpGlow{0%,100%{box-shadow:0 0 14px rgba(255,209,102,.9),0 0 8px rgba(125,211,252,.8)}50%{box-shadow:0 0 34px rgba(255,183,0,1),0 0 20px rgba(125,211,252,1)}}
+  @media(prefers-reduced-motion:reduce){.rankbadge.big,.rankbadge.top svg,.rankbadge.star svg,.rankbadge.moon svg,.rankbadge.bronze svg,.rankbadge.silver svg,.rankbadge.gold svg,.rankspark,.rankrays,.rankladderwrap.open,.ht-operator,.ht-operator svg,.ht-opspark{animation:none}}
   #hinatoonAttendance{max-width:560px;margin:0 auto;background:linear-gradient(170deg,#2b1b4d,#4c1d95);border-radius:20px;padding:20px 16px;color:#fff;text-align:center;font-family:inherit;box-sizing:border-box}
   #hinatoonAttendance *{box-sizing:border-box}
   .ht-ttl{font-size:22px;font-weight:900}
@@ -306,7 +311,7 @@ function rankBadge(rank,size){
       +EPISODES.map(function(e){var done=(state.episodes||[]).indexOf(e.id)>=0;return '<button type="button" '+(done?'disabled ':'')+'onclick="htStartEpisode('+e.id+')" style="margin:4px;background:'+(done?'#64748b':'#db2777')+';color:#fff;border:0;border-radius:12px;padding:10px 14px;font-weight:900;font-size:14px;cursor:pointer">'+e.title+(done?' ✅ 완료':' 읽기 +80점')+'</button>';}).join('')
       +'<div id="htEpBox" style="margin-top:8px"></div></div>'
       +'<div class="ht-note">🏆 <b>시즌 랭킹 TOP 10</b> · 오늘 올리면 내일부터 보여'
-      +'<div style="margin:10px 0;padding:9px 12px;background:#14100a;border:1.5px solid #d4af37;border-radius:10px;color:#f5d76e;font-weight:800;text-align:center">👑 운영자 · 히나툰</div>'
+      +'<div class="ht-operator"><span class="ht-opspark" style="animation-delay:0s">✦</span> <svg width="52" height="36" viewBox="0 0 64 44" aria-hidden="true"><defs><linearGradient id="htOpGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a8"/><stop offset=".55" stop-color="#d4af37"/><stop offset="1" stop-color="#9a7418"/></linearGradient></defs><path d="M6 38 L10 16 L22 26 L32 10 L42 26 L54 16 L58 38 Z" fill="url(#htOpGold)" stroke="#fff3c4" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 16 L22 26 L32 10 L42 26 L54 16 L50 30 L32 20 L14 30 Z" fill="#8e1f2f" opacity=".85"/><polygon points="32,2 38,10 32,18 26,10" fill="#dff6ff" stroke="#ffffff" stroke-width="1.4"/><polygon points="26,10 38,10 32,18" fill="#7dd3fc" opacity=".8"/><polygon points="10,8 14,13 10,18 6,13" fill="#dff6ff" stroke="#ffffff"/><polygon points="54,8 58,13 54,18 50,13" fill="#dff6ff" stroke="#ffffff"/><rect x="6" y="36" width="52" height="5" rx="2" fill="url(#htOpGold)" stroke="#fff3c4"/><polygon points="18,33 21,36.5 18,40 15,36.5" fill="#dff6ff"/><polygon points="32,32 36,36.5 32,41 28,36.5" fill="#ffffff"/><polygon points="46,33 49,36.5 46,40 43,36.5" fill="#dff6ff"/></svg> 운영자 · 히나툰 <span class="ht-opspark" style="animation-delay:.24s">✦</span> <span class="ht-opspark" style="animation-delay:.48s">✦</span></div>'
       +'<span id="htRankList">랭킹을 불러오는 중이야…</span>'
       +'<div class="ht-code"><input id="htNickText" type="text" maxlength="12" placeholder="닉네임 (예: 웹툰러버)"'+(lockedNick?' readonly':'')+'/><div class="ht-code-btns"><button type="button" id="htRankJoin">🏆 랭킹에 올리기</button></div>'
       +'<div style="margin-top:8px;font-size:12px;opacity:.9">'+(operatorFixed?'운영자 닉네임은 시즌이 바뀌어도 고정돼!':lockedNick?'닉네임은 시즌마다 한 사람당 1개만 만들 수 있어. 점수만 갱신돼!':'닉네임은 한글·영어·숫자 2~12자, 띄어쓰기·특수문자는 안 돼. 시즌마다 한 사람당 1개만 만들 수 있으니 신중히 정해줘!')+'</div></div></div>'
