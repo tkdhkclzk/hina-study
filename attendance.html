@@ -437,9 +437,10 @@ function rankBadge(rank,size){
 })();
 </script>
 <script>
-function sendHeight(){try{parent.postMessage({type:'hinatoon-height',height:(document.getElementById('hinatoonAttendance')?document.getElementById('hinatoonAttendance').offsetHeight+24:document.body.scrollHeight)},'*')}catch(e){}}
+var lastSentHeight=0;
+function sendHeight(){try{var el=document.getElementById('hinatoonAttendance');var h=el?el.offsetHeight+24:document.body.scrollHeight;if(Math.abs(h-lastSentHeight)<4)return;lastSentHeight=h;parent.postMessage({type:'hinatoon-height',height:h},'*')}catch(e){}}
 window.addEventListener('load',sendHeight);window.addEventListener('resize',sendHeight);
-setInterval(sendHeight,600);
+setInterval(sendHeight,1500);
 </script>
 <!-- © Hina Insight. 무단 복제·복사·재배포 금지 -->
 <script>
