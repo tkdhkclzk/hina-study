@@ -7,13 +7,14 @@
 <meta name="description" content="히나스터디 학생용 세계 언어 퀴즈. 한국어·영어·일본어·중국어·스페인어·프랑스어·독일어·베트남어·태국어 중 골라 풀고, 초급·중급·고급·트리플S급 난이도로 매번 다른 문제가 랜덤으로 나와요.">
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
+  html,body{overflow-x:hidden;max-width:100%}
   body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic",sans-serif;background:linear-gradient(165deg,#fff7e6,#e8f4ff 55%,#e9fbef);color:#17233b;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:28px 16px 32px}
   header{text-align:center;margin:0}
   .brand{font-size:12px;letter-spacing:4px;color:#0b7a55;font-weight:900}
   h1{font-size:36px;font-weight:950;margin:6px 0 8px;letter-spacing:-.5px}
   .sub{color:#52627d;font-size:13px;line-height:1.7}
-  main{width:100%;max-width:540px;margin-top:20px}
-  .card{background:rgba(255,255,255,.94);border:1px solid #dbe7f5;border-radius:24px;padding:24px 22px;box-shadow:0 12px 32px rgba(23,35,59,.08);margin-bottom:14px}
+  main{width:100%;max-width:540px;min-width:0;margin-top:20px}
+  .card{min-width:0;overflow:hidden;background:rgba(255,255,255,.94);border:1px solid #dbe7f5;border-radius:24px;padding:24px 22px;box-shadow:0 12px 32px rgba(23,35,59,.08);margin-bottom:14px}
   .intro{text-align:center;line-height:1.65;font-size:15px;color:#33415c}
   .langwrap{display:grid;grid-template-columns:1fr 1fr 1fr 44px;gap:10px;align-items:stretch;margin:18px 0 0}
   .langwrap.two-main{grid-template-columns:1fr 1fr 44px}
@@ -47,20 +48,20 @@
   .badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
   .badge{background:#e8f4ff;color:#1d4ed8;font-weight:850;font-size:12px;padding:5px 10px;border-radius:99px}
   .badge.green{background:#e9fbef;color:#0b7a55}
-  .q{font-size:23px;font-weight:900;line-height:1.5;margin-bottom:14px;word-break:keep-all;white-space:pre-line}
+  .q{font-size:23px;font-weight:900;line-height:1.5;margin-bottom:14px;word-break:break-word;overflow-wrap:anywhere;white-space:pre-line;max-width:100%}
   .speak{border:2px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;border-radius:999px;padding:9px 14px;font-size:14px;font-weight:900;cursor:pointer;margin-bottom:16px}
   .choices{display:grid;gap:10px}
-  .choice{background:#fff;border:2px solid #dbe7f5;color:#17233b;font-size:17px;font-weight:800;padding:15px;border-radius:14px;cursor:pointer;text-align:left;transition:.15s}
+  .choice{background:#fff;border:2px solid #dbe7f5;color:#17233b;font-size:17px;font-weight:800;padding:15px;border-radius:14px;cursor:pointer;text-align:left;transition:.15s;word-break:break-word;overflow-wrap:anywhere;max-width:100%}
   .choice:hover:not(:disabled){border-color:#2563eb;background:#f3f8ff}
   .choice.correct{background:#0b7a55;border-color:#0b7a55;color:#fff}
   .choice.wrong{background:#dc2626;border-color:#dc2626;color:#fff}
   .choice:disabled{cursor:default}
-  .explain{display:none;margin-top:16px;background:#f6f9fd;border:1px solid #dbe7f5;border-radius:14px;padding:14px;font-size:15px;line-height:1.65}
+  .explain{display:none;margin-top:16px;background:#f6f9fd;border:1px solid #dbe7f5;border-radius:14px;padding:14px;font-size:15px;line-height:1.65;word-break:break-word;overflow-wrap:anywhere}
   .big{font-size:56px;font-weight:950;text-align:center;margin:8px 0}
   .center{text-align:center}
   .grid{font-size:30px;letter-spacing:4px;text-align:center;margin:12px 0;line-height:1.5}
   .review{margin-top:18px;display:grid;gap:10px}
-  .review-item{background:#fff7f7;border:1px solid #fecaca;border-radius:14px;padding:14px;line-height:1.65;font-size:15px;white-space:pre-line}
+  .review-item{background:#fff7f7;border:1px solid #fecaca;border-radius:14px;padding:14px;line-height:1.65;font-size:15px;white-space:pre-line;word-break:break-word;overflow-wrap:anywhere}
   .review-item b{color:#b91c1c}
   .sponsor{margin-top:2px;border:1.5px dashed #c3d2e4;border-radius:16px;padding:14px;text-align:center;color:#7a879e;font-size:12px;background:rgba(255,255,255,.45)}
   .sponsor b{color:#52627d;display:block;font-size:13px;margin-bottom:2px}
