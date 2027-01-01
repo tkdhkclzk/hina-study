@@ -514,6 +514,11 @@ function markAttendance(){
   st.justEarned=earned;st.attendancePoints=30+(earned?100:0);
   return st;
 }
+function claimAttendance(){
+  const st=markAttendance();
+  renderHome();
+  if(st.attendancePoints)alert('📅 출석 완료! +'+st.attendancePoints+'점 받았어요!'+(st.justEarned?'\n🎉 7일 개근 보너스 포함! 힌트권 1장도 받았어요!':''));
+}
 function updateHintBtn(){
   const q=quiz[idx],hints=getStreak().hints||0,btn=$('hintBtn');
   const eligible=!!q&&q.level==='트리플S급'&&mode!=='order'&&!answered&&!hintUsed;
@@ -607,7 +612,8 @@ function renderHome(){
   $('streakBox').innerHTML=rankHead(rk.cur)+'<span style="font-size:21px">내 계급 <b>'+rk.cur.name+'</b> · '+rk.points+'점</span>'
     +'<small>'+(rk.next?('다음 계급 '+rankBadge(rk.next,30)+' '+rk.next.name+'까지 '+rk.toNext+'점 남았어요 (맞히면 +10점, 트리플S급 +20점)'):'최고 계급 3봉왕관이에요! 👑')
     +(friendRank?'<br>👀 도전한 친구 계급: <b>'+friendRank.replace(/[<>&"]/g,'')+'</b> — 이겨보세요!':'')+'</small>'
-    +(st.count>0?('🔥 연속 출석 <b>'+st.count+'일</b>'):'🌱 오늘 퀴즈를 끝내면 연속 출석이 시작돼요!')
+    +(st.count>0?('🔥 연속 출석 <b>'+st.count+'일</b>'):'🌱 출석체크를 누르면 연속 출석이 시작돼요!')
+    +'<br><button type="button" onclick="claimAttendance()" '+(st.last===todayStr()?'disabled ':'')+'style="margin-top:9px;background:'+(st.last===todayStr()?'#cbd5e1':'linear-gradient(180deg,#34d399,#059669)')+';color:#fff;border:0;border-radius:14px;padding:13px 20px;font-weight:900;font-size:17px;cursor:pointer;width:100%">'+(st.last===todayStr()?'✅ 오늘 출석 완료! 내일 또 와줘':'📅 출석체크하고 +30점 받기')+'</button>'
     +'<small>'+rankLadder(rk.cur.name)+(st.last===todayStr()?'오늘 출석 완료! 내일도 이어가 보세요.':'')+(st.best>1?' (최고 기록 '+st.best+'일)':'')
     +'<br>🎟️ 트리플S급 힌트권 <b>'+(st.hints||0)+'장</b> · 퀴즈 포인트는 하루 최대 200점까지예요. 출석하면 매일 30점, 7일 개근하면 보너스 100점 + 힌트권 1장 (다음 보상까지 '+daysToReward+'일)'
     +(rk.cur.name==='3봉왕관'?(st.topReward?'<br>👑 <b>황금 왕관 칭호</b> 획득 완료 · 최고 계급 보상 힌트권 10장 받았어요!':'<br><button type="button" onclick="claimTopReward()" style="margin-top:8px;background:linear-gradient(180deg,#f7c948,#d97706);color:#3b1d00;border:0;border-radius:12px;padding:11px 16px;font-weight:900;font-size:15px;cursor:pointer">🎁 최고 계급 보상 받기 · 힌트권 10장</button>'):'<br>🎁 최고 계급 3봉왕관(6,000점) 달성하면 힌트권 10장 + 황금 왕관 칭호를 받아요!')
