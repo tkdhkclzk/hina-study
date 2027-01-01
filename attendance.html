@@ -277,7 +277,6 @@ function rankBadge(rank,size){
     if(inp){inp.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){inp.focus();},400);}
     return false;
   }
-    if(state.sparkles.indexOf(i)>=0)return;
   function render(){
     var r=rankOf(state.points),today=todayKey(),done=state.last===today;
     var pct=r.next?Math.min(100,Math.round((state.points-r.cur.need)/(r.next.need-r.cur.need)*100)):100;
