@@ -372,7 +372,7 @@ function rankBadge(rank,size){
         var el=document.getElementById('htRankList');if(!el)return;
         if(!list.length){el.textContent='아직 순위가 없어. 오늘 올리면 내일부터 보여!';return;}
         var medals=[];
-        el.innerHTML=list.map(function(x,i){var st=i===0?'background:linear-gradient(135deg,#f7c948,#f59e0b);color:#3a2400;border-radius:14px;padding:10px 12px;font-size:22px;box-shadow:0 0 18px rgba(247,201,72,.65)':i===1?'background:rgba(226,232,240,.22);border-radius:12px;padding:6px 10px':i===2?'background:rgba(217,119,6,.25);border-radius:12px;padding:6px 10px':'padding:2px 10px';return '<div style="'+st+';margin:4px 0">'+(i===0?'👑 ':'')+((i+1)+'위')+' <b>'+x.nick.replace(/[<>&"]/g,'')+'</b> <span style="display:inline-block;vertical-align:middle">'+rankBadge(rankOf(x.points).cur,30)+'</span> Lv.'+(1+Math.floor(x.points/100))+' '+rankOf(x.points).cur.name+' · '+x.points.toLocaleString()+'점'+(i===0?' 👑':'')+'</div>';}).join('');
+        el.innerHTML=list.map(function(x,i){var st=i===0?'background:linear-gradient(135deg,#f7c948,#f59e0b);color:#3a2400;border-radius:14px;padding:10px 12px;font-size:22px;box-shadow:0 0 18px rgba(247,201,72,.65)':i===1?'background:rgba(226,232,240,.22);border-radius:12px;padding:6px 10px':i===2?'background:rgba(217,119,6,.25);border-radius:12px;padding:6px 10px':'padding:2px 10px';return '<div style="'+st+';margin:4px 0">'+((i+1)+'위')+' <span style="display:inline-block;vertical-align:middle;margin-top:-6px">'+rankBadge(rankOf(x.points).cur,32)+'</span> <b>'+x.nick.replace(/[<>&"]/g,'')+'</b> · '+x.points.toLocaleString()+'점'+(i===0?' 👑':'')+'</div>';}).join('');
       }).catch(function(){var el=document.getElementById('htRankList');if(el)el.textContent='랭킹을 불러오지 못했어. 잠시 뒤 다시 봐줘.';});
     }
     try{
