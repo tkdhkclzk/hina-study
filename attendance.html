@@ -234,6 +234,7 @@ function rankBadge(rank,size){
   function save(v){try{localStorage.setItem(KEY,JSON.stringify(v));}catch(e){}}
   function rankOf(p){var r=RANKS[0],n=null;for(var i=0;i<RANKS.length;i++){if(p>=RANKS[i].need)r=RANKS[i];else{n=RANKS[i];break;}}return{cur:r,next:n};}
   var state=load(),msg='';
+  if(/[?&]resetNick=1/.test(location.search)){state={points:0,streak:0,last:'',dates:[]};save(state);try{localStorage.removeItem('hinatoon_nick');}catch(e){}msg='테스트 닉네임 기록을 지웠어!';}
   function seasonKey(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()<6?'H1':'H2');}
   function seasonLabel(){var d=new Date();return d.getFullYear()+'년 '+(d.getMonth()<6?'상반기':'하반기')+' 시즌';}
   (function(){var sk=seasonKey();
