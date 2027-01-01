@@ -1,0 +1,31 @@
+{
+  "name": "히나 언어퀴즈 | 히나스터디",
+  "short_name": "히나스터디",
+  "description": "세계 언어 퀴즈를 풀고 계급을 올리는 히나스터디",
+  "lang": "ko",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#fff7e6",
+  "theme_color": "#0b7a55",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
