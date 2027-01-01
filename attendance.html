@@ -246,6 +246,7 @@ function rankBadge(rank,size){
   ];
   var epTimer=null,epLeft=0,epCurrent=null;
   window.htStartEpisode=function(id){
+    var _st=load();if(!(_st.rankNick||localStorage.getItem('hinatoon_nick'))){alert('닉네임을 먼저 설정해줘! 닉네임을 정해야 포인트를 받을 수 있어!');var _i=document.getElementById('htTopNick');if(_i){_i.scrollIntoView({behavior:'smooth',block:'center'});_i.focus();}return;}
     epCurrent=EPISODES.filter(function(e){return e.id===id;})[0];
     window.open(epCurrent.url,'_blank');
     epLeft=60;
