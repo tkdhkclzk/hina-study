@@ -498,7 +498,7 @@ function rankBadge(rank,size){
     state.streak=(state.last===todayKey(yest))?state.streak+1:1;
     var gain=30,bonus=(state.streak%7===0)?100:0;
     var before=rankOf(state.points).cur.name;
-    state.points+=gain+bonus;state.last=today;
+    state.points+=gain+bonus;state.last=today;if(myNick){state.rankNick=myNick;state.rankNickSeason=seasonKey();try{localStorage.setItem('hinatoon_nick',myNick);localStorage.setItem('hinatoon_nick_season',seasonKey());}catch(e){}}
     if(state.dates.indexOf(today)<0)state.dates.push(today);
     save(state);
     var after=rankOf(state.points).cur.name;
