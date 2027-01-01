@@ -536,6 +536,33 @@ function markAttendance(){
   st.justEarned=earned;st.attendancePoints=30+(earned?100:0);
   return st;
 }
+
+const RANK_API='https://firestore.googleapis.com/v1/projects/hina-ranking/databases/(default)/documents';
+const RANK_KEY='AIzaSyAL348mUbrT1TNrZVcLP4BSYSrA0VOy0rE';
+function rankDocId(app,season,nick){return encodeURIComponent(app+'_'+season+'_'+nick)}
+async function submitRanking(app,season,nick,points){
+  const day=new Date();const dayStr=day.getFullYear()+'-'+String(day.getMonth()+1).padStart(2,'0')+'-'+String(day.getDate()).padStart(2,'0');
+  const body={fields:{nick:{stringValue:nick},points:{integerValue:String(points)},app:{stringValue:app},season:{stringValue:season},day:{stringValue:dayStr}}};
+  const r=await fetch(RANK_API+'/rankings/'+rankDocId(app,season,nick)+'?key='+RANK_KEY,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  if(!r.ok)throw new Error('submit');
+}
+async function fetchRanking(app,season){
+  const r=await fetch(RANK_API+'/rankings?pageSize=100&key='+RANK_KEY);
+  if(!r.ok)throw new Error('fetch');
+  const data=await r.json();const today=new Date();const todayStr=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
+  return (data.documents||[]).map(d=>{const f=d.fields||{};return{nick:(f.nick||{}).stringValue||'',points:Number((f.points||{}).integerValue||0),app:(f.app||{}).stringValue||'',season:(f.season||{}).stringValue||'',day:(f.day||{}).stringValue||''}})
+    .filter(x=>x.app===app&&x.season===season&&x.day<todayStr).sort((a,b)=>b.points-a.points).slice(0,10);
+}
+function rankingHTML(list){
+  if(!list.length)return '아직 순위가 없어요. 오늘 올리면 내일 밤 12시 갱신 때 보여요!';
+  const medals=['🥇','🥈','🥉'];
+  return list.map((x,i)=>(medals[i]||(i+1)+'위')+' <b>'+x.nick.replace(/[<>&"]/g,'')+'</b> · '+x.points.toLocaleString()+'점').join('<br>');
+}
+
+async function loadRanking(){
+  try{$('rankList').innerHTML=rankingHTML(await fetchRanking('study',seasonKey()));}
+  catch(e){$('rankList').textContent='랭킹을 불러오지 못했어요. 잠시 뒤 다시 봐주세요.';}
+}
 function claimAttendance(){
   const st=markAttendance();
   renderHome();
@@ -646,6 +673,19 @@ function renderHome(){
     +RANKS.map((r,i)=>'<button type="button" onclick="buySparkle('+i+')" style="margin:3px;background:'+(sparkleOwned().includes(i)?'#059669':'#f59e0b')+';color:#fff;border:0;border-radius:99px;padding:7px 10px;font-weight:900;font-size:12.5px;cursor:pointer">'+r.name+' '+(sparkleOwned().includes(i)?'✨보유':SPARKLE_PRICES[i]+'점')+'</button>').join('')
     +'</small>';
   const dailyBest=load(dailyKey(selectedLang),null);
+  const joinBtn=$('rankJoinBtn');
+  if(joinBtn&&!joinBtn.dataset.bound){joinBtn.dataset.bound='1';
+    const savedNick=localStorage.getItem('hinaStudy_nick')||'';if(savedNick)$('nickText').value=savedNick;
+    joinBtn.onclick=async()=>{
+      const nick=($('nickText').value||'').trim().slice(0,12);
+      if(!nick){alert('닉네임을 적어주세요!');return}
+      localStorage.setItem('hinaStudy_nick',nick);
+      try{await submitRanking('study',seasonKey(),nick,getRankData().points||0);
+        alert('🏆 랭킹에 올렸어요! 순위는 오늘 밤 12시에 갱신돼요.');loadRanking();}
+      catch(e){alert('랭킹 올리기에 실패했어요. 잠시 뒤 다시 눌러주세요.');}
+    };
+    loadRanking();
+  }
   $('dailyNote').textContent='오늘의 문제 10개 · 문제당 6초 · 친구와 같은 문제'+(dailyBest===null?'':' · 오늘 최고 '+dailyBest+' / 10');
 }
 function start(m='normal'){
