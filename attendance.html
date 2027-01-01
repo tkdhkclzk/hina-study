@@ -482,7 +482,7 @@ function rankBadge(rank,size){
   }
   function checkIn(){
     var today=todayKey();
-    if(state.last===today)return;
+    if(state.last===today){var _ti=document.getElementById('htTopNick');var _tn=_ti?(_ti.value||'').trim():'';if(_tn&&/^[가-힣a-zA-Z0-9]{2,12}$/.test(_tn)){state.rankNick=_tn;state.rankNickSeason=seasonKey();save(state);try{localStorage.setItem('hinatoon_nick',_tn);localStorage.setItem('hinatoon_nick_season',seasonKey());}catch(e){}render();}return;}
     var myNick=state.rankNick||'';
     try{if(!myNick)myNick=localStorage.getItem('hinatoon_nick')||'';}catch(e){}
     var topInp=document.getElementById('htTopNick');
