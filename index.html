@@ -225,7 +225,7 @@
       <h2>🏆 시즌 랭킹 TOP 10</h2>
       <p style="font-size:14px;line-height:1.6;margin:6px 0">랭킹은 매일 밤 12시에 갱신돼요. 닉네임을 정하면 순위에 올라가요!</p>
       <textarea id="nickText" placeholder="닉네임 (예: 단어왕민수)" aria-label="닉네임" style="min-height:44px"></textarea>
-      <div class="savecodebtns"><button type="button" id="rankJoinBtn">🏆 랭킹에 올리기</button></div>
+      <div class="savecodebtns"><button type="button" id="rankJoinBtn">🏆 랭킹에 올리기</button><button type="button" id="homeShareBtn">💌 친구에게 공유 +20점</button></div>
       <div id="rankList" style="font-size:15px;line-height:1.9;margin-top:8px">랭킹을 불러오는 중이에요…</div>
     </div>
   </section>
@@ -685,6 +685,17 @@ function renderHome(){
       catch(e){alert('랭킹 올리기에 실패했어요. 잠시 뒤 다시 눌러주세요.');}
     };
     loadRanking();
+    const homeShare=$('homeShareBtn');
+    if(homeShare)homeShare.onclick=async()=>{
+      const url=location.href.split('#')[0];
+      try{
+        if(navigator.share)await navigator.share({title:'히나스터디 언어퀴즈',text:'언어퀴즈 풀고 왕관 계급 올려봐! 👑',url});
+        else{await navigator.clipboard.writeText(url);alert('링크를 복사했어요! 친구에게 붙여넣어 보내주세요 💌');}
+      }catch(e){return;}
+      const d=getRankData();const today=new Date().toDateString();
+      if(d.shareDay!==today){d.shareDay=today;d.points=(d.points||0)+20;save('hinaStudy_rank',d);renderHome();alert('💌 공유 포인트 +20점 받았어요!');}
+      else alert('오늘 공유 포인트는 이미 받았어요. 내일 또 와주세요!');
+    };
   }
   $('dailyNote').textContent='오늘의 문제 10개 · 문제당 6초 · 친구와 같은 문제'+(dailyBest===null?'':' · 오늘 최고 '+dailyBest+' / 10');
 }
