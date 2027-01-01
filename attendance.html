@@ -277,11 +277,7 @@ function rankBadge(rank,size){
     if(inp){inp.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){inp.focus();},400);}
     return false;
   }
-  var SPARKLE_PRICES=[100,200,300,400,600,900,1500];
-  window.htBuySparkle=function(i){state.sparkles=state.sparkles||[];
     if(state.sparkles.indexOf(i)>=0)return;
-    if(state.points<SPARKLE_PRICES[i]){alert('포인트가 부족해! '+SPARKLE_PRICES[i]+'점 모으면 살 수 있어!');return;}
-    state.points-=SPARKLE_PRICES[i];state.sparkles.push(i);save(state);msg='✨ '+RANKS[i].name+' 반짝이를 샀어! '+SPARKLE_PRICES[i]+'점 썼어.';render();if(window.htAutoRegister)window.htAutoRegister();};
   function render(){
     var r=rankOf(state.points),today=todayKey(),done=state.last===today;
     var pct=r.next?Math.min(100,Math.round((state.points-r.cur.need)/(r.next.need-r.cur.need)*100)):100;
@@ -316,8 +312,6 @@ function rankBadge(rank,size){
       +'<div class="ht-note">🏆 <b>'+seasonLabel()+'</b> · 시즌은 1년에 2번 새로 시작해. 랭킹은 매일 밤 12시에 갱신돼!'
       +(state.points>=6000?'<br>👑 왕관 장식 <b>'+Math.floor((state.points-6000)/1000)+'개</b> (최고 계급 뒤 1,000점마다 1개)':'')
       +((state.honor&&state.honor.length)?'<br>🏅 지난 시즌 명예 기록: '+state.honor.map(function(h){return h.season+' '+h.points+'점';}).join(' · '):'')
-      +'<br>✨ <b>반짝이 상점</b> (포인트를 써서 사)<br>'
-      +RANKS.map(function(x,i){var own=(state.sparkles||[]).indexOf(i)>=0;return '<button type="button" onclick="htBuySparkle('+i+')" style="margin:3px;background:'+(own?'#059669':'#f59e0b')+';color:#fff;border:0;border-radius:99px;padding:7px 10px;font-weight:900;font-size:12.5px;cursor:pointer">'+x.name+' '+(own?'✨보유':SPARKLE_PRICES[i]+'점')+'</button>';}).join('')
       +'</div>'
       +'<div class="ht-note">💌 <b>친구에게 공유</b> · 공유를 완료하면 하루 한 번 +20점!<br/><button type="button" id="htShareBtn"'+(state.shareDay===new Date().toDateString()?' disabled':'')+' style="background:'+(state.shareDay===new Date().toDateString()?'#64748b':'#db2777')+';color:#fff;border:0;border-radius:12px;padding:10px 14px;font-weight:900;font-size:14px;cursor:pointer">'+(state.shareDay===new Date().toDateString()?'✅ 오늘 공유 완료!':'💌 공유하고 +20점 받기')+'</button><div id="htShareBox" style="margin-top:8px"></div></div>'
       +'<div class="ht-note" id="htEpisodes">📖 <b>회차 포인트</b> · 회차를 열고 1분 읽은 뒤 퀴즈를 맞히면 +80점!<br/>'
