@@ -488,7 +488,11 @@ function rankLabel(){const r=myRank();return r.cur.icon+' '+r.cur.name+' 계급 
 function addRankPoints(correct,q){
   const before=myRank().cur.name;
   const r=getRankData();
-  r.points=(r.points||0)+(correct?(q.level==='트리플S급'?20:10):2);
+  const today=todayStr();
+  if(r.dailyDate!==today){r.dailyDate=today;r.dailyEarned=0}
+  const gain=Math.min(correct?(q.level==='트리플S급'?20:10):2,Math.max(0,200-(r.dailyEarned||0)));
+  r.dailyEarned=(r.dailyEarned||0)+gain;
+  r.points=(r.points||0)+gain;
   r.answered=(r.answered||0)+1;if(correct)r.correct=(r.correct||0)+1;
   save('hinaStudy_rank',r);
   const after=myRank().cur.name;
@@ -504,7 +508,10 @@ function markAttendance(){
   const earned=st.count%7===0;
   if(earned)st.hints=(st.hints||0)+1;
   save('hinaStudy_streak',st);
-  st.justEarned=earned;
+  const before=myRank().cur.name;
+  const rd=getRankData();rd.points=(rd.points||0)+30+(earned?100:0);save('hinaStudy_rank',rd);
+  if(myRank().cur.name!==before)lastPromotion=myRank().cur.name;
+  st.justEarned=earned;st.attendancePoints=30+(earned?100:0);
   return st;
 }
 function updateHintBtn(){
@@ -598,11 +605,12 @@ function renderHome(){
   const rk=myRank();
   const friendRank=(()=>{try{const m=location.hash.match(/rank=([^&]+)/);return m?decodeURIComponent(m[1]):''}catch(e){return ''}})();
   $('streakBox').innerHTML=rankHead(rk.cur)+'<span style="font-size:21px">내 계급 <b>'+rk.cur.name+'</b> · '+rk.points+'점</span>'
-    +'<small>'+(rk.next?('다음 계급 '+rankBadge(rk.next,30)+' '+rk.next.name+'까지 '+rk.toNext+'점 남았어요 (맞히면 +10점, 트리플S급 +20점)'):'최고 계급 금관이에요! 👑')
+    +'<small>'+(rk.next?('다음 계급 '+rankBadge(rk.next,30)+' '+rk.next.name+'까지 '+rk.toNext+'점 남았어요 (맞히면 +10점, 트리플S급 +20점)'):'최고 계급 3봉왕관이에요! 👑')
     +(friendRank?'<br>👀 도전한 친구 계급: <b>'+friendRank.replace(/[<>&"]/g,'')+'</b> — 이겨보세요!':'')+'</small>'
     +(st.count>0?('🔥 연속 출석 <b>'+st.count+'일</b>'):'🌱 오늘 퀴즈를 끝내면 연속 출석이 시작돼요!')
     +'<small>'+rankLadder(rk.cur.name)+(st.last===todayStr()?'오늘 출석 완료! 내일도 이어가 보세요.':'')+(st.best>1?' (최고 기록 '+st.best+'일)':'')
-    +'<br>🎟️ 트리플S급 힌트권 <b>'+(st.hints||0)+'장</b> · 7일 개근마다 1장 (다음 보상까지 '+daysToReward+'일)'
+    +'<br>🎟️ 트리플S급 힌트권 <b>'+(st.hints||0)+'장</b> · 퀴즈 포인트는 하루 최대 200점까지예요. 출석하면 매일 30점, 7일 개근하면 보너스 100점 + 힌트권 1장 (다음 보상까지 '+daysToReward+'일)'
+    +(rk.cur.name==='3봉왕관'?(st.topReward?'<br>👑 <b>황금 왕관 칭호</b> 획득 완료 · 최고 계급 보상 힌트권 10장 받았어요!':'<br><button type="button" onclick="claimTopReward()" style="margin-top:8px;background:linear-gradient(180deg,#f7c948,#d97706);color:#3b1d00;border:0;border-radius:12px;padding:11px 16px;font-weight:900;font-size:15px;cursor:pointer">🎁 최고 계급 보상 받기 · 힌트권 10장</button>'):'<br>🎁 최고 계급 3봉왕관(6,000점) 달성하면 힌트권 10장 + 황금 왕관 칭호를 받아요!')
     +'</small>';
   const dailyBest=load(dailyKey(selectedLang),null);
   $('dailyNote').textContent='오늘의 문제 10개 · 문제당 6초 · 친구와 같은 문제'+(dailyBest===null?'':' · 오늘 최고 '+dailyBest+' / 10');
@@ -752,7 +760,7 @@ function finish(){
   }
   $('resultTitle').textContent=LANGS[selectedLang].name+' · '+MODE_NAMES[mode]+' 결과';
   $('resultStreak').innerHTML='<span style="display:block">'+rankBadge(myRank().cur,76)+'</span>'+(lastPromotion?'🎉 계급 승급! '+rankLabel()+'가 됐어요!\n':'')+rankLabel()+' · 🔥 연속 출석 '+st.count+'일'
-    +(st.justEarned?' 🎉 7일 개근 보상! 트리플S급 힌트권 1장 받았어요! (보유 '+(st.hints||0)+'장)':' 🎟️ 힌트권 '+(st.hints||0)+'장');
+    +(st.attendancePoints?' 📅 출석 포인트 +'+st.attendancePoints+'점 받았어요!':'')+(st.justEarned?' 🎉 7일 개근 보상! 보너스 100점 + 트리플S급 힌트권 1장 받았어요! (보유 '+(st.hints||0)+'장)':' 🎟️ 힌트권 '+(st.hints||0)+'장');
   $('score').textContent=score+' / '+results.length;
   $('emojiGrid').textContent=results.map(r=>r?'🟩':'🟥').join('');
   $('resultMsg').innerHTML=score===results.length?'🏆 전부 맞혔어요! 다음엔 다른 언어도 도전해 보세요.'
@@ -826,7 +834,7 @@ function saveCodeClean(data){
   const rank=(data&&data.rank)||{},att=(data&&data.attendance)||{};
   return {
     rank:{points:saveCodeNum(rank.points,999999),correct:saveCodeNum(rank.correct,999999),answered:saveCodeNum(rank.answered,999999)},
-    attendance:{last:/^\d{4}-\d{2}-\d{2}$/.test(att.last||'')?att.last:'',count:saveCodeNum(att.count,99999),best:saveCodeNum(att.best,99999),hints:saveCodeNum(att.hints,9999)}
+    attendance:{last:/^\d{4}-\d{2}-\d{2}$/.test(att.last||'')?att.last:'',count:saveCodeNum(att.count,99999),best:saveCodeNum(att.best,99999),hints:saveCodeNum(att.hints,9999),topReward:!!att.topReward}
   };
 }
 function saveCodeCurrent(){
