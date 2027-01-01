@@ -302,7 +302,7 @@ function rankBadge(rank,size){
     document.getElementById('hinatoonAttendance').innerHTML=
       '<a href="https://hinatoon.blogspot.com" style="display:block;text-align:center;text-decoration:none;background:#fff;color:#24163f;border-radius:14px;padding:13px 20px;font-weight:900;font-size:16px;margin:0 0 12px">← 히나툰 블로그로 돌아가기</a>'
       +'<div class="ht-ttl">히나툰 출석체크</div><div class="ht-sub">매일 출석하고 계급을 올려봐!</div>'
-      +'<div class="ht-badge">'+rankBadge(r.cur,100)+'</div>'
+      +'<div class="ht-badge">'+rankBadge(r.cur,84)+'</div>'
       +'<div class="ht-pts">'+(lockedNick?lockedNick.replace(/[<>&"]/g,'')+' · ':'')+'Lv.'+(1+Math.floor(state.points/100))+' '+r.cur.name+' · '+state.points.toLocaleString()+'점<span id="htMyRank"></span> · 연속 '+state.streak+'일</div>'
       +'<div class="ht-bar"><i style="width:'+(state.points%100)+'%"></i></div><div class="ht-next">다음 레벨까지 '+(100-state.points%100)+'점 · '+nextTxt+'</div>'
       +((lockedNick||state.rankNick)?'':'<input id="htTopNick" type="text" maxlength="12" placeholder="닉네임을 먼저 입력해줘 (한글·영어·숫자 2~12자)" style="width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:0;margin:8px 0 2px;font-size:15px;text-align:center"/>')
