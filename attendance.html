@@ -64,8 +64,6 @@
   .ht-day{background:rgba(255,255,255,.13);border-radius:9px;padding:8px 0;font-size:13px}
   .ht-day.ht-on{background:#f7c948;color:#3b1d00;font-weight:900}
   .ht-day.ht-today{outline:2px solid #fff}
-  .ht-day{position:relative}
-  .ht-day.ht-on::after{content:'출석완료';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:#d32f2f;border:2px solid #d32f2f;border-radius:50%;transform:rotate(-18deg) scale(.92);background:rgba(255,255,255,.25);letter-spacing:-.5px;pointer-events:none}
   .ht-day.ht-empty{background:transparent}
   .ht-all{display:flex;justify-content:center;gap:4px;flex-wrap:wrap;margin-top:16px}
   .ht-mini{font-size:12px;font-weight:800;width:68px}
@@ -287,7 +285,7 @@ function rankBadge(rank,size){
     for(var i=0;i<first;i++)cal+='<div class="ht-day ht-empty"></div>';
     for(var d=1;d<=lastDay;d++){
       var k=y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
-      cal+='<div class="ht-day'+(state.dates.indexOf(k)>=0?' ht-on':'')+(k===today?' ht-today':'')+'"'+(k===today?' onclick="htCheckToday()" style="cursor:pointer" title="눌러서 출석하기"':'')+'>'+d+(state.dates.indexOf(k)>=0?'<span style="display:block;font-size:10px;font-weight:900;color:#d32f2f;border:2px solid #d32f2f;border-radius:999px;transform:rotate(-14deg);margin:2px 1px 0;background:rgba(255,255,255,.55)">출석완료</span>':'')+'</div>';
+      cal+='<div class="ht-day'+(state.dates.indexOf(k)>=0?' ht-on':'')+(k===today?' ht-today':'')+'"'+(k===today?' onclick="htCheckToday()" style="cursor:pointer" title="눌러서 출석하기"':'')+'>'+d+'</div>';
     }
     var all=RANKS.map(function(x){return '<div class="ht-mini">'+rankBadge(x,52)+'<div>'+x.name+'</div><div class="ht-mini-pt">'+x.need.toLocaleString()+'점</div></div>';}).join('');
     var lockedNick='';
