@@ -189,7 +189,7 @@
     <div class="review" id="review"></div>
     <button class="btn" id="againBtn">새 문제로 다시 풀기</button>
     <button class="btn secondary" id="retryWrongBtn">틀린 문제만 다시 풀기</button>
-    <p class="center" id="resultStreak" style="line-height:1.7;font-weight:900"></p>
+    <p class="center" id="resultStreak" style="line-height:1.7;font-weight:900;white-space:pre-line"></p>
     <button class="btn secondary" id="shareBtn">📤 점수 공유하기</button>
     <button class="btn secondary" id="homeBtn">언어 다시 고르기</button>
   </section>
@@ -239,7 +239,39 @@ function getStreak(){
   if(st.hints===undefined){st.hints=Math.floor((st.count||0)/7);save('hinaStudy_streak',st)}
   return st;
 }
-function streakBadge(count){return count>=30?'🏆 전설 배지':count>=14?'🔥 불꽃 배지':count>=7?'⭐ 별 배지':count>=3?'🌿 새싹 배지':count>=1?'🌱 첫걸음 배지':'배지 없음'}
+// 계급 배지: 아이언부터 챌린저까지. 맞히면 점수가 쌓이고, 기록은 이 기기에 남아 다시 와도 계급이 보인다.
+const RANKS=[
+ {name:'아이언',icon:'🔩',need:0},{name:'브론즈',icon:'🥉',need:100},{name:'실버',icon:'🥈',need:250},
+ {name:'골드',icon:'🥇',need:500},{name:'플래티넘',icon:'💠',need:800},{name:'에메랄드',icon:'💚',need:1200},
+ {name:'다이아몬드',icon:'💎',need:1700},{name:'마스터',icon:'👑',need:2300},
+ {name:'그랜드마스터',icon:'🔥',need:3000},{name:'챌린저',icon:'🏆',need:4000}
+];
+let lastPromotion=null;
+function getRankData(){
+  let r=load('hinaStudy_rank',null);
+  if(!r){ // 기존 사용자는 지금까지 푼 문제 수로 시작 점수를 준다
+    let seen=0;Object.keys(LANGS).forEach(c=>seen+=getSeen(c).length);
+    r={points:seen*5,correct:0,answered:seen};save('hinaStudy_rank',r);
+  }
+  return r;
+}
+function rankInfo(points){
+  let cur=RANKS[0],next=null;
+  for(let i=0;i<RANKS.length;i++){if(points>=RANKS[i].need)cur=RANKS[i];else{next=RANKS[i];break}}
+  return {cur,next,toNext:next?next.need-points:0,points};
+}
+function myRank(){return rankInfo(getRankData().points||0)}
+function rankLabel(){const r=myRank();return r.cur.icon+' '+r.cur.name+' 계급 · '+r.points+'점'}
+function addRankPoints(correct,q){
+  const before=myRank().cur.name;
+  const r=getRankData();
+  r.points=(r.points||0)+(correct?(q.level==='트리플S급'?20:10):2);
+  r.answered=(r.answered||0)+1;if(correct)r.correct=(r.correct||0)+1;
+  save('hinaStudy_rank',r);
+  const after=myRank().cur.name;
+  if(after!==before)lastPromotion=after;
+}
+function streakBadge(count){return rankLabel()}
 function markAttendance(){
   const st=getStreak(),today=todayStr();
   if(st.last===today)return st;
@@ -340,8 +372,13 @@ function renderHome(){
   $('wrongBtn').innerHTML=wrongCount?('⚔️ 틀린 단어 복습전<small>틀린 문제 '+wrongCount+'개만 다시 나와요</small>'):'⚔️ 틀린 단어 복습전<small>아직 틀린 문제가 없어요</small>';
   const st=getStreak();
   const daysToReward=((7-(st.count%7))%7)||7;
-  $('streakBox').innerHTML=(st.count>0?('🔥 연속 출석 <b>'+st.count+'일</b> · '+streakBadge(st.count)):'🌱 오늘 퀴즈를 끝내면 연속 출석이 시작돼요!')
-    +'<small>'+(st.last===todayStr()?'오늘 출석 완료! 내일도 이어가 보세요.':'3일 🌿 · 7일 ⭐ · 14일 🔥 · 30일 🏆 배지를 모아보세요.')+(st.best>1?' (최고 기록 '+st.best+'일)':'')
+  const rk=myRank();
+  const friendRank=(()=>{try{const m=location.hash.match(/rank=([^&]+)/);return m?decodeURIComponent(m[1]):''}catch(e){return ''}})();
+  $('streakBox').innerHTML='<span style="font-size:19px">'+rk.cur.icon+' 내 계급 <b>'+rk.cur.name+'</b> · '+rk.points+'점</span>'
+    +'<small>'+(rk.next?('다음 계급 '+rk.next.icon+' '+rk.next.name+'까지 '+rk.toNext+'점 남았어요 (맞히면 +10점, 트리플S급 +20점)'):'최고 계급 챌린저예요! 🏆')
+    +(friendRank?'<br>👀 도전한 친구 계급: <b>'+friendRank.replace(/[<>&"]/g,'')+'</b> — 이겨보세요!':'')+'</small>'
+    +(st.count>0?('🔥 연속 출석 <b>'+st.count+'일</b>'):'🌱 오늘 퀴즈를 끝내면 연속 출석이 시작돼요!')
+    +'<small>'+(st.last===todayStr()?'오늘 출석 완료! 내일도 이어가 보세요.':'아이언 🔩 → 브론즈 🥉 → 실버 🥈 → 골드 🥇 → 플래티넘 💠 → 에메랄드 💚 → 다이아몬드 💎 → 마스터 👑 → 그랜드마스터 🔥 → 챌린저 🏆')+(st.best>1?' (최고 기록 '+st.best+'일)':'')
     +'<br>🎟️ 트리플S급 힌트권 <b>'+(st.hints||0)+'장</b> · 7일 개근마다 1장 (다음 보상까지 '+daysToReward+'일)</small>';
   const dailyBest=load(dailyKey(selectedLang),null);
   $('dailyNote').textContent='오늘의 문제 10개 · 문제당 6초 · 친구와 같은 문제'+(dailyBest===null?'':' · 오늘 최고 '+dailyBest+' / 10');
@@ -461,6 +498,7 @@ function answer(text,btn){
     ?(orderBuilt.length===orderTokens.length&&orderBuilt.every((v,i)=>v===i))
     :text===q.answer;
   results.push(correct);
+  addRankPoints(correct,q);
   if(!correct)wrongNow.push(q);
   markSeen(selectedLang,q.id);
   markWrong(selectedLang,q.id,!correct);
@@ -489,7 +527,7 @@ function finish(){
     if(score>prev)save(dailyKey(selectedLang),score);
   }
   $('resultTitle').textContent=LANGS[selectedLang].name+' · '+MODE_NAMES[mode]+' 결과';
-  $('resultStreak').textContent='🔥 연속 출석 '+st.count+'일 · '+streakBadge(st.count)
+  $('resultStreak').textContent=(lastPromotion?'🎉 계급 승급! '+rankLabel()+'가 됐어요!\n':'')+rankLabel()+' · 🔥 연속 출석 '+st.count+'일'
     +(st.justEarned?' 🎉 7일 개근 보상! 트리플S급 힌트권 1장 받았어요! (보유 '+(st.hints||0)+'장)':' 🎟️ 힌트권 '+(st.hints||0)+'장');
   $('score').textContent=score+' / '+results.length;
   $('emojiGrid').textContent=results.map(r=>r?'🟩':'🟥').join('');
@@ -540,6 +578,7 @@ $('resetBtn').onclick=()=>{
     localStorage.removeItem(bestKey(code));
   });
   localStorage.removeItem('hinaStudy_streak');
+  localStorage.removeItem('hinaStudy_rank');
   Object.keys(localStorage).filter(k=>k.startsWith('hinaStudy_daily_')).forEach(k=>localStorage.removeItem(k));
   renderHome();
 };
@@ -548,10 +587,10 @@ $('shareBtn').onclick=async()=>{
   const text='📚 히나 언어퀴즈 · '+LANGS[selectedLang].name+' '+MODE_NAMES[lastResult.mode]
     +(lastResult.mode==='daily'?' ('+todayStr()+')':'')
     +'\n'+lastResult.score+' / '+lastResult.total+'\n'+lastResult.grid
-    +(st.count>0?'\n🔥 연속 출석 '+st.count+'일 · '+streakBadge(st.count):'')
-    +'\n너도 도전해봐! '+location.href.split('#')[0]
+    +'\n'+rankLabel()+(st.count>0?' · 🔥 연속 출석 '+st.count+'일':'')
+    +'\n너도 도전해봐! '+location.href.split('#')[0]+'#rank='+encodeURIComponent(rankLabel())
     +'\n#히나스터디 #히나언어퀴즈';
-  if(navigator.share){try{await navigator.share({title:'히나 언어퀴즈',text,url:location.href.split('#')[0]})}catch(e){}}
+  if(navigator.share){try{await navigator.share({title:'히나 언어퀴즈',text,url:location.href.split('#')[0]+'#rank='+encodeURIComponent(rankLabel())})}catch(e){}}
   else{await navigator.clipboard.writeText(text);$('shareBtn').textContent='복사 완료! 붙여넣어 공유하세요';setTimeout(()=>$('shareBtn').textContent='📤 점수 공유하기',2000)}
 };
 $('langToggle').onclick=()=>{othersOpen=!othersOpen;renderHome()};
