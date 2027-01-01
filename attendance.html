@@ -333,15 +333,16 @@ function rankBadge(rank,size){
           if(k==='히나툰')return;
           if(!byNick[k]||x.day>byNick[k].day)byNick[k]=x;
         });
-        var list=Object.keys(byNick).map(function(k){return byNick[k];})
-          .sort(function(a,b){return b.points-a.points;}).slice(0,30);
+        var allList=Object.keys(byNick).map(function(k){return byNick[k];})
+          .sort(function(a,b){return b.points-a.points;});
+        var list=allList.slice(0,30);
         var myEl=document.getElementById('htMyRank');
         if(myEl){
           var myNick=state.rankNick||'';
           try{if(!myNick)myNick=localStorage.getItem('hinatoon_nick')||'';}catch(e){}
           if(htNormNick(myNick)==='히나툰'){myEl.textContent=' · 👑 운영자';}
           else if(myNick){
-            var others=list.filter(function(x){return htNormNick(x.nick)!==htNormNick(myNick);});
+            var others=allList.filter(function(x){return htNormNick(x.nick)!==htNormNick(myNick);});
             var myRank=others.filter(function(x){return x.points>state.points;}).length+1;
             var inList=list.some(function(x){return htNormNick(x.nick)===htNormNick(myNick);});
             myEl.textContent=' · 🏆 '+(inList?'현재 ':'예상 ')+myRank+'위'+(inList?'':' (내일 반영)');
