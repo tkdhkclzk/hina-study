@@ -69,6 +69,46 @@
   footer{margin-top:18px;color:#7a879e;font-size:12px;text-align:center;line-height:1.7}
   .hidden{display:none}
   @media(max-width:430px){body{padding:22px 12px 28px}h1{font-size:32px}.sub{font-size:12px}.card{padding:20px 16px;border-radius:20px}.intro{font-size:14px}.level{font-size:12.5px;padding:10px 1px}.levels{gap:5px}.langwrap{grid-template-columns:1fr 1fr 1fr 38px;gap:7px}.langwrap.two-main{grid-template-columns:1fr 1fr 38px}.lang{padding:14px 4px}.lang.main{padding:18px 4px 14px}.lang.main .flag{font-size:34px}.lang.main b{font-size:19px}.lang b{font-size:16px}.otherlangs{gap:7px}.q{font-size:21px}}
+
+  /* 모바일 전체 점검: 긴 문장·버튼·격자가 화면 밖으로 나가지 않게 */
+  html,body{overflow-x:clip}
+  header,main,footer{width:100%;min-width:0}
+  header,footer,.sub,.intro,.note,.langhint,.meta,.badge,.sponsor{overflow-wrap:anywhere}
+  .langwrap{grid-template-columns:repeat(3,minmax(0,1fr)) 44px}
+  .langwrap.two-main{grid-template-columns:repeat(2,minmax(0,1fr)) 44px}
+  .otherlangs{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .levels{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .lang,.level,.choice,.btn,.speak{min-width:0;max-width:100%}
+  .lang b,.lang small{overflow-wrap:anywhere}
+  .meta{gap:10px}.meta span{min-width:0;overflow-wrap:anywhere}
+  .badge{max-width:100%;overflow-wrap:anywhere}
+  .choices{grid-template-columns:minmax(0,1fr)}
+  .choice{width:100%}
+  .btn,.speak{overflow-wrap:anywhere;white-space:normal}
+  .grid{max-width:100%;overflow-wrap:anywhere;word-break:break-all}
+  @media(max-width:430px){
+    .langwrap{grid-template-columns:repeat(3,minmax(0,1fr)) 38px}
+    .langwrap.two-main{grid-template-columns:repeat(2,minmax(0,1fr)) 38px}
+    /* 난이도 5개를 한 줄에 억지로 넣으면 '트리플S급'이 잘려서 3+2로 나눈다 */
+    .levels{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .level[data-level="트리플S급"]{grid-column:span 2}
+    .level{font-size:13.5px;padding:11px 2px}
+    .grid{font-size:26px;letter-spacing:2px}
+    .big{font-size:48px}
+  }
+  @media(max-width:360px){
+    body{padding:20px 10px 26px}
+    h1{font-size:29px}
+    .card{padding:18px 14px}
+    .lang.main{padding:16px 2px 12px}
+    .lang.main .flag{font-size:30px}
+    .lang.main b{font-size:17px}
+    .lang b{font-size:15px}
+    .lang small{font-size:10.5px}
+    .q{font-size:20px}
+    .choice{font-size:16px;padding:13px 12px}
+    .btn{font-size:16px;padding:14px 10px}
+  }
 </style>
 </head>
 <body>
