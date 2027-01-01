@@ -827,8 +827,8 @@ function renderHome(){
     +'<small>'+(rk.next?('다음 계급 '+rankBadge(rk.next,30)+' '+rk.next.name+'까지 '+rk.toNext+'점 남았어요 (맞히면 +10점, 트리플S급 +20점)'):'최고 계급 3봉왕관이에요! 👑')
     +(friendRank?'<br>👀 도전한 친구 계급: <b>'+friendRank.replace(/[<>&"]/g,'')+'</b> — 이겨보세요!':'')+'</small>'
     +(st.count>0?('🔥 연속 출석 <b>'+st.count+'일</b>'):'🌱 출석체크를 누르면 연속 출석이 시작돼요!')
-    +(lockedNick()?'':'<br><input id="studyTopNick" type="text" maxlength="12" oninput="previewPrevSeason(this.value)" placeholder="닉네임을 먼저 설정해줘! 정해야 포인트를 받아 (한글·영어·숫자 2~12자)" style="width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:1.5px solid rgba(124,58,237,.4);margin-top:9px;font-size:15px;text-align:center;background:rgba(255,255,255,.92);color:#17233b"/>')
     +'<br><button type="button" onclick="claimAttendance()" '+(st.last===todayStr()?'disabled ':'')+'style="margin-top:9px;background:'+(st.last===todayStr()?'#cbd5e1':'linear-gradient(180deg,#34d399,#059669)')+';color:#fff;border:0;border-radius:14px;padding:13px 20px;font-weight:900;font-size:17px;cursor:pointer;width:100%">'+(st.last===todayStr()?'✅ 오늘 출석 완료! 내일 또 와줘':'📅 출석체크하고 +30점 받기')+'</button>'
+    +(lockedNick()?'':'<br><input id="studyTopNick" type="text" maxlength="12" oninput="previewPrevSeason(this.value)" placeholder="닉네임을 먼저 설정해줘! 정해야 포인트를 받아 (한글·영어·숫자 2~12자)" style="width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:1.5px solid rgba(124,58,237,.4);margin-top:9px;font-size:15px;text-align:center;background:rgba(255,255,255,.92);color:#17233b"/>')
     +attendanceCalendar(st)
     +'<small>'+rankLadder(rk.cur.name)+(st.last===todayStr()?'오늘 출석 완료! 내일도 이어가 보세요.':'')+(st.best>1?' (최고 기록 '+st.best+'일)':'')
     +'<br>🎟️ 트리플S급 힌트권 <b>'+(st.hints||0)+'장</b> · 퀴즈 포인트는 하루 최대 200점까지예요. 출석하면 매일 30점, 7일 개근하면 보너스 100점 + 힌트권 1장 (다음 보상까지 '+daysToReward+'일)'
