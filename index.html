@@ -505,9 +505,12 @@ function sparkleOwned(){return getStreak().sparkles||[]}
 function buySparkle(i){
   const st=getStreak();st.sparkles=st.sparkles||[];
   if(st.sparkles.includes(i))return;
-  if((getRankData().points||0)<SPARKLE_PRICES[i]){alert('포인트가 부족해요. '+SPARKLE_PRICES[i]+'점 모으면 살 수 있어요!');return}
-  st.sparkles.push(i);save('hinaStudy_streak',st);renderHome();
-  alert('✨ '+RANKS[i].name+' 반짝이를 샀어요! 계급 포인트는 그대로예요.');
+  const rd=getRankData();
+  if((rd.points||0)<SPARKLE_PRICES[i]){alert('포인트가 부족해요. '+SPARKLE_PRICES[i]+'점 모으면 살 수 있어요!');return}
+  if(!confirm('✨ '+RANKS[i].name+' 반짝이를 '+SPARKLE_PRICES[i]+'점 써서 살까요? 포인트가 실제로 깎이고 랭킹에도 반영돼요!'))return;
+  rd.points=(rd.points||0)-SPARKLE_PRICES[i];save('hinaStudy_rank',rd);
+  st.sparkles.push(i);save('hinaStudy_streak',st);renderHome();autoSubmitRanking();
+  alert('✨ '+RANKS[i].name+' 반짝이를 샀어요! '+SPARKLE_PRICES[i]+'점 썼고, 남은 포인트는 '+rd.points+'점이에요.');
 }
 function rankInfo(points){
   let cur=RANKS[0],next=null;
@@ -807,7 +810,7 @@ function renderHome(){
     +'<br>🏆 <b>'+seasonLabel()+'</b> · 시즌은 2개월마다 새로 시작해요. 랭킹은 오늘 올리면 내일부터 보여요!'
     +((rk.points>=6000)?'<br>👑 왕관 장식 <b>'+Math.floor((rk.points-6000)/1000)+'개</b> '+'💎⭐'.repeat(Math.min(5,Math.floor((rk.points-6000)/1000)))+' (최고 계급 뒤 1,000점마다 1개)':'')
     +(((getRankData().honor||[]).length)?'<br>🏅 지난 시즌 명예 기록: '+getRankData().honor.map(h=>h.season+' 시즌 '+h.points+'점').join(' · '):'')
-    +'<br>✨ <b>반짝이 상점</b> (계급 포인트는 안 깎여요)<br>'
+    +'<br>✨ <b>반짝이 상점</b> (포인트를 써서 사요 · 사면 그만큼 깎여요)<br>'
     +RANKS.map((r,i)=>'<button type="button" onclick="buySparkle('+i+')" style="margin:3px;background:'+(sparkleOwned().includes(i)?'#059669':'#f59e0b')+';color:#fff;border:0;border-radius:99px;padding:7px 10px;font-weight:900;font-size:12.5px;cursor:pointer">'+r.name+' '+(sparkleOwned().includes(i)?'✨보유':SPARKLE_PRICES[i]+'점')+'</button>').join('')
     +'</small>';
   const dailyBest=load(dailyKey(selectedLang),null);
