@@ -126,6 +126,19 @@
     .choice{font-size:16px;padding:13px 12px}
     .btn{font-size:16px;padding:14px 10px}
   }
+
+  /* 자체 디자인 계급 배지: 계급이 높을수록 날개·왕관·빛이 늘어난다 */
+  .rankbadge{display:inline-block;vertical-align:middle;line-height:0}
+  .rankbadge svg{display:block;overflow:visible}
+  .rankbadge.big{animation:rankFloat 2.6s ease-in-out infinite}
+  .rankbadge.top svg{animation:rankGlow 1.8s ease-in-out infinite}
+  @keyframes rankFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+  @keyframes rankGlow{0%,100%{filter:drop-shadow(0 0 3px rgba(255,209,102,.65))}50%{filter:drop-shadow(0 0 13px rgba(255,107,157,.95))}}
+  .rankladder{display:flex;flex-wrap:wrap;justify-content:center;gap:3px;margin:9px 0 3px}
+  .rankladder figure{width:45px;margin:0;text-align:center;font-size:9.5px;font-weight:800;line-height:1.25;opacity:.72}
+  .rankladder figure.cur{opacity:1;transform:scale(1.14)}
+  .rankladder figcaption{margin-top:1px;white-space:nowrap}
+  @media(prefers-reduced-motion:reduce){.rankbadge.big,.rankbadge.top svg{animation:none}}
 </style>
 </head>
 <body>
@@ -241,11 +254,49 @@ function getStreak(){
 }
 // 계급 배지: 아이언부터 챌린저까지. 맞히면 점수가 쌓이고, 기록은 이 기기에 남아 다시 와도 계급이 보인다.
 const RANKS=[
- {name:'아이언',icon:'🔩',need:0},{name:'브론즈',icon:'🥉',need:100},{name:'실버',icon:'🥈',need:250},
- {name:'골드',icon:'🥇',need:500},{name:'플래티넘',icon:'💠',need:800},{name:'에메랄드',icon:'💚',need:1200},
- {name:'다이아몬드',icon:'💎',need:1700},{name:'마스터',icon:'👑',need:2300},
- {name:'그랜드마스터',icon:'🔥',need:3000},{name:'챌린저',icon:'🏆',need:4000}
+ {name:'아이언',icon:'🔩',need:0,c:['#9aa3ad','#4b5563'],gem:'#d1d5db',trim:'#2f3742'},
+ {name:'브론즈',icon:'🥉',need:100,c:['#d98a4b','#7c3f16'],gem:'#f2b26b',trim:'#5b2c0d'},
+ {name:'실버',icon:'🥈',need:250,c:['#eef2f7','#8fa3b8'],gem:'#ffffff',trim:'#64748b'},
+ {name:'골드',icon:'🥇',need:500,c:['#ffe27a','#d99a16'],gem:'#fff3b0',trim:'#9a6700'},
+ {name:'플래티넘',icon:'💠',need:800,c:['#9ff3ff','#1597b8'],gem:'#d9fbff',trim:'#0b6f8c'},
+ {name:'에메랄드',icon:'💚',need:1200,c:['#5eead4','#059669'],gem:'#bbf7d0',trim:'#047857'},
+ {name:'다이아몬드',icon:'💎',need:1700,c:['#b8dcff','#2563eb'],gem:'#eff6ff',trim:'#1e40af'},
+ {name:'마스터',icon:'👑',need:2300,c:['#e9b8ff','#7c3aed'],gem:'#f5d0fe',trim:'#5b21b6'},
+ {name:'그랜드마스터',icon:'🔥',need:3000,c:['#ffb25e','#dc2626'],gem:'#ffe4e6',trim:'#991b1b'},
+ {name:'챌린저',icon:'🏆',need:4000,c:['#fff3a6','#ff6b9d'],gem:'#ffffff',trim:'#b45309'}
 ];
+// 히나 자체 배지: 방패에서 시작해 날개·보석·왕관·빛살이 단계마다 늘어난다. 외부 게임 아이콘을 따라 만들지 않았다.
+function rankBadge(rank,size){
+  size=size||72;const i=Math.max(0,RANKS.indexOf(rank)),id='hinaRank'+i+'_'+size;
+  const stops=i===9
+    ?'<stop offset="0" stop-color="#fff7ad"/><stop offset=".35" stop-color="#6ee7ff"/><stop offset=".65" stop-color="#c084fc"/><stop offset="1" stop-color="#ff6b9d"/>'
+    :'<stop offset="0" stop-color="'+rank.c[0]+'"/><stop offset="1" stop-color="'+rank.c[1]+'"/>';
+  let back='';
+  if(i>=8)back+='<path d="M50 2 C58 16 74 18 72 34 C84 27 88 42 80 52 C92 54 88 72 74 76 L26 76 C12 72 8 54 20 52 C12 42 16 27 28 34 C26 18 42 16 50 2Z" fill="'+(i===9?'#ffd166':'#f97316')+'" opacity=".38"/>';
+  if(i===9){for(let a=0;a<12;a++){const r=a*Math.PI/6,x1=50+Math.cos(r)*34,y1=48+Math.sin(r)*34,x2=50+Math.cos(r)*47,y2=48+Math.sin(r)*47;back+='<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="#ffd166" stroke-width="3" stroke-linecap="round" opacity=".85"/>'}}
+  let wings='';
+  if(i>=3){
+    const layers=i>=7?3:(i>=5?2:1);
+    for(let l=0;l<layers;l++){const y=38+l*11,s=1-l*.16;
+      wings+='<path d="M29 '+(y+8)+' C14 '+(y-4)+' 5 '+(y-2)+' 2 '+(y+3)+' C11 '+(y+8)+' 20 '+(y+13)+' 29 '+(y+16)+'Z" fill="url(#'+id+')" stroke="'+rank.trim+'" stroke-width="2" opacity="'+(1-l*.18)+'"/>';
+      wings+='<path d="M71 '+(y+8)+' C86 '+(y-4)+' 95 '+(y-2)+' 98 '+(y+3)+' C89 '+(y+8)+' 80 '+(y+13)+' 71 '+(y+16)+'Z" fill="url(#'+id+')" stroke="'+rank.trim+'" stroke-width="2" opacity="'+(1-l*.18)+'"/>';
+    }
+  }
+  let crown='';
+  if(i>=7)crown='<path d="M34 17 L40 6 L47 15 L50 3 L53 15 L60 6 L66 17 L63 24 L37 24Z" fill="#ffd166" stroke="#b45309" stroke-width="2" stroke-linejoin="round"/><circle cx="50" cy="17" r="3" fill="'+rank.gem+'"/>';
+  const chevrons=Array.from({length:Math.min(4,Math.floor(i/2)+ (i>0?1:0))},(_,k)=>'<path d="M38 '+(76-k*6)+' L50 '+(70-k*6)+' L62 '+(76-k*6)+'" fill="none" stroke="'+rank.gem+'" stroke-width="3" stroke-linecap="round" opacity=".95"/>').join('');
+  const sparkles=i>=6?'<path d="M24 24 l2 6 6 2 -6 2 -2 6 -2-6 -6-2 6-2Z M78 20 l1.6 5 5 1.6 -5 1.6 -1.6 5 -1.6-5 -5-1.6 5-1.6Z" fill="#fff" opacity=".95"/>':'';
+  return '<span class="rankbadge'+(size>=70?' big':'')+(i>=8?' top':'')+'" role="img" aria-label="'+rank.name+' 계급 배지"><svg width="'+size+'" height="'+size+'" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="1" y2="1">'+stops+'</linearGradient></defs>'
+    +back+wings+crown
+    +'<path d="M50 14 L76 23 V48 C76 68 65 82 50 91 C35 82 24 68 24 48 V23Z" fill="url(#'+id+')" stroke="'+rank.trim+'" stroke-width="'+(i>=7?4:3)+'" stroke-linejoin="round"/>'
+    +'<path d="M50 22 L68 28 V47 C68 61 60 72 50 79 C40 72 32 61 32 47 V28Z" fill="rgba(255,255,255,.20)" stroke="rgba(255,255,255,.75)" stroke-width="1.6"/>'
+    +'<path d="M50 31 L61 45 L50 64 L39 45Z" fill="'+rank.gem+'" stroke="'+rank.trim+'" stroke-width="2.4" stroke-linejoin="round"/>'
+    +'<path d="M39 45 H61 M50 31 L45 45 L50 64 L55 45" fill="none" stroke="'+rank.trim+'" stroke-width="1.3" opacity=".55"/>'
+    +chevrons+sparkles+'</svg></span>';
+}
+function rankLadder(curName){
+  return '<span class="rankladder">'+RANKS.map(r=>'<figure class="'+(r.name===curName?'cur':'')+'">'+rankBadge(r,38)+'<figcaption>'+r.name+'</figcaption></figure>').join('')+'</span>';
+}
 let lastPromotion=null;
 function getRankData(){
   let r=load('hinaStudy_rank',null);
@@ -374,11 +425,11 @@ function renderHome(){
   const daysToReward=((7-(st.count%7))%7)||7;
   const rk=myRank();
   const friendRank=(()=>{try{const m=location.hash.match(/rank=([^&]+)/);return m?decodeURIComponent(m[1]):''}catch(e){return ''}})();
-  $('streakBox').innerHTML='<span style="font-size:19px">'+rk.cur.icon+' 내 계급 <b>'+rk.cur.name+'</b> · '+rk.points+'점</span>'
-    +'<small>'+(rk.next?('다음 계급 '+rk.next.icon+' '+rk.next.name+'까지 '+rk.toNext+'점 남았어요 (맞히면 +10점, 트리플S급 +20점)'):'최고 계급 챌린저예요! 🏆')
+  $('streakBox').innerHTML='<span style="display:block">'+rankBadge(rk.cur,92)+'</span><span style="font-size:21px">내 계급 <b>'+rk.cur.name+'</b> · '+rk.points+'점</span>'
+    +'<small>'+(rk.next?('다음 계급 '+rankBadge(rk.next,30)+' '+rk.next.name+'까지 '+rk.toNext+'점 남았어요 (맞히면 +10점, 트리플S급 +20점)'):'최고 계급 챌린저예요! 🏆')
     +(friendRank?'<br>👀 도전한 친구 계급: <b>'+friendRank.replace(/[<>&"]/g,'')+'</b> — 이겨보세요!':'')+'</small>'
     +(st.count>0?('🔥 연속 출석 <b>'+st.count+'일</b>'):'🌱 오늘 퀴즈를 끝내면 연속 출석이 시작돼요!')
-    +'<small>'+(st.last===todayStr()?'오늘 출석 완료! 내일도 이어가 보세요.':'아이언 🔩 → 브론즈 🥉 → 실버 🥈 → 골드 🥇 → 플래티넘 💠 → 에메랄드 💚 → 다이아몬드 💎 → 마스터 👑 → 그랜드마스터 🔥 → 챌린저 🏆')+(st.best>1?' (최고 기록 '+st.best+'일)':'')
+    +'<small>'+rankLadder(rk.cur.name)+(st.last===todayStr()?'오늘 출석 완료! 내일도 이어가 보세요.':'')+(st.best>1?' (최고 기록 '+st.best+'일)':'')
     +'<br>🎟️ 트리플S급 힌트권 <b>'+(st.hints||0)+'장</b> · 7일 개근마다 1장 (다음 보상까지 '+daysToReward+'일)</small>';
   const dailyBest=load(dailyKey(selectedLang),null);
   $('dailyNote').textContent='오늘의 문제 10개 · 문제당 6초 · 친구와 같은 문제'+(dailyBest===null?'':' · 오늘 최고 '+dailyBest+' / 10');
@@ -527,7 +578,7 @@ function finish(){
     if(score>prev)save(dailyKey(selectedLang),score);
   }
   $('resultTitle').textContent=LANGS[selectedLang].name+' · '+MODE_NAMES[mode]+' 결과';
-  $('resultStreak').textContent=(lastPromotion?'🎉 계급 승급! '+rankLabel()+'가 됐어요!\n':'')+rankLabel()+' · 🔥 연속 출석 '+st.count+'일'
+  $('resultStreak').innerHTML='<span style="display:block">'+rankBadge(myRank().cur,76)+'</span>'+(lastPromotion?'🎉 계급 승급! '+rankLabel()+'가 됐어요!\n':'')+rankLabel()+' · 🔥 연속 출석 '+st.count+'일'
     +(st.justEarned?' 🎉 7일 개근 보상! 트리플S급 힌트권 1장 받았어요! (보유 '+(st.hints||0)+'장)':' 🎟️ 힌트권 '+(st.hints||0)+'장');
   $('score').textContent=score+' / '+results.length;
   $('emojiGrid').textContent=results.map(r=>r?'🟩':'🟥').join('');
