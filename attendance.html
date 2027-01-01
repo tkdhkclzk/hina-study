@@ -327,6 +327,7 @@ function rankBadge(rank,size){
       +'<span id="htRankList" style="font-size:19px;font-weight:800;line-height:2">랭킹을 불러오는 중이야…</span>'
       +'<div style="margin-top:8px;font-size:13px;line-height:1.6">✨ 닉네임을 정해야 포인트를 받을 수 있어! 출석하면 랭킹에 <b>자동으로</b> 올라가고, 포인트를 받을 때마다 자동 반영돼.</div><div class="ht-code" style="display:none"><input id="htNickText" type="text" maxlength="12" placeholder="닉네임 (예: 웹툰러버)"'+(lockedNick?' readonly':'')+'/><div class="ht-code-btns"><button type="button" id="htRankJoin">🏆 랭킹에 올리기</button></div>'
       +'<div style="margin-top:8px;font-size:12px;opacity:.9">'+(operatorFixed?'운영자 닉네임은 시즌이 바뀌어도 고정돼!':lockedNick?'닉네임은 시즌마다 한 사람당 1개만 만들 수 있어. 점수만 갱신돼!':'닉네임은 한글·영어·숫자 2~12자, 띄어쓰기·특수문자는 안 돼. 시즌마다 한 사람당 1개만 만들 수 있으니 신중히 정해줘!')+'</div></div></div>'
+      +(operatorFixed?'<div class="ht-note" id="htOpStats">👑 <b>운영자만 보이는 통계</b><br/><span id="htOpStatsBody">불러오는 중이야…</span></div>':'')
       +'<div class="ht-note">출석 하루 30점, 7일 연속 개근하면 보너스 100점!<br/>기록은 이 기기 브라우저에 저장돼. 기기를 바꿀 땐 아래 저장 코드를 복사해서 이어가줘.</div>'
       +'<div class="ht-code"><input id="htCodeText" type="text" placeholder="저장 코드 붙여넣기"/><div class="ht-code-btns"><button type="button" id="htCodeCopy">📋 코드 복사</button><button type="button" id="htCodeImport">✅ 이어하기</button></div><div id="htCodeStatus" class="ht-next"></div></div>';
     var RANK_API='https://firestore.googleapis.com/v1/projects/hina-ranking/databases/(default)/documents';
@@ -344,6 +345,15 @@ function rankBadge(rank,size){
           if(k==='히나툰')return;
           if(!byNick[k]||x.day>byNick[k].day)byNick[k]=x;
         });
+        var opEl=document.getElementById('htOpStatsBody');
+        if(opEl){
+          var regSet={};
+          (data.documents||[]).forEach(function(d){var f=d.fields||{};var a=(f.app||{}).stringValue;if((a==='hinatoon'||a==='hinatoon-pending')&&(f.season||{}).stringValue===seasonKey()){var nn=htNormNick((f.nick||{}).stringValue);if(nn&&nn!=='히나툰')regSet[nn]=1;}});
+          var regCount=Object.keys(regSet).length;
+          var visits=0;
+          (data.documents||[]).forEach(function(d){if(d.name&&d.name.indexOf('hinatoon_visits')>=0){visits=Number(((d.fields||{}).points||{}).integerValue||0);}});
+          opEl.innerHTML='방문자수(출석 화면 누적): <b>'+visits.toLocaleString()+'회</b><br/>닉네임 등록 유저: <b>'+regCount.toLocaleString()+'명</b> (이번 시즌)';
+        }
         var allList=Object.keys(byNick).map(function(k){return byNick[k];})
           .sort(function(a,b){return b.points-a.points;});
         var list=allList.slice(0,30);
@@ -365,6 +375,16 @@ function rankBadge(rank,size){
         el.innerHTML=list.map(function(x,i){var st=i===0?'background:linear-gradient(135deg,#f7c948,#f59e0b);color:#3a2400;border-radius:14px;padding:10px 12px;font-size:22px;box-shadow:0 0 18px rgba(247,201,72,.65)':i===1?'background:rgba(226,232,240,.22);border-radius:12px;padding:6px 10px':i===2?'background:rgba(217,119,6,.25);border-radius:12px;padding:6px 10px':'padding:2px 10px';return '<div style="'+st+';margin:4px 0">'+(i===0?'👑 ':'')+((i+1)+'위')+' <b>'+x.nick.replace(/[<>&"]/g,'')+'</b> <span style="display:inline-block;vertical-align:middle">'+rankBadge(rankOf(x.points).cur,30)+'</span> Lv.'+(1+Math.floor(x.points/100))+' '+rankOf(x.points).cur.name+' · '+x.points.toLocaleString()+'점'+(i===0?' 👑':'')+'</div>';}).join('');
       }).catch(function(){var el=document.getElementById('htRankList');if(el)el.textContent='랭킹을 불러오지 못했어. 잠시 뒤 다시 봐줘.';});
     }
+    try{
+      if(!sessionStorage.getItem('hinatoon_visit_counted')){
+        sessionStorage.setItem('hinatoon_visit_counted','1');
+        fetch(RANK_API+'/rankings/hinatoon_visits?key='+RANK_KEY).then(function(r){return r.ok?r.json():null;}).then(function(doc){
+          var cur=doc?Number((((doc.fields||{}).points)||{}).integerValue||0):0;
+          var body={fields:{nick:{stringValue:'visits'},points:{integerValue:String(cur+1)},app:{stringValue:'hinatoon-visits'},season:{stringValue:'all'},day:{stringValue:htTodayStr()}}};
+          return fetch(RANK_API+'/rankings/hinatoon_visits?key='+RANK_KEY,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+        }).catch(function(){});
+      }
+    }catch(e){}
     htLoadRanking();
     var nickInp=document.getElementById('htNickText');
     if(nickInp){nickInp.value=lockedNick;}
