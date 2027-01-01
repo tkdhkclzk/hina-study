@@ -342,6 +342,7 @@ function rankBadge(rank,size){
       var norm=htNormNick(nick);
       var mine=htNormNick(lockedNick);
       if(mine&&mine!==norm){alert('닉네임은 시즌마다 한 사람당 1개만 만들 수 있어! 이미 정한 닉네임으로 점수만 갱신해줘.');return;}
+      if(mine!==norm&&(norm.indexOf('히나툰')>=0||norm.indexOf('hinatoon')>=0)){alert('히나툰은 운영자 닉네임이라 사용할 수 없어. 다른 닉네임을 적어줘!');return;}
       joinBtn.disabled=true;joinBtn.textContent='닉네임 확인 중…';
       function htJoinDone(){joinBtn.disabled=false;joinBtn.textContent='🏆 랭킹에 올리기';}
       fetch(RANK_API+'/rankings?pageSize=100&key='+RANK_KEY)
