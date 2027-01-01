@@ -160,6 +160,16 @@
   .rankladder figcaption{margin-top:1px;white-space:nowrap}
   .rankladder figcaption small{display:block;font-size:8.5px;font-weight:700;opacity:.75;margin:0}
   @media(prefers-reduced-motion:reduce){.rankbadge.big,.rankbadge.top svg,.rankbadge.silver svg,.rankbadge.gold svg,.rankspark,.rankrays,.rankladderwrap.open{animation:none}}
+  /* 저장 코드 이어하기: PC·모바일 오가며 계급·점수·출석·힌트권 이어가기 */
+  .savecode{margin:0 0 16px;padding:14px;border:1.5px dashed rgba(124,58,237,.55);border-radius:16px;background:rgba(124,58,237,.07);text-align:center}
+  .savecode h2{font-size:17px;font-weight:950;margin-bottom:5px}
+  .savecode p{font-size:13px;line-height:1.65;opacity:.85}
+  .savecode textarea{width:100%;min-height:72px;margin-top:10px;padding:10px;border:1.5px solid rgba(124,58,237,.4);border-radius:12px;background:rgba(255,255,255,.92);color:#17233b;font-size:12px;line-height:1.5;word-break:break-all;resize:vertical}
+  .savecodebtns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:9px}
+  .savecodebtns button{border:none;border-radius:12px;padding:12px 8px;font-size:14.5px;font-weight:900;cursor:pointer;background:linear-gradient(90deg,#7c3aed,#db2777);color:#fff;overflow-wrap:anywhere}
+  .savecodebtns button.secondary{background:rgba(124,58,237,.14);color:inherit}
+  .savecodebtns button.wide{grid-column:1/-1;background:linear-gradient(90deg,#0b7a55,#14a06f)}
+  #saveCodeStatus{margin-top:8px;font-size:13px;font-weight:800;line-height:1.55;min-height:20px}
 </style>
 </head>
 <body>
@@ -171,6 +181,17 @@
 <main>
   <section class="card" id="home">
     <div class="streak" id="streakBox"></div>
+    <div class="savecode" id="saveCodeBox">
+      <h2>🔁 PC·모바일 이어하기</h2>
+      <p>한쪽에서 <b>코드 보내기</b>를 누르고, 다른 기기에서 링크를 누르거나 코드를 붙여넣으면<br>계급·점수·연속 출석·힌트권이 그대로 이어져요.</p>
+      <textarea id="saveCodeText" placeholder="여기에 저장 코드를 붙여넣어 주세요" aria-label="저장 코드"></textarea>
+      <div class="savecodebtns">
+        <button type="button" id="saveCodeSendBtn">📤 내 코드 보내기</button>
+        <button type="button" class="secondary" id="saveCodeCopyBtn">📋 코드 복사</button>
+        <button type="button" class="wide" id="saveCodeImportBtn">✅ 붙여넣은 코드로 이어하기</button>
+      </div>
+      <div id="saveCodeStatus" aria-live="polite"></div>
+    </div>
     <p class="intro">풀고 싶은 언어를 골라주세요.<br><b>다른 언어는 우측 화살표</b>를 눌러보세요.</p>
     <div class="langwrap" id="langWrap"><div id="mainLangs"></div><button class="langarrow" id="langToggle" aria-label="다른 언어 보기" aria-expanded="false">›</button></div>
     <div class="otherlangs hidden" id="otherLangs"></div>
@@ -230,7 +251,7 @@
 
   <div class="sponsor"><b>스폰서 슬롯</b>학생에게 도움이 되는 광고가 들어갈 자리예요</div>
 </main>
-<footer>히나스터디 · 히나 언어퀴즈<br>학습 기록은 이 기기에만 저장돼요.<br>© 2027 히나스터디. 모든 콘텐츠의 무단 복제·배포를 금지합니다.</footer>
+<footer>히나스터디 · 히나 언어퀴즈<br>학습 기록은 이 기기에 저장돼요. 저장 코드로 다른 기기에서도 이어할 수 있어요.<br>© 2027 히나스터디. 모든 콘텐츠의 무단 복제·배포를 금지합니다.</footer>
 
 <script src="questions.js"></script>
 <script>
@@ -491,7 +512,7 @@ function renderHome(){
     +(st.count>0?('🔥 연속 출석 <b>'+st.count+'일</b>'):'🌱 오늘 퀴즈를 끝내면 연속 출석이 시작돼요!')
     +'<small>'+rankLadder(rk.cur.name)+(st.last===todayStr()?'오늘 출석 완료! 내일도 이어가 보세요.':'')+(st.best>1?' (최고 기록 '+st.best+'일)':'')
     +'<br>🎟️ 트리플S급 힌트권 <b>'+(st.hints||0)+'장</b> · 7일 개근마다 1장 (다음 보상까지 '+daysToReward+'일)'
-    +'<br>💾 계급·점수는 이 기기·이 브라우저에만 저장돼요. 다른 기기나 다른 브라우저에서는 이어지지 않아요.</small>';
+    +'<br>💾 계급·점수는 이 기기에 저장돼요. 아래 저장 코드로 PC·모바일을 오가며 이어할 수 있어요.</small>';
   const dailyBest=load(dailyKey(selectedLang),null);
   $('dailyNote').textContent='오늘의 문제 10개 · 문제당 6초 · 친구와 같은 문제'+(dailyBest===null?'':' · 오늘 최고 '+dailyBest+' / 10');
 }
@@ -706,7 +727,111 @@ $('shareBtn').onclick=async()=>{
   else{await navigator.clipboard.writeText(text);$('shareBtn').textContent='복사 완료! 붙여넣어 공유하세요';setTimeout(()=>$('shareBtn').textContent='📤 점수 공유하기',2000)}
 };
 $('langToggle').onclick=()=>{othersOpen=!othersOpen;renderHome()};
+
+// 저장 코드 이어하기: 계급·점수·연속 출석·힌트권을 코드/링크로 다른 기기에 옮긴다 (PC→모바일, 모바일→PC 모두 가능)
+const SAVE_CODE_PREFIX='HINA-STUDY-1.';
+function saveCodeNum(v,max){return Math.max(0,Math.min(max,Math.floor(Number(v)||0)))}
+function saveCodeClean(data){
+  const rank=(data&&data.rank)||{},att=(data&&data.attendance)||{};
+  return {
+    rank:{points:saveCodeNum(rank.points,999999),correct:saveCodeNum(rank.correct,999999),answered:saveCodeNum(rank.answered,999999)},
+    attendance:{last:/^\d{4}-\d{2}-\d{2}$/.test(att.last||'')?att.last:'',count:saveCodeNum(att.count,99999),best:saveCodeNum(att.best,99999),hints:saveCodeNum(att.hints,9999)}
+  };
+}
+function saveCodeCurrent(){
+  const rank=getRankData(),st=getStreak();
+  return saveCodeClean({rank,attendance:st});
+}
+function saveCodeChecksum(text){
+  let h=2166136261;
+  for(let i=0;i<text.length;i++){h^=text.charCodeAt(i);h=Math.imul(h,16777619)}
+  return (h>>>0).toString(16).padStart(8,'0');
+}
+function saveCodeB64Encode(text){
+  const bytes=new TextEncoder().encode(text);let bin='';
+  for(let i=0;i<bytes.length;i+=8192)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+8192));
+  return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+function saveCodeB64Decode(text){
+  const b64=text.replace(/-/g,'+').replace(/_/g,'/')+'='.repeat((4-text.length%4)%4);
+  const bin=atob(b64),bytes=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+function makeSaveCode(){
+  const payload={app:'hina-study',v:1,createdAt:new Date().toISOString(),data:saveCodeCurrent()};
+  const body=saveCodeB64Encode(JSON.stringify(payload));
+  return SAVE_CODE_PREFIX+body+'.'+saveCodeChecksum(body);
+}
+function parseSaveCode(text){
+  const found=String(text||'').match(/HINA-(STUDY|QUIZ)-1\.([A-Za-z0-9_-]+)\.([0-9a-f]{8})/);
+  if(!found)throw new Error('저장 코드를 찾지 못했어요. 코드 전체를 붙여넣어 주세요.');
+  if(found[1]!=='STUDY')throw new Error('이 코드는 히나퀴즈용이에요. 히나 언어퀴즈 코드를 넣어 주세요.');
+  if(saveCodeChecksum(found[2])!==found[3])throw new Error('코드가 중간에 잘렸거나 바뀌었어요. 다시 보내서 전체를 붙여넣어 주세요.');
+  let payload;
+  try{payload=JSON.parse(saveCodeB64Decode(found[2]))}catch(e){throw new Error('코드를 읽지 못했어요. 다시 만들어 보내 주세요.')}
+  if(!payload||payload.app!=='hina-study'||payload.v!==1)throw new Error('히나 언어퀴즈 저장 코드가 아니에요.');
+  return {code:found[0],createdAt:payload.createdAt||'',data:saveCodeClean(payload.data)};
+}
+function saveCodeSummary(data){
+  const info=rankInfo(data.rank.points);
+  return info.cur.icon+' '+info.cur.name+' 계급 · '+data.rank.points+'점 · 🔥 연속 출석 '+data.attendance.count+'일 · 🎟️ 힌트권 '+data.attendance.hints+'장';
+}
+function saveCodeStatus(msg){$('saveCodeStatus').textContent=msg}
+function applySaveCode(parsed){
+  const current=saveCodeCurrent();
+  const made=parsed.createdAt?('\n코드 만든 때: '+parsed.createdAt.slice(0,16).replace('T',' ')):'';
+  const ok=confirm('저장 코드 기록으로 이어할까요?\n\n코드 기록: '+saveCodeSummary(parsed.data)+made
+    +'\n지금 이 기기: '+saveCodeSummary(current)
+    +'\n\n확인하면 이 기기 기록이 코드 기록으로 바뀌어요.');
+  if(!ok){saveCodeStatus('이어하기를 취소했어요. 지금 기록은 그대로예요.');return false}
+  save('hinaStudy_rank',parsed.data.rank);
+  save('hinaStudy_streak',parsed.data.attendance);
+  renderHome();
+  saveCodeStatus('✅ 이어하기 완료! '+saveCodeSummary(parsed.data));
+  return true;
+}
+async function copyTextFallback(text){
+  const box=$('saveCodeText');box.value=text;box.focus();box.select();
+  try{await navigator.clipboard.writeText(text);return true}
+  catch(e){try{return document.execCommand('copy')}catch(err){return false}}
+}
+$('saveCodeSendBtn').onclick=async()=>{
+  const code=makeSaveCode();
+  $('saveCodeText').value=code;
+  const link=location.href.split('#')[0]+'#save='+encodeURIComponent(code);
+  const text='📚 히나 언어퀴즈 이어하기\n아래 링크를 다른 기기에서 누르면 계급·점수·출석·힌트권이 이어져요.\n'+link+'\n\n저장 코드:\n'+code;
+  if(navigator.share){
+    try{await navigator.share({title:'히나 언어퀴즈 이어하기',text});saveCodeStatus('📤 코드를 보냈어요. 다른 기기에서 링크를 눌러 주세요.');return}
+    catch(e){if(e&&e.name==='AbortError'){saveCodeStatus('보내기를 취소했어요. 코드는 아래 칸에 만들어 뒀어요.');return}}
+  }
+  const copied=await copyTextFallback(text);
+  saveCodeStatus(copied?'📋 이어하기 링크와 코드를 복사했어요. 다른 기기로 보내 붙여넣어 주세요.':'코드를 만들었어요. 아래 칸에서 전체를 복사해 다른 기기로 보내 주세요.');
+};
+$('saveCodeCopyBtn').onclick=async()=>{
+  let code=$('saveCodeText').value.trim();
+  try{code=parseSaveCode(code).code}catch(e){code=makeSaveCode();$('saveCodeText').value=code}
+  const copied=await copyTextFallback(code);
+  saveCodeStatus(copied?'📋 저장 코드를 복사했어요. 다른 기기에 붙여넣어 주세요.':'코드를 만들었어요. 아래 칸에서 전체를 복사해 주세요.');
+};
+$('saveCodeImportBtn').onclick=()=>{
+  try{applySaveCode(parseSaveCode($('saveCodeText').value))}
+  catch(e){saveCodeStatus('⚠️ '+e.message)}
+};
+function checkSaveCodeLink(){
+  const m=location.hash.match(/save=([^&]+)/);
+  if(!m)return;
+  let parsed;
+  try{parsed=parseSaveCode(decodeURIComponent(m[1]))}
+  catch(e){saveCodeStatus('⚠️ '+e.message);history.replaceState(null,'',location.pathname+location.search);return}
+  $('saveCodeText').value=parsed.code;
+  setTimeout(()=>{
+    applySaveCode(parsed);
+    history.replaceState(null,'',location.pathname+location.search);
+  },350);
+}
 renderHome();
+checkSaveCodeLink();
 </script>
 <!-- hina-copy-protect -->
 <style>
