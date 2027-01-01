@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"/><title>히나툰 출석체크</title><style>html,body{overflow-x:hidden;max-width:100%}body{margin:0;padding:14px;box-sizing:border-box;touch-action:pan-y;overscroll-behavior-x:none;background:#171321;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}</style></head><body>
+<html lang="ko"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"/><title>히나툰 출석체크</title><style>html,body{overflow-x:hidden!important;max-width:100vw!important;position:relative}*{box-sizing:border-box!important;max-width:100%}img,svg{max-width:100%}body{margin:0;padding:14px;box-sizing:border-box;touch-action:pan-y;overscroll-behavior-x:none;background:#171321;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}</style></head><body>
 <div id="hinatoonAttendance"></div>
 <style>/* 히나 자체 계급 배지: 해골·별·달·동관·은관·금관·3봉왕관으로 올라간다 (외부 게임 아이콘 복제 아님) */
   .rankbadge{display:inline-block;vertical-align:middle;line-height:0}
@@ -47,7 +47,7 @@
   .ht-opspark{display:inline-block;color:#fff8c9;animation:rankTwinkleGold .8s ease-in-out infinite;filter:drop-shadow(0 0 7px rgba(255,215,64,1))}
   @keyframes htOpGlow{0%,100%{box-shadow:0 0 14px rgba(255,209,102,.9),0 0 8px rgba(125,211,252,.8)}50%{box-shadow:0 0 34px rgba(255,183,0,1),0 0 20px rgba(125,211,252,1)}}
   @media(prefers-reduced-motion:reduce){.rankbadge.big,.rankbadge.top svg,.rankbadge.star svg,.rankbadge.moon svg,.rankbadge.bronze svg,.rankbadge.silver svg,.rankbadge.gold svg,.rankspark,.rankrays,.rankladderwrap.open,.ht-operator,.ht-operator svg,.ht-opspark{animation:none}}
-  #hinatoonAttendance{max-width:560px;margin:0 auto;background:linear-gradient(170deg,#2b1b4d,#4c1d95);border-radius:20px;padding:20px 16px;color:#fff;text-align:center;font-family:inherit;box-sizing:border-box}
+  #hinatoonAttendance{width:100%;max-width:560px;overflow-x:hidden;margin:0 auto;background:linear-gradient(170deg,#2b1b4d,#4c1d95);border-radius:20px;padding:20px 16px;color:#fff;text-align:center;font-family:inherit;box-sizing:border-box}
   #hinatoonAttendance *{box-sizing:border-box}
   .ht-ttl{font-size:22px;font-weight:900}
   .ht-sub{font-size:13px;opacity:.88;margin-top:3px}
