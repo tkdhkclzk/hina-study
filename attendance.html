@@ -264,7 +264,7 @@ function rankBadge(rank,size){
     if(state.episodes.indexOf(epCurrent.id)>=0){alert('이미 포인트를 받은 회차야!');return;}
     if(i!==epCurrent.answer){alert('아쉬워! 회차를 다시 보고 골라봐.');return;}
     state.episodes.push(epCurrent.id);state.points+=80;save(state);
-    msg='🎉 '+epCurrent.title+' 포인트 +80점 받았어!';epCurrent=null;render();
+    msg='🎉 '+epCurrent.title+' 포인트 +80점 받았어!';epCurrent=null;render();if(window.htAutoRegister)window.htAutoRegister();
   };
   var SPARKLE_PRICES=[100,200,300,400,600,900,1500];
   window.htBuySparkle=function(i){state.sparkles=state.sparkles||[];
@@ -315,7 +315,7 @@ function rankBadge(rank,size){
       +'<div class="ht-note" id="htRankingBox">🏆 <b>시즌 랭킹 TOP 30</b> · 오늘 올리면 내일부터 보여'
       +'<div class="ht-operator"><span class="ht-opspark" style="animation-delay:0s">✦</span> <svg width="34" height="34" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="htDiaBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#bdeaff"/><stop offset=".62" stop-color="#5cc8f5"/><stop offset=".85" stop-color="#dff6ff"/><stop offset="1" stop-color="#38a8dd"/></linearGradient><linearGradient id="htDiaBand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#8fdcff"/><stop offset="1" stop-color="#2b93c9"/></linearGradient><radialGradient id="htDiaOrb" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#c9f1ff"/><stop offset="1" stop-color="#38a8dd"/></radialGradient></defs><g class="rankrays" fill="#bae6fd" opacity=".3"><path d="M60 6 L65 34 L55 34Z" transform="rotate(0 60 58)"/><path d="M60 6 L65 34 L55 34Z" transform="rotate(30 60 58)"/><path d="M60 6 L65 34 L55 34Z" transform="rotate(60 60 58)"/><path d="M60 6 L65 34 L55 34Z" transform="rotate(90 60 58)"/><path d="M60 6 L65 34 L55 34Z" transform="rotate(120 60 58)"/><path d="M60 6 L65 34 L55 34Z" transform="rotate(150 60 58)"/><path d="M60 6 L65 34 L55 34Z" transform="rotate(180 60 58)"/><path d="M60 6 L65 34 L55 34Z" transform="rotate(210 60 58)"/><path d="M60 6 L65 34 L55 34Z" transform="rotate(240 60 58)"/><path d="M60 6 L65 34 L55 34Z" transform="rotate(270 60 58)"/><path d="M60 6 L65 34 L55 34Z" transform="rotate(300 60 58)"/><path d="M60 6 L65 34 L55 34Z" transform="rotate(330 60 58)"/></g><ellipse cx="60" cy="109" rx="40" ry="6.5" fill="rgba(0,0,0,.35)"/><path d="M16 94 L11 24 L42 54 L60 10 L78 54 L109 24 L104 94Z" fill="url(#htDiaBody)" stroke="#eaf9ff" stroke-width="3.6" stroke-linejoin="round"/><path d="M11 24 L42 54 L34 94 L16 94Z" fill="#ffffff" opacity=".45"/><path d="M60 10 L42 54 L60 94Z" fill="#ffffff" opacity=".5"/><path d="M60 10 L78 54 L60 94Z" fill="#0369a1" opacity=".22"/><path d="M109 24 L104 94 L86 94 L78 54Z" fill="#0369a1" opacity=".28"/><path d="M25 66 L38 56 L36 88 L23 88Z" fill="#7dd3fc" stroke="#eaf9ff" stroke-width="2" stroke-linejoin="round" opacity=".85"/><path d="M95 66 L82 56 L84 88 L97 88Z" fill="#38bdf8" stroke="#eaf9ff" stroke-width="2" stroke-linejoin="round" opacity=".85"/><polygon points="11,8 18,18 11,28 4,18" fill="url(#htDiaOrb)" stroke="#ffffff" stroke-width="2.2"/><polygon points="109,8 116,18 109,28 102,18" fill="url(#htDiaOrb)" stroke="#ffffff" stroke-width="2.2"/><polygon points="60,-2 69,9 60,20 51,9" fill="url(#htDiaOrb)" stroke="#ffffff" stroke-width="2.4"/><path d="M51 9 H69 M60 -2 V20" stroke="#ffffff" stroke-width="1.3" opacity=".8"/><path d="M60 34 L76 58 L60 84 L44 58Z" fill="url(#htDiaOrb)" stroke="#ffffff" stroke-width="2.6" stroke-linejoin="round"/><path d="M44 58 H76 M60 34 V84 M44 58 L60 44 L76 58" stroke="#ffffff" stroke-width="1.5" fill="none" opacity=".75"/><circle cx="55" cy="49" r="3.2" fill="#ffffff"/><rect x="14" y="88" width="92" height="15" fill="url(#htDiaBand)" stroke="#eaf9ff" stroke-width="3.2"/><rect x="14" y="88" width="92" height="6" fill="#ffffff" opacity=".45"/><polygon points="34,90 38,95.5 34,101 30,95.5" fill="#ffffff"/><polygon points="60,89 65,95.5 60,102 55,95.5" fill="#ffffff"/><polygon points="86,90 90,95.5 86,101 82,95.5" fill="#ffffff"/><path class="rankspark goldspark" style="animation-delay:0s" d="M12 10 l3 8.6 8.6 3 -8.6 3 -3 8.6 -3-8.6 -8.6-3 8.6-3Z" fill="#ffffff"/><path class="rankspark goldspark" style="animation-delay:.16s" d="M108 12 l2.6 7.5 7.5 2.6 -7.5 2.6 -2.6 7.5 -2.6-7.5 -7.5-2.6 7.5-2.6Z" fill="#e0f7ff"/><path class="rankspark goldspark" style="animation-delay:.32s" d="M100 92 l3 8.6 8.6 3 -8.6 3 -3 8.6 -3-8.6 -8.6-3 8.6-3Z" fill="#ffffff"/><path class="rankspark goldspark" style="animation-delay:.48s" d="M18 94 l2.4 7 7 2.4 -7 2.4 -2.4 7 -2.4-7 -7-2.4 7-2.4Z" fill="#e0f7ff"/><path class="rankspark goldspark" style="animation-delay:.24s" d="M34 30 l1.8 5.2 5.2 1.8 -5.2 1.8 -1.8 5.2 -1.8-5.2 -5.2-1.8 5.2-1.8Z" fill="#ffffff"/><path class="rankspark goldspark" style="animation-delay:.4s" d="M86 30 l1.8 5.2 5.2 1.8 -5.2 1.8 -1.8 5.2 -1.8-5.2 -5.2-1.8 5.2-1.8Z" fill="#ffffff"/></svg> 운영자 · 히나툰 <span class="ht-opspark" style="animation-delay:.24s">✦</span> <span class="ht-opspark" style="animation-delay:.48s">✦</span></div>'
       +'<span id="htRankList">랭킹을 불러오는 중이야…</span>'
-      +'<div class="ht-code"><input id="htNickText" type="text" maxlength="12" placeholder="닉네임 (예: 웹툰러버)"'+(lockedNick?' readonly':'')+'/><div class="ht-code-btns"><button type="button" id="htRankJoin">🏆 랭킹에 올리기</button></div>'
+      +'<div style="margin-top:8px;font-size:13px;line-height:1.6">✨ 닉네임을 정하고 출석하면 랭킹에 <b>자동으로</b> 올라가! 포인트를 받을 때마다 자동 반영돼.</div><div class="ht-code" style="display:none"><input id="htNickText" type="text" maxlength="12" placeholder="닉네임 (예: 웹툰러버)"'+(lockedNick?' readonly':'')+'/><div class="ht-code-btns"><button type="button" id="htRankJoin">🏆 랭킹에 올리기</button></div>'
       +'<div style="margin-top:8px;font-size:12px;opacity:.9">'+(operatorFixed?'운영자 닉네임은 시즌이 바뀌어도 고정돼!':lockedNick?'닉네임은 시즌마다 한 사람당 1개만 만들 수 있어. 점수만 갱신돼!':'닉네임은 한글·영어·숫자 2~12자, 띄어쓰기·특수문자는 안 돼. 시즌마다 한 사람당 1개만 만들 수 있으니 신중히 정해줘!')+'</div></div></div>'
       +'<div class="ht-note">출석 하루 30점, 7일 연속 개근하면 보너스 100점!<br/>기록은 이 기기 브라우저에 저장돼. 기기를 바꿀 땐 아래 저장 코드를 복사해서 이어가줘.</div>'
       +'<div class="ht-code"><input id="htCodeText" type="text" placeholder="저장 코드 붙여넣기"/><div class="ht-code-btns"><button type="button" id="htCodeCopy">📋 코드 복사</button><button type="button" id="htCodeImport">✅ 이어하기</button></div><div id="htCodeStatus" class="ht-next"></div></div>';
@@ -359,16 +359,25 @@ function rankBadge(rank,size){
     var nickInp=document.getElementById('htNickText');
     if(nickInp){nickInp.value=lockedNick;}
     var joinBtn=document.getElementById('htRankJoin');
+    window.htAutoRegister=function(){
+      var nick=state.rankNick||lockedNick||'';
+      try{if(!nick)nick=localStorage.getItem('hinatoon_nick')||'';}catch(e){}
+      if(!nick||!nickInp||!joinBtn)return;
+      if(window.htRegBusy){window.htRegPending=true;return;}
+      nickInp.value=nick;window.htAutoJoin=true;joinBtn.click();
+    };
     if(joinBtn)joinBtn.onclick=function(){
+      if(window.htRegBusy){window.htRegPending=true;return;}
+      window.htRegBusy=true;
       var nick=(nickInp.value||'').trim();
-      if(!nick){alert('닉네임을 적어줘!');return;}
-      if(!/^[가-힣a-zA-Z0-9]{2,12}$/.test(nick)){alert('닉네임은 한글·영어·숫자 2~12자로 적어줘. 띄어쓰기와 특수문자는 안 돼!');return;}
+      if(!nick){window.htRegBusy=false;alert('닉네임을 적어줘!');return;}
+      if(!/^[가-힣a-zA-Z0-9]{2,12}$/.test(nick)){window.htRegBusy=false;alert('닉네임은 한글·영어·숫자 2~12자로 적어줘. 띄어쓰기와 특수문자는 안 돼!');return;}
       var norm=nick.trim().replace(/\s+/g,'').toLowerCase();
       var mine=htNormNick(lockedNick);
-      if(mine&&mine!==norm){alert('닉네임은 시즌마다 한 사람당 1개만 만들 수 있어! 이미 정한 닉네임으로 점수만 갱신해줘.');return;}
-      if(mine!==norm&&['히나툰','hinatoon','운영자','관리자','admin'].some(function(w){return norm.indexOf(w)>=0;})){alert('운영자 닉네임이라 사용할 수 없어. 다른 닉네임을 적어줘!');return;}
+      if(mine&&mine!==norm){window.htRegBusy=false;alert('닉네임은 시즌마다 한 사람당 1개만 만들 수 있어! 이미 정한 닉네임으로 점수만 갱신해줘.');return;}
+      if(mine!==norm&&['히나툰','hinatoon','운영자','관리자','admin'].some(function(w){return norm.indexOf(w)>=0;})){window.htRegBusy=false;alert('운영자 닉네임이라 사용할 수 없어. 다른 닉네임을 적어줘!');return;}
       joinBtn.disabled=true;joinBtn.textContent='닉네임 확인 중…';
-      function htJoinDone(){joinBtn.disabled=false;joinBtn.textContent='🏆 랭킹에 올리기';}
+      function htJoinDone(){joinBtn.disabled=false;joinBtn.textContent='🏆 랭킹에 올리기';window.htRegBusy=false;if(window.htRegPending){window.htRegPending=false;setTimeout(function(){if(window.htAutoRegister)window.htAutoRegister();},300);}}
       fetch(RANK_API+'/rankings?pageSize=300&key='+RANK_KEY)
         .then(function(r){if(!r.ok)throw 0;return r.json();})
         .then(function(data){
@@ -397,7 +406,7 @@ function rankBadge(rank,size){
       function grant(){
         if(state.shareDay===today)return;
         state.shareDay=today;state.points+=20;save(state);
-        msg='💌 공유 완료! +20점 받았어!';render();
+        msg='💌 공유 완료! +20점 받았어!';render();if(window.htAutoRegister)window.htAutoRegister();
       }
       function showCopy(){
         if(box){box.innerHTML='공유창이 안 열리면 아래 링크를 복사해서 친구에게 보내줘 💌<br/>복사만으로는 포인트가 안 올라가. 폰에서 공유를 완료해야 +20점이야!<br/><input type="text" readonly value="'+url+'" onclick="this.select()" style="width:100%;padding:10px;border-radius:10px;border:0;margin-top:6px;font-size:14px"/>';}
