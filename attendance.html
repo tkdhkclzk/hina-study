@@ -361,7 +361,7 @@ function rankBadge(rank,size){
       var nick=(nickInp.value||'').trim();
       if(!nick){alert('닉네임을 적어줘!');return;}
       if(!/^[가-힣a-zA-Z0-9]{2,12}$/.test(nick)){alert('닉네임은 한글·영어·숫자 2~12자로 적어줘. 띄어쓰기와 특수문자는 안 돼!');return;}
-      var norm=htNormNick(nick);
+      var norm=nick.trim().replace(/\s+/g,'').toLowerCase();
       var mine=htNormNick(lockedNick);
       if(mine&&mine!==norm){alert('닉네임은 시즌마다 한 사람당 1개만 만들 수 있어! 이미 정한 닉네임으로 점수만 갱신해줘.');return;}
       if(mine!==norm&&['히나툰','hinatoon','운영자','관리자','admin'].some(function(w){return norm.indexOf(w)>=0;})){alert('운영자 닉네임이라 사용할 수 없어. 다른 닉네임을 적어줘!');return;}
@@ -442,7 +442,7 @@ function rankBadge(rank,size){
       var nick=topInp?(topInp.value||'').trim():'';
       if(!nick){alert('닉네임을 먼저 입력해줘! 닉네임을 정해야 출석 포인트가 랭킹에 올라가!');if(topInp)topInp.focus();return;}
       if(!/^[가-힣a-zA-Z0-9]{2,12}$/.test(nick)){alert('닉네임은 한글·영어·숫자 2~12자로 적어줘. 띄어쓰기와 특수문자는 안 돼!');if(topInp)topInp.focus();return;}
-      var norm=htNormNick(nick);
+      var norm=nick.trim().replace(/\s+/g,'').toLowerCase();
       if(['히나툰','hinatoon','운영자','관리자','admin'].some(function(w){return norm.indexOf(w)>=0;})){alert('운영자 닉네임이라 사용할 수 없어. 다른 닉네임을 적어줘!');if(topInp)topInp.focus();return;}
       myNick=nick;
     }
