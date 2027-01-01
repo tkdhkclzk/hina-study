@@ -301,7 +301,8 @@ function rankBadge(rank,size){
     }catch(e){}
     var operatorFixed=htNormNick(lockedNick)==='히나툰';
     document.getElementById('hinatoonAttendance').innerHTML=
-      '<div class="ht-ttl">히나툰 출석체크</div><div class="ht-sub">매일 출석하고 계급을 올려봐!</div>'
+      '<a href="https://hinatoon.blogspot.com" style="display:block;text-align:center;text-decoration:none;background:#fff;color:#24163f;border-radius:14px;padding:13px 20px;font-weight:900;font-size:16px;margin:0 0 12px">← 히나툰 블로그로 돌아가기</a>'
+      +'<div class="ht-ttl">히나툰 출석체크</div><div class="ht-sub">매일 출석하고 계급을 올려봐!</div>'
       +'<button type="button" onclick="document.getElementById(\'htRankingBox\').scrollIntoView({behavior:\'smooth\'})" style="width:100%;margin:10px 0 2px;background:linear-gradient(180deg,#f59e0b,#d97706);color:#fff;border:0;border-radius:14px;padding:13px 20px;font-weight:900;font-size:16px;cursor:pointer">🏆 랭킹 바로 보기 (닉네임 없이)</button>'
       +'<div class="ht-badge">'+rankBadge(r.cur,130)+'</div>'
       +'<div class="ht-pts">'+r.cur.name+' · '+state.points.toLocaleString()+'점 · 연속 '+state.streak+'일<span id="htMyRank"></span></div>'
