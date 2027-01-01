@@ -278,6 +278,8 @@ function rankBadge(rank,size){
       cal+='<div class="ht-day'+(state.dates.indexOf(k)>=0?' ht-on':'')+(k===today?' ht-today':'')+'">'+d+'</div>';
     }
     var all=RANKS.map(function(x){return '<div class="ht-mini">'+rankBadge(x,52)+'<div>'+x.name+'</div><div class="ht-mini-pt">'+x.need.toLocaleString()+'점</div></div>';}).join('');
+    var lockedNick=state.rankNick||'';
+    try{if(!lockedNick)lockedNick=localStorage.getItem('hinatoon_nick')||'';}catch(e){}
     document.getElementById('hinatoonAttendance').innerHTML=
       '<div class="ht-ttl">히나툰 출석체크</div><div class="ht-sub">매일 출석하고 계급을 올려봐!</div>'
       +'<div class="ht-badge">'+rankBadge(r.cur,130)+'</div>'
@@ -298,16 +300,25 @@ function rankBadge(rank,size){
       +EPISODES.map(function(e){var done=(state.episodes||[]).indexOf(e.id)>=0;return '<button type="button" '+(done?'disabled ':'')+'onclick="htStartEpisode('+e.id+')" style="margin:4px;background:'+(done?'#64748b':'#db2777')+';color:#fff;border:0;border-radius:12px;padding:10px 14px;font-weight:900;font-size:14px;cursor:pointer">'+e.title+(done?' ✅ 완료':' 읽기 +80점')+'</button>';}).join('')
       +'<div id="htEpBox" style="margin-top:8px"></div></div>'
       +'<div class="ht-note">🏆 <b>시즌 랭킹 TOP 10</b> · 오늘 올리면 내일부터 보여<br/><span id="htRankList">랭킹을 불러오는 중이야…</span>'
-      +'<div class="ht-code"><input id="htNickText" type="text" maxlength="12" placeholder="닉네임 (예: 웹툰러버)"/><div class="ht-code-btns"><button type="button" id="htRankJoin">🏆 랭킹에 올리기</button></div></div></div>'
+      +'<div class="ht-code"><input id="htNickText" type="text" maxlength="12" placeholder="닉네임 (예: 웹툰러버)"'+(lockedNick?' readonly':'')+'/><div class="ht-code-btns"><button type="button" id="htRankJoin">🏆 랭킹에 올리기</button></div>'
+      +'<div style="margin-top:8px;font-size:12px;opacity:.9">'+(lockedNick?'닉네임은 한 사람당 1개만 만들 수 있어. 점수만 갱신돼!':'닉네임은 한 사람당 1개만 만들 수 있어. 신중히 정해줘!')+'</div></div></div>'
       +'<div class="ht-note">출석 하루 30점, 7일 연속 개근하면 보너스 100점!<br/>기록은 이 기기 브라우저에 저장돼. 기기를 바꿀 땐 아래 저장 코드를 복사해서 이어가줘.</div>'
       +'<div class="ht-code"><input id="htCodeText" type="text" placeholder="저장 코드 붙여넣기"/><div class="ht-code-btns"><button type="button" id="htCodeCopy">📋 코드 복사</button><button type="button" id="htCodeImport">✅ 이어하기</button></div><div id="htCodeStatus" class="ht-next"></div></div>';
     var RANK_API='https://firestore.googleapis.com/v1/projects/hina-ranking/databases/(default)/documents';
     var RANK_KEY='AIzaSyAL348mUbrT1TNrZVcLP4BSYSrA0VOy0rE';
     function htTodayStr(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+    function htNormNick(n){return (n||'').trim().replace(/\s+/g,'').toLowerCase();}
     function htLoadRanking(){
       fetch(RANK_API+'/rankings?pageSize=100&key='+RANK_KEY).then(function(r){return r.json();}).then(function(data){
-        var list=(data.documents||[]).map(function(d){var f=d.fields||{};return{nick:(f.nick||{}).stringValue||'',points:Number((f.points||{}).integerValue||0),app:(f.app||{}).stringValue||'',season:(f.season||{}).stringValue||'',day:(f.day||{}).stringValue||''};})
-          .filter(function(x){return x.app==='hinatoon'&&x.season===seasonKey()&&x.day<htTodayStr();})
+        var byNick={};
+        (data.documents||[]).forEach(function(d){
+          var f=d.fields||{};
+          var x={nick:(f.nick||{}).stringValue||'',points:Number((f.points||{}).integerValue||0),app:(f.app||{}).stringValue||'',season:(f.season||{}).stringValue||'',day:(f.day||{}).stringValue||''};
+          if((x.app!=='hinatoon'&&x.app!=='hinatoon-pending')||x.season!==seasonKey()||!(x.day<htTodayStr()))return;
+          var k=htNormNick(x.nick);
+          if(!byNick[k]||x.day>byNick[k].day)byNick[k]=x;
+        });
+        var list=Object.keys(byNick).map(function(k){return byNick[k];})
           .sort(function(a,b){return b.points-a.points;}).slice(0,10);
         var el=document.getElementById('htRankList');if(!el)return;
         if(!list.length){el.textContent='아직 순위가 없어. 오늘 올리면 내일부터 보여!';return;}
@@ -318,29 +329,31 @@ function rankBadge(rank,size){
     htLoadRanking();
     var nickInp=document.getElementById('htNickText');
     if(nickInp){nickInp.value=state.rankNick||localStorage.getItem('hinatoon_nick')||'';}
-    function htNormNick(n){return (n||'').trim().replace(/\s+/g,'').toLowerCase();}
     var joinBtn=document.getElementById('htRankJoin');
     if(joinBtn)joinBtn.onclick=function(){
       var nick=(nickInp.value||'').trim().replace(/\s+/g,' ').slice(0,12);
       if(!nick){alert('닉네임을 적어줘!');return;}
       var norm=htNormNick(nick);
       var mine=htNormNick(state.rankNick||localStorage.getItem('hinatoon_nick')||'');
+      if(mine&&mine!==norm){alert('닉네임은 한 사람당 1개만 만들 수 있어! 이미 정한 닉네임으로 점수만 갱신해줘.');return;}
       joinBtn.disabled=true;joinBtn.textContent='닉네임 확인 중…';
       function htJoinDone(){joinBtn.disabled=false;joinBtn.textContent='🏆 랭킹에 올리기';}
       fetch(RANK_API+'/rankings?pageSize=100&key='+RANK_KEY)
         .then(function(r){if(!r.ok)throw 0;return r.json();})
         .then(function(data){
-          var taken=(data.documents||[]).some(function(d){var f=d.fields||{};return (f.app||{}).stringValue==='hinatoon'&&(f.season||{}).stringValue===seasonKey()&&htNormNick((f.nick||{}).stringValue)===norm;});
+          var taken=(data.documents||[]).some(function(d){var f=d.fields||{};var a=(f.app||{}).stringValue;return (a==='hinatoon'||a==='hinatoon-pending')&&(f.season||{}).stringValue===seasonKey()&&htNormNick((f.nick||{}).stringValue)===norm;});
           if(taken&&mine!==norm){htJoinDone();alert('이미 쓰는 닉네임이야! 다른 닉네임을 적어줘.');return null;}
-          var body={fields:{nick:{stringValue:nick},points:{integerValue:String(state.points)},app:{stringValue:'hinatoon'},season:{stringValue:seasonKey()},day:{stringValue:htTodayStr()}}};
-          return fetch(RANK_API+'/rankings/'+encodeURIComponent('hinatoon_'+seasonKey()+'_'+norm)+'?key='+RANK_KEY,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+          var now=new Date();
+          var slot=Math.floor(new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime()/86400000)%2;
+          var body={fields:{nick:{stringValue:nick},points:{integerValue:String(state.points)},app:{stringValue:'hinatoon-pending'},season:{stringValue:seasonKey()},day:{stringValue:htTodayStr()}}};
+          return fetch(RANK_API+'/rankings/'+encodeURIComponent('hinatoon_'+seasonKey()+'_'+norm+'_p'+slot)+'?key='+RANK_KEY,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
         })
         .then(function(r){
           if(!r)return;
           if(!r.ok)throw 0;
           state.rankNick=nick;save(state);
           try{localStorage.setItem('hinatoon_nick',nick);}catch(e){}
-          htJoinDone();alert('🏆 랭킹에 올렸어! 내일부터 순위에 보여!');htLoadRanking();
+          htJoinDone();alert('🏆 랭킹에 올렸어! 지금까지 모은 점수가 내일 순위에 반영돼!');htLoadRanking();
         })
         .catch(function(){htJoinDone();alert('랭킹 올리기에 실패했어. 잠시 뒤 다시 눌러줘.');});
     };
