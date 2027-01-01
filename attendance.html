@@ -299,7 +299,7 @@ function rankBadge(rank,size){
       var lsSeason=localStorage.getItem('hinatoon_nick_season')||'';
       if(!lockedNick&&lsNick&&(htNormNick(lsNick)==='히나툰'||!lsSeason||lsSeason===seasonKey()))lockedNick=lsNick;
     }catch(e){}
-    var operatorFixed=htNormNick(lockedNick)==='히나툰';
+    var operatorFixed=htNormNick(lockedNick)==='히나툰'||htNormNick(state.rankNick)==='히나툰'||/[?&]op=1/.test(location.search);
     document.getElementById('hinatoonAttendance').innerHTML=
       '<a href="https://hinatoon.blogspot.com" style="display:block;text-align:center;text-decoration:none;background:#fff;color:#24163f;border-radius:14px;padding:13px 20px;font-weight:900;font-size:16px;margin:0 0 12px">← 히나툰 블로그로 돌아가기</a>'
       +'<div class="ht-ttl">히나툰 출석체크</div><div class="ht-sub">매일 출석하고 계급을 올려봐!</div>'
