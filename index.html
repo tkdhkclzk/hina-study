@@ -219,7 +219,6 @@
     </div>
     <div class="note" id="poolNote"></div>
     <button class="btn" id="startBtn">퀴즈 시작하기</button>
-    <button type="button" onclick="document.getElementById('rankingBox').scrollIntoView({behavior:'smooth'})" style="width:100%;margin:10px 0 2px;background:linear-gradient(180deg,#f59e0b,#d97706);color:#fff;border:0;border-radius:14px;padding:13px 20px;font-weight:900;font-size:16px;cursor:pointer">🏆 랭킹 바로 보기 (닉네임 없이)</button>
     <div class="label">재미 모드</div>
     <div class="modes">
       <button class="modebtn daily" id="dailyBtn">⚡ 오늘의 1분 단어 배틀<small id="dailyNote">오늘의 문제 10개 · 문제당 6초 · 친구와 같은 문제</small></button>
@@ -776,7 +775,7 @@ function renderHome(){
   const daysToReward=((7-(st.count%7))%7)||7;
   const rk=myRank();
   const friendRank=(()=>{try{const m=location.hash.match(/rank=([^&]+)/);return m?decodeURIComponent(m[1]):''}catch(e){return ''}})();
-  $('streakBox').innerHTML=rankHead(rk.cur)+'<span style="font-size:21px">내 계급 <b>'+rk.cur.name+'</b> · '+rk.points+'점<span id="studyMyRank">'+(window.studyMyRankText||'')+'</span></span>'
+  $('streakBox').innerHTML=rankHead(rk.cur)+'<span style="font-size:21px">'+(lockedNick()?'<b>'+lockedNick().replace(/[<>&"]/g,'')+'</b> · ':'')+'내 계급 <b>'+rk.cur.name+'</b> · '+rk.points+'점<span id="studyMyRank">'+(window.studyMyRankText||'')+'</span></span>'
     +'<span style="display:block;margin-top:8px;text-align:left"><b style="font-size:17px">Lv.'+levelOf(rk.points)+'</b> <span style="font-size:13px;opacity:.85">다음 레벨까지 '+(100-(rk.points%100))+'점</span><span style="display:block;height:12px;background:rgba(23,35,59,.14);border-radius:99px;overflow:hidden;margin-top:4px"><span style="display:block;height:100%;width:'+(rk.points%100)+'%;background:linear-gradient(90deg,#34d399,#38bdf8,#a78bfa);border-radius:99px"></span></span></span>'
     +'<small>'+(rk.next?('다음 계급 '+rankBadge(rk.next,30)+' '+rk.next.name+'까지 '+rk.toNext+'점 남았어요 (맞히면 +10점, 트리플S급 +20점)'):'최고 계급 3봉왕관이에요! 👑')
     +(friendRank?'<br>👀 도전한 친구 계급: <b>'+friendRank.replace(/[<>&"]/g,'')+'</b> — 이겨보세요!':'')+'</small>'
