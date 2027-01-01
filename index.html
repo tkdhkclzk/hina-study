@@ -128,7 +128,9 @@
   }
 
   /* 히나 자체 계급 배지: 해골·별·달·동관·은관·금관·3봉왕관으로 올라간다 (외부 게임 아이콘 복제 아님) */
-  .rankbadge{display:inline-block;vertical-align:middle;line-height:0}
+  .rankbadge{display:inline-block;vertical-align:middle;line-height:0;pointer-events:none}
+  .rankbadge svg,.study-operator svg{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
+  .study-operator{pointer-events:none}
   .rankbadge svg{display:block;overflow:visible}
   .rankbadge.big{animation:rankFloat 2.6s ease-in-out infinite;filter:drop-shadow(0 8px 14px rgba(0,0,0,.28))}
   .rankbadge.top svg{animation:rankGlow 1.8s ease-in-out infinite}
@@ -482,7 +484,7 @@ function toggleRankLadder(btn){
   btn.querySelector('span').innerHTML=open?'계급<br>닫기':'전체<br>계급';
 }
 function rankLadder(curName){
-  return '<span class="rankladderwrap" id="rankLadderWrap"><span class="rankladder">'+RANKS.map(r=>'<figure class="'+(r.name===curName?'cur':'')+'">'+rankBadge(r,46)+'<figcaption>'+r.name+'<small>'+r.need+'점</small></figcaption></figure>').join('')+'</span></span>';
+  return '<span class="rankladderwrap" id="rankLadderWrap"><span class="rankladder">'+RANKS.map(r=>'<figure class="'+(r.name===curName?'cur':'')+'">'+rankBadge(r,46)+'<figcaption>'+r.name+'<small>'+r.need+'점</small></figcaption></figure>').join('')+'</span><span style="display:block;text-align:center;font-size:11px;opacity:.75;margin-top:2px">© 2027 히나스터디 · 계급 배지 그림의 무단 복제·저장·재배포를 금지합니다</span></span>';
 }
 let lastPromotion=null;
 function seasonKey(){const d=new Date();return d.getFullYear()+'-'+(Math.floor(d.getMonth()/2)*2+1)}
@@ -597,7 +599,7 @@ async function fetchRanking(app,season){
     if(k==='히나스터디')return;
     if(!byNick[k]||x.day>byNick[k].day)byNick[k]=x;
   });
-  return Object.keys(byNick).map(k=>byNick[k]).sort((a,b)=>b.points-a.points).slice(0,30);
+  return Object.keys(byNick).map(k=>byNick[k]).sort((a,b)=>b.points-a.points);
 }
 function rankingHTML(list){
   if(!list.length)return '아직 순위가 없어요. 오늘 올리면 내일부터 보여요!';
@@ -606,13 +608,48 @@ function rankingHTML(list){
 }
 
 async function loadRanking(){
-  try{$('rankList').innerHTML=rankingHTML(await fetchRanking('study',seasonKey()));}
+  try{
+    const allList=await fetchRanking('study',seasonKey());
+    $('rankList').innerHTML=rankingHTML(allList.slice(0,30));
+    const myEl=$('studyMyRank');
+    if(myEl){
+      const myNick=lockedNick();
+      if(normNick(myNick)==='히나스터디'){window.studyMyRankText=' · 👑 운영자';myEl.textContent=window.studyMyRankText;}
+      else if(myNick){
+        const myPoints=getRankData().points||0;
+        const others=allList.filter(x=>normNick(x.nick)!==normNick(myNick));
+        const myRank=others.filter(x=>x.points>myPoints).length+1;
+        const inList=allList.some(x=>normNick(x.nick)===normNick(myNick));
+        window.studyMyRankText=' · 🏆 '+(inList?'현재 ':'예상 ')+myRank+'위'+(inList?'':' (내일 반영)');myEl.textContent=window.studyMyRankText;
+      }else{window.studyMyRankText='';myEl.textContent='';}
+    }
+  }
   catch(e){$('rankList').textContent='랭킹을 불러오지 못했어요. 잠시 뒤 다시 봐주세요.';}
 }
-function claimAttendance(){
+async function claimAttendance(){
+  let myNick=lockedNick();
+  const topInp=$('studyTopNick');
+  if(!myNick){
+    const nick=topInp?(topInp.value||'').trim():'';
+    if(!nick){alert('닉네임을 먼저 입력해줘! 닉네임을 정해야 출석 포인트가 랭킹에 올라가요!');if(topInp)topInp.focus();return;}
+    if(!/^[가-힣a-zA-Z0-9]{2,12}$/.test(nick)){alert('닉네임은 한글·영어·숫자 2~12자로 적어 주세요. 띄어쓰기와 특수문자는 안 돼요!');if(topInp)topInp.focus();return;}
+    const norm=normNick(nick);
+    if(['히나스터디','hinastudy','운영자','관리자','admin'].some(w=>norm.indexOf(w)>=0)){alert('운영자 닉네임이라 사용할 수 없어요. 다른 닉네임을 적어 주세요!');if(topInp)topInp.focus();return;}
+    myNick=nick;
+  }
   const st=markAttendance();
   renderHome();
+  const topInp2=$('studyTopNick');if(topInp2&&!lockedNick())topInp2.value=myNick;
   if(st.attendancePoints)alert('📅 출석 완료! +'+st.attendancePoints+'점 받았어요!'+(st.justEarned?'\n🎉 7일 개근 보너스 포함! 힌트권 1장도 받았어요!':''));
+  try{
+    await submitRanking('study',seasonKey(),myNick,getRankData().points||0,normNick(lockedNick()));
+    const rd=getRankData();rd.rankNick=myNick;rd.rankNickSeason=seasonKey();save('hinaStudy_rank',rd);
+    try{localStorage.setItem('hinaStudy_nick',myNick);localStorage.setItem('hinaStudy_nick_season',seasonKey())}catch(e){}
+    updateNickLock();renderHome();
+  }catch(e){
+    alert(e&&e.code==='taken'?'이미 쓰는 닉네임이에요! 다른 닉네임을 적고 랭킹에 올려 주세요.':'랭킹 올리기에 실패했어요. 아래 랭킹에 올리기 버튼으로 다시 눌러주세요.');
+  }
+  loadRanking();
 }
 function updateHintBtn(){
   const q=quiz[idx],hints=getStreak().hints||0,btn=$('hintBtn');
@@ -704,10 +741,11 @@ function renderHome(){
   const daysToReward=((7-(st.count%7))%7)||7;
   const rk=myRank();
   const friendRank=(()=>{try{const m=location.hash.match(/rank=([^&]+)/);return m?decodeURIComponent(m[1]):''}catch(e){return ''}})();
-  $('streakBox').innerHTML=rankHead(rk.cur)+'<span style="font-size:21px">내 계급 <b>'+rk.cur.name+'</b> · '+rk.points+'점</span>'
+  $('streakBox').innerHTML=rankHead(rk.cur)+'<span style="font-size:21px">내 계급 <b>'+rk.cur.name+'</b> · '+rk.points+'점<span id="studyMyRank">'+(window.studyMyRankText||'')+'</span></span>'
     +'<small>'+(rk.next?('다음 계급 '+rankBadge(rk.next,30)+' '+rk.next.name+'까지 '+rk.toNext+'점 남았어요 (맞히면 +10점, 트리플S급 +20점)'):'최고 계급 3봉왕관이에요! 👑')
     +(friendRank?'<br>👀 도전한 친구 계급: <b>'+friendRank.replace(/[<>&"]/g,'')+'</b> — 이겨보세요!':'')+'</small>'
     +(st.count>0?('🔥 연속 출석 <b>'+st.count+'일</b>'):'🌱 출석체크를 누르면 연속 출석이 시작돼요!')
+    +(lockedNick()?'':'<br><input id="studyTopNick" type="text" maxlength="12" placeholder="닉네임을 먼저 입력해줘 (한글·영어·숫자 2~12자)" style="width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:1.5px solid rgba(124,58,237,.4);margin-top:9px;font-size:15px;text-align:center;background:rgba(255,255,255,.92);color:#17233b"/>')
     +'<br><button type="button" onclick="claimAttendance()" '+(st.last===todayStr()?'disabled ':'')+'style="margin-top:9px;background:'+(st.last===todayStr()?'#cbd5e1':'linear-gradient(180deg,#34d399,#059669)')+';color:#fff;border:0;border-radius:14px;padding:13px 20px;font-weight:900;font-size:17px;cursor:pointer;width:100%">'+(st.last===todayStr()?'✅ 오늘 출석 완료! 내일 또 와줘':'📅 출석체크하고 +30점 받기')+'</button>'
     +'<small>'+rankLadder(rk.cur.name)+(st.last===todayStr()?'오늘 출석 완료! 내일도 이어가 보세요.':'')+(st.best>1?' (최고 기록 '+st.best+'일)':'')
     +'<br>🎟️ 트리플S급 힌트권 <b>'+(st.hints||0)+'장</b> · 퀴즈 포인트는 하루 최대 200점까지예요. 출석하면 매일 30점, 7일 개근하면 보너스 100점 + 힌트권 1장 (다음 보상까지 '+daysToReward+'일)'
