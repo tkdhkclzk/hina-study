@@ -294,8 +294,9 @@ function rankBadge(rank,size){
     document.getElementById('hinatoonAttendance').innerHTML=
       '<div class="ht-ttl">히나툰 출석체크</div><div class="ht-sub">매일 출석하고 계급을 올려봐!</div>'
       +'<div class="ht-badge">'+rankBadge(r.cur,130)+'</div>'
-      +'<div class="ht-pts">'+r.cur.name+' · '+state.points.toLocaleString()+'점 · 연속 '+state.streak+'일</div>'
+      +'<div class="ht-pts">'+r.cur.name+' · '+state.points.toLocaleString()+'점 · 연속 '+state.streak+'일<span id="htMyRank"></span></div>'
       +'<div class="ht-bar"><i style="width:'+pct+'%"></i></div><div class="ht-next">'+nextTxt+'</div>'
+      +(lockedNick?'':'<input id="htTopNick" type="text" maxlength="12" placeholder="닉네임을 먼저 입력해줘 (한글·영어·숫자 2~12자)" style="width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:0;margin:8px 0 2px;font-size:15px;text-align:center"/>')
       +'<button type="button" id="htCheckBtn" class="ht-btn"'+(done?' disabled':'')+'>'+(done?'오늘 출석 완료! 내일 또 와줘':'오늘 출석하기 +30점')+'</button>'
       +(msg?'<div class="ht-msg">'+msg+'</div>':'')
       +'<div class="ht-cal-ttl">'+y+'년 '+(m+1)+'월 출석 달력</div><div class="ht-cal">'+cal+'</div>'
@@ -334,6 +335,18 @@ function rankBadge(rank,size){
         });
         var list=Object.keys(byNick).map(function(k){return byNick[k];})
           .sort(function(a,b){return b.points-a.points;}).slice(0,30);
+        var myEl=document.getElementById('htMyRank');
+        if(myEl){
+          var myNick=state.rankNick||'';
+          try{if(!myNick)myNick=localStorage.getItem('hinatoon_nick')||'';}catch(e){}
+          if(htNormNick(myNick)==='히나툰'){myEl.textContent=' · 👑 운영자';}
+          else if(myNick){
+            var others=list.filter(function(x){return htNormNick(x.nick)!==htNormNick(myNick);});
+            var myRank=others.filter(function(x){return x.points>state.points;}).length+1;
+            var inList=list.some(function(x){return htNormNick(x.nick)===htNormNick(myNick);});
+            myEl.textContent=' · 🏆 '+(inList?'현재 ':'예상 ')+myRank+'위'+(inList?'':' (내일 반영)');
+          }
+        }
         var el=document.getElementById('htRankList');if(!el)return;
         if(!list.length){el.textContent='아직 순위가 없어. 오늘 올리면 내일부터 보여!';return;}
         var medals=['🥇','🥈','🥉'];
@@ -369,7 +382,7 @@ function rankBadge(rank,size){
           if(!r.ok)throw 0;
           state.rankNick=nick;state.rankNickSeason=seasonKey();save(state);
           try{localStorage.setItem('hinatoon_nick',nick);localStorage.setItem('hinatoon_nick_season',seasonKey());}catch(e){}
-          htJoinDone();alert(norm==='히나툰'?'👑 운영자는 순위와 별도로 상단에 고정 표시돼!':'🏆 랭킹에 올렸어! 지금까지 모은 점수가 내일 순위에 반영돼!');htLoadRanking();
+          htJoinDone();if(window.htAutoJoin){window.htAutoJoin=false;}else{alert(norm==='히나툰'?'👑 운영자는 순위와 별도로 상단에 고정 표시돼!':'🏆 랭킹에 올렸어! 지금까지 모은 점수가 내일 순위에 반영돼!');}htLoadRanking();
         })
         .catch(function(){htJoinDone();alert('랭킹 올리기에 실패했어. 잠시 뒤 다시 눌러줘.');});
     };
@@ -422,6 +435,17 @@ function rankBadge(rank,size){
   function checkIn(){
     var today=todayKey();
     if(state.last===today)return;
+    var myNick=state.rankNick||'';
+    try{if(!myNick)myNick=localStorage.getItem('hinatoon_nick')||'';}catch(e){}
+    var topInp=document.getElementById('htTopNick');
+    if(!myNick){
+      var nick=topInp?(topInp.value||'').trim():'';
+      if(!nick){alert('닉네임을 먼저 입력해줘! 닉네임을 정해야 출석 포인트가 랭킹에 올라가!');if(topInp)topInp.focus();return;}
+      if(!/^[가-힣a-zA-Z0-9]{2,12}$/.test(nick)){alert('닉네임은 한글·영어·숫자 2~12자로 적어줘. 띄어쓰기와 특수문자는 안 돼!');if(topInp)topInp.focus();return;}
+      var norm=htNormNick(nick);
+      if(['히나툰','hinatoon','운영자','관리자','admin'].some(function(w){return norm.indexOf(w)>=0;})){alert('운영자 닉네임이라 사용할 수 없어. 다른 닉네임을 적어줘!');if(topInp)topInp.focus();return;}
+      myNick=nick;
+    }
     var yest=new Date();yest.setDate(yest.getDate()-1);
     state.streak=(state.last===todayKey(yest))?state.streak+1:1;
     var gain=30,bonus=(state.streak%7===0)?100:0;
@@ -432,6 +456,9 @@ function rankBadge(rank,size){
     var after=rankOf(state.points).cur.name;
     msg='출석 완료! +'+(gain+bonus)+'점'+(bonus?' (7일 개근 보너스 100점 포함!)':'')+(after!==before?' 🎉 '+after+' 계급으로 올라갔어!':'');
     render();
+    var nickInp2=document.getElementById('htNickText');
+    var joinBtn2=document.getElementById('htRankJoin');
+    if(myNick&&nickInp2&&joinBtn2){nickInp2.value=myNick;window.htAutoJoin=true;joinBtn2.click();}
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',render);else render();
 })();
