@@ -515,6 +515,7 @@ function rankInfo(points){
   for(let i=0;i<RANKS.length;i++){if(points>=RANKS[i].need)cur=RANKS[i];else{next=RANKS[i];break}}
   return {cur,next,toNext:next?next.need-points:0,points};
 }
+function levelOf(points){return 1+Math.floor((points||0)/100)}
 function myRank(){return rankInfo(getRankData().points||0)}
 function rankLabel(){const r=myRank();return r.cur.icon+' '+r.cur.name+' 계급 · '+r.points+'점'}
 function hasNick(){return !!lockedNick()}
@@ -632,7 +633,7 @@ async function fetchRanking(app,season){
     if(k==='히나스터디')return;
     if(!byNick[k]||x.day>byNick[k].day)byNick[k]=x;
   });
-  return Object.keys(byNick).map(k=>byNick[k]).sort((a,b)=>b.points-a.points);
+  return Object.keys(byNick).map(k=>byNick[k]).sort((a,b)=>(levelOf(b.points)-levelOf(a.points))||(b.points-a.points));
 }
 function rankingHTML(list){
   if(!list.length)return '아직 순위가 없어요. 오늘 올리면 내일부터 보여요!';
@@ -643,7 +644,7 @@ function rankingHTML(list){
     'display:block;background:linear-gradient(135deg,#f0b27a,#cd7f32,#f5c99b);color:#3a1f08;border-radius:12px;padding:9px 12px;margin:4px 0 8px;font-size:20px;font-weight:900;box-shadow:0 0 10px rgba(205,127,50,.6)'
   ];
   return list.map((x,i)=>{
-    const line=(i===0?'👑 ':'')+(medals[i]||(i+1)+'위')+' <b>'+x.nick.replace(/[<>&"]/g,'')+'</b> · '+rankInfo(x.points).cur.name+' · '+x.points.toLocaleString()+'점';
+    const ri=rankInfo(x.points);const line=(i===0?'👑 ':'')+(medals[i]||(i+1)+'위')+' <b>'+x.nick.replace(/[<>&"]/g,'')+'</b> '+rankBadge(ri.cur,30)+' Lv.'+levelOf(x.points)+' '+ri.cur.name+' · '+x.points.toLocaleString()+'점';
     return i<3?'<span style="'+topStyles[i]+'">'+line+'</span>':line;
   }).join('<br>');
 }
@@ -776,6 +777,7 @@ function renderHome(){
   const rk=myRank();
   const friendRank=(()=>{try{const m=location.hash.match(/rank=([^&]+)/);return m?decodeURIComponent(m[1]):''}catch(e){return ''}})();
   $('streakBox').innerHTML=rankHead(rk.cur)+'<span style="font-size:21px">내 계급 <b>'+rk.cur.name+'</b> · '+rk.points+'점<span id="studyMyRank">'+(window.studyMyRankText||'')+'</span></span>'
+    +'<span style="display:block;margin-top:8px;text-align:left"><b style="font-size:17px">Lv.'+levelOf(rk.points)+'</b> <span style="font-size:13px;opacity:.85">다음 레벨까지 '+(100-(rk.points%100))+'점</span><span style="display:block;height:12px;background:rgba(23,35,59,.14);border-radius:99px;overflow:hidden;margin-top:4px"><span style="display:block;height:100%;width:'+(rk.points%100)+'%;background:linear-gradient(90deg,#34d399,#38bdf8,#a78bfa);border-radius:99px"></span></span></span>'
     +'<small>'+(rk.next?('다음 계급 '+rankBadge(rk.next,30)+' '+rk.next.name+'까지 '+rk.toNext+'점 남았어요 (맞히면 +10점, 트리플S급 +20점)'):'최고 계급 3봉왕관이에요! 👑')
     +(friendRank?'<br>👀 도전한 친구 계급: <b>'+friendRank.replace(/[<>&"]/g,'')+'</b> — 이겨보세요!':'')+'</small>'
     +(st.count>0?('🔥 연속 출석 <b>'+st.count+'일</b>'):'🌱 출석체크를 누르면 연속 출석이 시작돼요!')
