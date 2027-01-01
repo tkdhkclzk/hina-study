@@ -569,8 +569,10 @@ function lockedNick(){
   return '';
 }
 function updateNickLock(){
-  const note=$('nickNote');if(!note)return;
   const locked=lockedNick();
+  const nickInput=$('studyTopNick');
+  if(nickInput)nickInput.style.display=locked?'none':'';
+  const note=$('nickNote');if(!note)return;
   note.textContent=normNick(locked)==='히나스터디'
     ?'👑 운영자 닉네임은 시즌이 바뀌어도 고정돼요. 포인트를 받을 때마다 자동으로 반영돼요!'
     :locked?'내 닉네임: '+locked+' · 포인트를 받을 때마다 랭킹에 자동으로 반영돼요. 닉네임은 시즌마다 한 사람당 1개만 만들 수 있어요!'
