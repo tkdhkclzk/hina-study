@@ -289,7 +289,7 @@ function rankBadge(rank,size){
     for(var i=0;i<first;i++)cal+='<div class="ht-day ht-empty"></div>';
     for(var d=1;d<=lastDay;d++){
       var k=y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
-      cal+='<div class="ht-day'+(state.dates.indexOf(k)>=0?' ht-on':'')+(k===today?' ht-today':'')+'">'+d+'</div>';
+      cal+='<div class="ht-day'+(state.dates.indexOf(k)>=0?' ht-on':'')+(k===today?' ht-today':'')+'"'+(k===today?' onclick="htCheckToday()" style="cursor:pointer" title="눌러서 출석하기"':'')+'>'+d+'</div>';
     }
     var all=RANKS.map(function(x){return '<div class="ht-mini">'+rankBadge(x,52)+'<div>'+x.name+'</div><div class="ht-mini-pt">'+x.need.toLocaleString()+'점</div></div>';}).join('');
     var lockedNick='';
@@ -307,7 +307,7 @@ function rankBadge(rank,size){
       +'<div class="ht-pts">'+(lockedNick?lockedNick.replace(/[<>&"]/g,'')+' · ':'')+'Lv.'+(1+Math.floor(state.points/100))+' '+r.cur.name+' · '+state.points.toLocaleString()+'점<span id="htMyRank"></span> · 연속 '+state.streak+'일</div>'
       +'<div class="ht-bar"><i style="width:'+(state.points%100)+'%"></i></div><div class="ht-next">다음 레벨까지 '+(100-state.points%100)+'점 · '+nextTxt+'</div>'
       +((lockedNick||state.rankNick)?'':'<input id="htTopNick" type="text" maxlength="12" placeholder="닉네임을 먼저 입력해줘 (한글·영어·숫자 2~12자)" style="width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:0;margin:8px 0 2px;font-size:15px;text-align:center"/>')
-      +'<button type="button" id="htCheckBtn" class="ht-btn"'+(done?' disabled':'')+'>'+(done?'오늘 출석 완료! 내일 또 와줘':'오늘 출석하기 +30점')+'</button>'
+      +'<button type="button" id="htCheckBtn" class="ht-btn"'+(done?' disabled':'')+'>'+(done?'오늘 출석 완료! 내일 또 와줘':'오늘 출석하기 +30점 (달력 오늘 날짜를 눌러도 돼)')+'</button>'
       +(msg?'<div class="ht-msg">'+msg+'</div>':'')
       +'<div class="ht-cal-ttl">'+y+'년 '+(m+1)+'월 출석 달력</div><div class="ht-cal">'+cal+'</div>'
       +'<div class="ht-all">'+all+'</div><div style="text-align:center;font-size:11px;opacity:.75;margin-top:2px">© 2027 히나툰 · 계급 배지 그림의 무단 복제·저장·재배포를 금지합니다</div>'
@@ -456,6 +456,7 @@ function rankBadge(rank,size){
         showCopy();
       }
     };
+    window.htCheckToday=function(){var b=document.getElementById('htCheckBtn');if(b&&!b.disabled)b.click();};
     var btn=document.getElementById('htCheckBtn');
     if(btn&&!done)btn.onclick=checkIn;
     document.getElementById('htCodeCopy').onclick=function(){
