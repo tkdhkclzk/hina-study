@@ -285,4 +285,8 @@ function rankBadge(rank,size){
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',render);else render();
 })();
 </script>
-</body></html>
+<script>
+function sendHeight(){try{parent.postMessage({type:'hinatoon-height',height:document.documentElement.scrollHeight},'*')}catch(e){}}
+window.addEventListener('load',sendHeight);window.addEventListener('resize',sendHeight);
+setInterval(sendHeight,600);
+</script></body></html>
