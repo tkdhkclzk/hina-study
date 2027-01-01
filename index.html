@@ -541,7 +541,7 @@ function attendanceCalendar(st){
     const k=y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
     const done=dates.has(k),isToday=k===today;
     const style='position:relative;overflow:visible;border:0;border-radius:10px;padding:9px 0;font-size:14px;font-weight:'+(isToday?'900':'700')+';background:'+(done?'linear-gradient(180deg,#34d399,#059669)':isToday?'#f7c948':'rgba(23,35,59,.07)')+';color:'+(done?'#fff':'#17233b')+';cursor:'+(isToday&&!done?'pointer':'default')+(isToday?';outline:2px solid #d97706':'');
-    const stamp=done?'<span aria-hidden="true" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-12deg);z-index:2;white-space:nowrap;border:2px solid #e11d48;border-radius:999px;background:rgba(255,255,255,.88);color:#e11d48;font-size:9px;font-weight:900;line-height:1.15;padding:2px 4px;letter-spacing:-.5px;box-shadow:0 1px 3px rgba(225,29,72,.35);pointer-events:none">출석완료</span>':'';
+    const stamp='';
     cells+='<button type="button" '+(isToday&&!done?'onclick="claimAttendance()" title="오늘 날짜를 눌러 출석하기"':'disabled')+(done?' aria-label="'+d+'일 출석완료" title="출석완료"':'')+' style="'+style+'">'+d+(done?' ✓':'')+stamp+'</button>';
   }
   return '<div style="margin-top:10px;text-align:center"><b style="font-size:15px">📅 '+y+'년 '+(m+1)+'월 출석달력 (포인트 30점)</b><div style="font-size:12.5px;opacity:.8;margin:2px 0 6px">'+(st.last===today?'오늘 출석 완료!':'오늘 날짜 칸을 눌러 출석해줘!')+'</div><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px">'+cells+'</div></div>';
