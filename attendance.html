@@ -293,7 +293,7 @@ function rankBadge(rank,size){
       +'<br>✨ <b>반짝이 상점</b> (계급 포인트는 안 깎여)<br>'
       +RANKS.map(function(x,i){var own=(state.sparkles||[]).indexOf(i)>=0;return '<button type="button" onclick="htBuySparkle('+i+')" style="margin:3px;background:'+(own?'#059669':'#f59e0b')+';color:#fff;border:0;border-radius:99px;padding:7px 10px;font-weight:900;font-size:12.5px;cursor:pointer">'+x.name+' '+(own?'✨보유':SPARKLE_PRICES[i]+'점')+'</button>';}).join('')
       +'</div>'
-      +'<div class="ht-note">💌 <b>친구에게 공유</b> · 하루 한 번 +20점!<br/><button type="button" id="htShareBtn" style="background:#db2777;color:#fff;border:0;border-radius:12px;padding:10px 14px;font-weight:900;font-size:14px;cursor:pointer">💌 공유하고 +20점 받기</button></div>'
+      +'<div class="ht-note">💌 <b>친구에게 공유</b> · 하루 한 번 +20점!<br/><button type="button" id="htShareBtn" style="background:#db2777;color:#fff;border:0;border-radius:12px;padding:10px 14px;font-weight:900;font-size:14px;cursor:pointer">💌 공유하고 +20점 받기</button><div id="htShareBox" style="margin-top:8px"></div></div>'
       +'<div class="ht-note" id="htEpisodes">📖 <b>회차 포인트</b> · 회차를 열고 1분 읽은 뒤 퀴즈를 맞히면 +80점!<br/>'
       +EPISODES.map(function(e){var done=(state.episodes||[]).indexOf(e.id)>=0;return '<button type="button" '+(done?'disabled ':'')+'onclick="htStartEpisode('+e.id+')" style="margin:4px;background:'+(done?'#64748b':'#db2777')+';color:#fff;border:0;border-radius:12px;padding:10px 14px;font-weight:900;font-size:14px;cursor:pointer">'+e.title+(done?' ✅ 완료':' 읽기 +80점')+'</button>';}).join('')
       +'<div id="htEpBox" style="margin-top:8px"></div></div>'
@@ -336,7 +336,11 @@ function rankBadge(rank,size){
         if(state.shareDay!==today){state.shareDay=today;state.points+=20;save(state);msg='💌 공유 포인트 +20점 받았어!';render();}
         else alert('오늘 공유 포인트는 이미 받았어. 내일 또 와줘!');
       }
-      if(navigator.share){navigator.share({title:'히나툰',text:'로맨스 웹툰 히나툰, 출석하고 왕관 계급 올려봐! 👑',url:url}).then(done).catch(function(){prompt('아래 링크를 복사해서 친구에게 보내줘 💌',url);done();});}
+      if(navigator.share){navigator.share({title:'히나툰',text:'로맨스 웹툰 히나툰, 출석하고 왕관 계급 올려봐! 👑',url:url}).then(done).catch(function(){
+        var box=document.getElementById('htShareBox');
+        if(box){box.innerHTML='아래 링크를 꾹 눌러 복사해서 친구에게 보내줘 💌<br/><input type="text" readonly value="'+url+'" onclick="this.select()" style="width:100%;padding:10px;border-radius:10px;border:0;margin-top:6px;font-size:14px"/>';}
+        done();
+      });}
       else if(navigator.clipboard){navigator.clipboard.writeText(url).then(function(){alert('링크를 복사했어! 친구에게 붙여넣어 보내줘 💌');done();});}
     };
     var btn=document.getElementById('htCheckBtn');
