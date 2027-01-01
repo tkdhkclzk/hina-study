@@ -336,7 +336,7 @@ function rankBadge(rank,size){
         if(state.shareDay!==today){state.shareDay=today;state.points+=20;save(state);msg='💌 공유 포인트 +20점 받았어!';render();}
         else alert('오늘 공유 포인트는 이미 받았어. 내일 또 와줘!');
       }
-      if(navigator.share){navigator.share({title:'히나툰',text:'로맨스 웹툰 히나툰, 출석하고 왕관 계급 올려봐! 👑',url:url}).then(done).catch(function(){});}
+      if(navigator.share){navigator.share({title:'히나툰',text:'로맨스 웹툰 히나툰, 출석하고 왕관 계급 올려봐! 👑',url:url}).then(done).catch(function(){prompt('아래 링크를 복사해서 친구에게 보내줘 💌',url);done();});}
       else if(navigator.clipboard){navigator.clipboard.writeText(url).then(function(){alert('링크를 복사했어! 친구에게 붙여넣어 보내줘 💌');done();});}
     };
     var btn=document.getElementById('htCheckBtn');
