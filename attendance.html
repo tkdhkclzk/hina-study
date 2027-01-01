@@ -279,12 +279,13 @@ function rankBadge(rank,size){
     }
     var all=RANKS.map(function(x){return '<div class="ht-mini">'+rankBadge(x,52)+'<div>'+x.name+'</div><div class="ht-mini-pt">'+x.need.toLocaleString()+'점</div></div>';}).join('');
     var lockedNick='';
-    if(state.rankNick&&(!state.rankNickSeason||state.rankNickSeason===seasonKey()))lockedNick=state.rankNick;
+    if(state.rankNick&&(htNormNick(state.rankNick)==='히나툰'||!state.rankNickSeason||state.rankNickSeason===seasonKey()))lockedNick=state.rankNick;
     try{
       var lsNick=localStorage.getItem('hinatoon_nick')||'';
       var lsSeason=localStorage.getItem('hinatoon_nick_season')||'';
-      if(!lockedNick&&lsNick&&(!lsSeason||lsSeason===seasonKey()))lockedNick=lsNick;
+      if(!lockedNick&&lsNick&&(htNormNick(lsNick)==='히나툰'||!lsSeason||lsSeason===seasonKey()))lockedNick=lsNick;
     }catch(e){}
+    var operatorFixed=htNormNick(lockedNick)==='히나툰';
     document.getElementById('hinatoonAttendance').innerHTML=
       '<div class="ht-ttl">히나툰 출석체크</div><div class="ht-sub">매일 출석하고 계급을 올려봐!</div>'
       +'<div class="ht-badge">'+rankBadge(r.cur,130)+'</div>'
@@ -306,7 +307,7 @@ function rankBadge(rank,size){
       +'<div id="htEpBox" style="margin-top:8px"></div></div>'
       +'<div class="ht-note">🏆 <b>시즌 랭킹 TOP 10</b> · 오늘 올리면 내일부터 보여<br/><span id="htRankList">랭킹을 불러오는 중이야…</span>'
       +'<div class="ht-code"><input id="htNickText" type="text" maxlength="12" placeholder="닉네임 (예: 웹툰러버)"'+(lockedNick?' readonly':'')+'/><div class="ht-code-btns"><button type="button" id="htRankJoin">🏆 랭킹에 올리기</button></div>'
-      +'<div style="margin-top:8px;font-size:12px;opacity:.9">'+(lockedNick?'닉네임은 시즌마다 한 사람당 1개만 만들 수 있어. 점수만 갱신돼!':'닉네임은 한글·영어·숫자 2~12자, 띄어쓰기·특수문자는 안 돼. 시즌마다 한 사람당 1개만 만들 수 있으니 신중히 정해줘!')+'</div></div></div>'
+      +'<div style="margin-top:8px;font-size:12px;opacity:.9">'+(operatorFixed?'운영자 닉네임은 시즌이 바뀌어도 고정돼!':lockedNick?'닉네임은 시즌마다 한 사람당 1개만 만들 수 있어. 점수만 갱신돼!':'닉네임은 한글·영어·숫자 2~12자, 띄어쓰기·특수문자는 안 돼. 시즌마다 한 사람당 1개만 만들 수 있으니 신중히 정해줘!')+'</div></div></div>'
       +'<div class="ht-note">출석 하루 30점, 7일 연속 개근하면 보너스 100점!<br/>기록은 이 기기 브라우저에 저장돼. 기기를 바꿀 땐 아래 저장 코드를 복사해서 이어가줘.</div>'
       +'<div class="ht-code"><input id="htCodeText" type="text" placeholder="저장 코드 붙여넣기"/><div class="ht-code-btns"><button type="button" id="htCodeCopy">📋 코드 복사</button><button type="button" id="htCodeImport">✅ 이어하기</button></div><div id="htCodeStatus" class="ht-next"></div></div>';
     var RANK_API='https://firestore.googleapis.com/v1/projects/hina-ranking/databases/(default)/documents';
