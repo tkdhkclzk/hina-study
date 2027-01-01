@@ -362,7 +362,7 @@ function rankBadge(rank,size){
         var el=document.getElementById('htRankList');if(!el)return;
         if(!list.length){el.textContent='아직 순위가 없어. 오늘 올리면 내일부터 보여!';return;}
         var medals=['🥇','🥈','🥉'];
-        el.innerHTML=list.map(function(x,i){return (medals[i]||(i+1)+'위')+' <b>'+x.nick.replace(/[<>&"]/g,'')+'</b> · '+x.points.toLocaleString()+'점';}).join('<br/>');
+        el.innerHTML=list.map(function(x,i){return (medals[i]||(i+1)+'위')+' <b>'+x.nick.replace(/[<>&"]/g,'')+'</b> · '+rankOf(x.points).cur.name+' · '+x.points.toLocaleString()+'점';}).join('<br/>');
       }).catch(function(){var el=document.getElementById('htRankList');if(el)el.textContent='랭킹을 불러오지 못했어. 잠시 뒤 다시 봐줘.';});
     }
     htLoadRanking();
