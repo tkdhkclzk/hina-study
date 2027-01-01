@@ -643,7 +643,7 @@ function rankingHTML(list){
     'display:block;background:linear-gradient(135deg,#f0b27a,#cd7f32,#f5c99b);color:#3a1f08;border-radius:12px;padding:9px 12px;margin:4px 0 8px;font-size:20px;font-weight:900;box-shadow:0 0 10px rgba(205,127,50,.6)'
   ];
   return list.map((x,i)=>{
-    const ri=rankInfo(x.points);const line=((i+1)+'위')+' <span style="display:inline-block;vertical-align:middle;transform:translateY(-10px)">'+rankBadge(ri.cur,38)+'</span> <b>'+x.nick.replace(/[<>&"]/g,'')+'</b> · '+x.points.toLocaleString()+'점';
+    const ri=rankInfo(x.points);const line='<span style="display:inline-block;width:52px">'+((i+1)+'위')+'</span> <span style="display:inline-block;vertical-align:middle;transform:translateY(-10px)">'+rankBadge(ri.cur,38)+'</span> <b>'+x.nick.replace(/[<>&"]/g,'')+'</b> · '+x.points.toLocaleString()+'점';
     return i<3?'<span style="'+topStyles[i]+'">'+line+'</span>':line;
   }).join('<br>');
 }
