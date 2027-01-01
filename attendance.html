@@ -232,6 +232,7 @@ function rankBadge(rank,size){
   function load(){try{var v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&typeof v.points==='number')return v;}catch(e){}return{points:0,streak:0,last:'',dates:[]};}
   function save(v){try{localStorage.setItem(KEY,JSON.stringify(v));}catch(e){}}
   function rankOf(p){var r=RANKS[0],n=null;for(var i=0;i<RANKS.length;i++){if(p>=RANKS[i].need)r=RANKS[i];else{n=RANKS[i];break;}}return{cur:r,next:n};}
+  window.alert=function(t){var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:9999;padding:20px';d.innerHTML='<div style="background:#fff;color:#24163f;border-radius:18px;padding:22px 20px;max-width:340px;width:100%;text-align:center;font-weight:800;line-height:1.5;box-shadow:0 12px 40px rgba(0,0,0,.35)">'+t+'<br/><button type="button" style="margin-top:16px;background:linear-gradient(180deg,#f7c948,#d97706);color:#3b1d00;border:0;border-radius:12px;padding:12px 34px;font-weight:900;font-size:15px;cursor:pointer">확인</button></div>';d.querySelector('button').onclick=function(){d.remove();};d.onclick=function(e){if(e.target===d)d.remove();};document.body.appendChild(d);};
   var state=load(),msg='';
   if(/[?&]resetNick=1/.test(location.search)){state={points:0,streak:0,last:'',dates:[]};save(state);try{localStorage.removeItem('hinatoon_nick');}catch(e){}msg='테스트 닉네임 기록을 지웠어!';}
   function seasonKey(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()<6?'H1':'H2');}
