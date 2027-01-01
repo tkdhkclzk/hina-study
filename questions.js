@@ -899,6 +899,456 @@ const QUESTIONS = {
    ],
    "answer": "in",
    "explain": "be interested in은 '~에 관심이 있다'예요."
+  },
+  {
+   "id": "en-av01",
+   "level": "고급",
+   "type": "단어",
+   "q": "「inevitable」의 뜻은 무엇일까요?",
+   "speak": "inevitable",
+   "choices": [
+    "피할 수 없는",
+    "포괄적인",
+    "비효율적인",
+    "취약한"
+   ],
+   "answer": "피할 수 없는",
+   "explain": "「inevitable」는 '피할 수 없는'라는 뜻이에요."
+  },
+  {
+   "id": "en-av02",
+   "level": "고급",
+   "type": "단어",
+   "q": "「substantial」의 뜻은 무엇일까요?",
+   "speak": "substantial",
+   "choices": [
+    "상당한",
+    "논란이 되는",
+    "관점",
+    "축적하다"
+   ],
+   "answer": "상당한",
+   "explain": "「substantial」는 '상당한'라는 뜻이에요."
+  },
+  {
+   "id": "en-av03",
+   "level": "고급",
+   "type": "단어",
+   "q": "「ambiguous」의 뜻은 무엇일까요?",
+   "speak": "ambiguous",
+   "choices": [
+    "애매한",
+    "대략",
+    "중요한",
+    "구별하다"
+   ],
+   "answer": "애매한",
+   "explain": "「ambiguous」는 '애매한'라는 뜻이에요."
+  },
+  {
+   "id": "en-av04",
+   "level": "고급",
+   "type": "단어",
+   "q": "「deteriorate」의 뜻은 무엇일까요?",
+   "speak": "deteriorate",
+   "choices": [
+    "악화되다",
+    "결과",
+    "일시적인",
+    "협상하다"
+   ],
+   "answer": "악화되다",
+   "explain": "「deteriorate」는 '악화되다'라는 뜻이에요."
+  },
+  {
+   "id": "en-av05",
+   "level": "고급",
+   "type": "단어",
+   "q": "「reluctant」의 뜻은 무엇일까요?",
+   "speak": "reluctant",
+   "choices": [
+    "꺼리는",
+    "강조하다",
+    "전례 없는",
+    "지속 가능한"
+   ],
+   "answer": "꺼리는",
+   "explain": "「reluctant」는 '꺼리는'라는 뜻이에요."
+  },
+  {
+   "id": "en-av06",
+   "level": "고급",
+   "type": "단어",
+   "q": "「comprehensive」의 뜻은 무엇일까요?",
+   "speak": "comprehensive",
+   "choices": [
+    "포괄적인",
+    "비효율적인",
+    "취약한",
+    "피할 수 없는"
+   ],
+   "answer": "포괄적인",
+   "explain": "「comprehensive」는 '포괄적인'라는 뜻이에요."
+  },
+  {
+   "id": "en-av07",
+   "level": "고급",
+   "type": "단어",
+   "q": "「controversial」의 뜻은 무엇일까요?",
+   "speak": "controversial",
+   "choices": [
+    "논란이 되는",
+    "관점",
+    "축적하다",
+    "상당한"
+   ],
+   "answer": "논란이 되는",
+   "explain": "「controversial」는 '논란이 되는'라는 뜻이에요."
+  },
+  {
+   "id": "en-av08",
+   "level": "고급",
+   "type": "단어",
+   "q": "「approximately」의 뜻은 무엇일까요?",
+   "speak": "approximately",
+   "choices": [
+    "대략",
+    "중요한",
+    "구별하다",
+    "애매한"
+   ],
+   "answer": "대략",
+   "explain": "「approximately」는 '대략'라는 뜻이에요."
+  },
+  {
+   "id": "en-av09",
+   "level": "고급",
+   "type": "단어",
+   "q": "「consequence」의 뜻은 무엇일까요?",
+   "speak": "consequence",
+   "choices": [
+    "결과",
+    "일시적인",
+    "협상하다",
+    "악화되다"
+   ],
+   "answer": "결과",
+   "explain": "「consequence」는 '결과'라는 뜻이에요."
+  },
+  {
+   "id": "en-av10",
+   "level": "고급",
+   "type": "단어",
+   "q": "「emphasize」의 뜻은 무엇일까요?",
+   "speak": "emphasize",
+   "choices": [
+    "강조하다",
+    "전례 없는",
+    "지속 가능한",
+    "꺼리는"
+   ],
+   "answer": "강조하다",
+   "explain": "「emphasize」는 '강조하다'라는 뜻이에요."
+  },
+  {
+   "id": "en-av11",
+   "level": "고급",
+   "type": "단어",
+   "q": "「inefficient」의 뜻은 무엇일까요?",
+   "speak": "inefficient",
+   "choices": [
+    "비효율적인",
+    "취약한",
+    "피할 수 없는",
+    "포괄적인"
+   ],
+   "answer": "비효율적인",
+   "explain": "「inefficient」는 '비효율적인'라는 뜻이에요."
+  },
+  {
+   "id": "en-av12",
+   "level": "고급",
+   "type": "단어",
+   "q": "「perspective」의 뜻은 무엇일까요?",
+   "speak": "perspective",
+   "choices": [
+    "관점",
+    "축적하다",
+    "상당한",
+    "논란이 되는"
+   ],
+   "answer": "관점",
+   "explain": "「perspective」는 '관점'라는 뜻이에요."
+  },
+  {
+   "id": "en-av13",
+   "level": "고급",
+   "type": "단어",
+   "q": "「significant」의 뜻은 무엇일까요?",
+   "speak": "significant",
+   "choices": [
+    "중요한",
+    "구별하다",
+    "애매한",
+    "대략"
+   ],
+   "answer": "중요한",
+   "explain": "「significant」는 '중요한'라는 뜻이에요."
+  },
+  {
+   "id": "en-av14",
+   "level": "고급",
+   "type": "단어",
+   "q": "「temporary」의 뜻은 무엇일까요?",
+   "speak": "temporary",
+   "choices": [
+    "일시적인",
+    "협상하다",
+    "악화되다",
+    "결과"
+   ],
+   "answer": "일시적인",
+   "explain": "「temporary」는 '일시적인'라는 뜻이에요."
+  },
+  {
+   "id": "en-av15",
+   "level": "고급",
+   "type": "단어",
+   "q": "「unprecedented」의 뜻은 무엇일까요?",
+   "speak": "unprecedented",
+   "choices": [
+    "전례 없는",
+    "지속 가능한",
+    "꺼리는",
+    "강조하다"
+   ],
+   "answer": "전례 없는",
+   "explain": "「unprecedented」는 '전례 없는'라는 뜻이에요."
+  },
+  {
+   "id": "en-av16",
+   "level": "고급",
+   "type": "단어",
+   "q": "「vulnerable」의 뜻은 무엇일까요?",
+   "speak": "vulnerable",
+   "choices": [
+    "취약한",
+    "피할 수 없는",
+    "포괄적인",
+    "비효율적인"
+   ],
+   "answer": "취약한",
+   "explain": "「vulnerable」는 '취약한'라는 뜻이에요."
+  },
+  {
+   "id": "en-av17",
+   "level": "고급",
+   "type": "단어",
+   "q": "「accumulate」의 뜻은 무엇일까요?",
+   "speak": "accumulate",
+   "choices": [
+    "축적하다",
+    "상당한",
+    "논란이 되는",
+    "관점"
+   ],
+   "answer": "축적하다",
+   "explain": "「accumulate」는 '축적하다'라는 뜻이에요."
+  },
+  {
+   "id": "en-av18",
+   "level": "고급",
+   "type": "단어",
+   "q": "「distinguish」의 뜻은 무엇일까요?",
+   "speak": "distinguish",
+   "choices": [
+    "구별하다",
+    "애매한",
+    "대략",
+    "중요한"
+   ],
+   "answer": "구별하다",
+   "explain": "「distinguish」는 '구별하다'라는 뜻이에요."
+  },
+  {
+   "id": "en-av19",
+   "level": "고급",
+   "type": "단어",
+   "q": "「negotiate」의 뜻은 무엇일까요?",
+   "speak": "negotiate",
+   "choices": [
+    "협상하다",
+    "악화되다",
+    "결과",
+    "일시적인"
+   ],
+   "answer": "협상하다",
+   "explain": "「negotiate」는 '협상하다'라는 뜻이에요."
+  },
+  {
+   "id": "en-av20",
+   "level": "고급",
+   "type": "단어",
+   "q": "「sustainable」의 뜻은 무엇일까요?",
+   "speak": "sustainable",
+   "choices": [
+    "지속 가능한",
+    "꺼리는",
+    "강조하다",
+    "전례 없는"
+   ],
+   "answer": "지속 가능한",
+   "explain": "「sustainable」는 '지속 가능한'라는 뜻이에요."
+  },
+  {
+   "id": "en-as01",
+   "level": "고급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nHardly had she sat down ___ the phone rang.",
+   "speak": "Hardly had she sat down when the phone rang.",
+   "choices": [
+    "when",
+    "than",
+    "then",
+    "that"
+   ],
+   "answer": "when",
+   "explain": "Hardly had ~ when …은 '~하자마자 …했다'는 표현이에요."
+  },
+  {
+   "id": "en-as02",
+   "level": "고급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\n___ he had studied harder, he would have passed.",
+   "speak": "If he had studied harder, he would have passed.",
+   "choices": [
+    "If",
+    "Unless",
+    "Although",
+    "Since"
+   ],
+   "answer": "If",
+   "explain": "과거 사실과 반대되는 가정은 If + had p.p., would have p.p.로 말해요."
+  },
+  {
+   "id": "en-as03",
+   "level": "고급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nThe report, ___ was published yesterday, surprised everyone.",
+   "speak": "The report, which was published yesterday, surprised everyone.",
+   "choices": [
+    "which",
+    "what",
+    "whose",
+    "where"
+   ],
+   "answer": "which",
+   "explain": "사물 report를 설명하는 관계대명사는 which예요."
+  },
+  {
+   "id": "en-as04",
+   "level": "고급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nNo sooner had the train left ___ it began to rain.",
+   "speak": "No sooner had the train left than it began to rain.",
+   "choices": [
+    "than",
+    "when",
+    "then",
+    "that"
+   ],
+   "answer": "than",
+   "explain": "No sooner had ~ than …은 '~하자마자 …했다'는 표현이에요."
+  },
+  {
+   "id": "en-as05",
+   "level": "고급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nShe suggested that he ___ earlier.",
+   "speak": "She suggested that he leave earlier.",
+   "choices": [
+    "leave",
+    "leaves",
+    "left",
+    "leaving"
+   ],
+   "answer": "leave",
+   "explain": "suggest that 뒤에는 동사원형 leave를 써요."
+  },
+  {
+   "id": "en-as06",
+   "level": "고급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\n___ the weather was bad, the event continued.",
+   "speak": "Although the weather was bad, the event continued.",
+   "choices": [
+    "Although",
+    "Despite",
+    "Because of",
+    "Unless"
+   ],
+   "answer": "Although",
+   "explain": "뒤에 절이 오고 양보를 나타낼 때는 Although를 써요."
+  },
+  {
+   "id": "en-as07",
+   "level": "고급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nThe more you practice, ___ you become.",
+   "speak": "The more you practice, the better you become.",
+   "choices": [
+    "the better",
+    "better",
+    "the best",
+    "more better"
+   ],
+   "answer": "the better",
+   "explain": "The 비교급 ~, the 비교급 …은 '~할수록 더 …하다'예요."
+  },
+  {
+   "id": "en-as08",
+   "level": "고급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nHe denied ___ the money.",
+   "speak": "He denied taking the money.",
+   "choices": [
+    "taking",
+    "to take",
+    "take",
+    "took"
+   ],
+   "answer": "taking",
+   "explain": "deny 뒤에는 동사-ing 형태가 와요."
+  },
+  {
+   "id": "en-as09",
+   "level": "고급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nOnly after the meeting ___ the truth.",
+   "speak": "Only after the meeting did she learn the truth.",
+   "choices": [
+    "did she learn",
+    "she learned",
+    "she learns",
+    "learned she"
+   ],
+   "answer": "did she learn",
+   "explain": "Only after가 문장 앞에 오면 주어와 조동사가 도치돼요."
+  },
+  {
+   "id": "en-as10",
+   "level": "고급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nThe proposal is worth ___.",
+   "speak": "The proposal is worth considering.",
+   "choices": [
+    "considering",
+    "to consider",
+    "consider",
+    "considered"
+   ],
+   "answer": "considering",
+   "explain": "be worth 뒤에는 동사-ing 형태가 와요."
   }
  ],
  "ja": [
@@ -1801,6 +2251,456 @@ const QUESTIONS = {
    ],
    "answer": "こと",
    "explain": "~たことがあります는 경험을 나타내요."
+  },
+  {
+   "id": "ja-av01",
+   "level": "고급",
+   "type": "단어",
+   "q": "「経済」의 뜻은 무엇일까요?",
+   "speak": "経済",
+   "choices": [
+    "경제",
+    "국제",
+    "영향",
+    "위험"
+   ],
+   "answer": "경제",
+   "explain": "「経済」는 '경제'라는 뜻이에요. 읽기는 けいざい예요."
+  },
+  {
+   "id": "ja-av02",
+   "level": "고급",
+   "type": "단어",
+   "q": "「社会」의 뜻은 무엇일까요?",
+   "speak": "社会",
+   "choices": [
+    "사회",
+    "교육",
+    "관계",
+    "복잡함"
+   ],
+   "answer": "사회",
+   "explain": "「社会」는 '사회'라는 뜻이에요. 읽기는 しゃかい예요."
+  },
+  {
+   "id": "ja-av03",
+   "level": "고급",
+   "type": "단어",
+   "q": "「政治」의 뜻은 무엇일까요?",
+   "speak": "政治",
+   "choices": [
+    "정치",
+    "정보",
+    "필요",
+    "간단함"
+   ],
+   "answer": "정치",
+   "explain": "「政治」는 '정치'라는 뜻이에요. 읽기는 せいじ예요."
+  },
+  {
+   "id": "ja-av04",
+   "level": "고급",
+   "type": "단어",
+   "q": "「文化」의 뜻은 무엇일까요?",
+   "speak": "文化",
+   "choices": [
+    "문화",
+    "기술",
+    "가능",
+    "정확함"
+   ],
+   "answer": "문화",
+   "explain": "「文化」는 '문화'라는 뜻이에요. 읽기는 ぶんか예요."
+  },
+  {
+   "id": "ja-av05",
+   "level": "고급",
+   "type": "단어",
+   "q": "「環境」의 뜻은 무엇일까요?",
+   "speak": "環境",
+   "choices": [
+    "환경",
+    "발전",
+    "안전",
+    "자유"
+   ],
+   "answer": "환경",
+   "explain": "「環境」는 '환경'라는 뜻이에요. 읽기는 かんきょう예요."
+  },
+  {
+   "id": "ja-av06",
+   "level": "고급",
+   "type": "단어",
+   "q": "「国際」의 뜻은 무엇일까요?",
+   "speak": "国際",
+   "choices": [
+    "국제",
+    "영향",
+    "위험",
+    "경제"
+   ],
+   "answer": "국제",
+   "explain": "「国際」는 '국제'라는 뜻이에요. 읽기는 こくさい예요."
+  },
+  {
+   "id": "ja-av07",
+   "level": "고급",
+   "type": "단어",
+   "q": "「教育」의 뜻은 무엇일까요?",
+   "speak": "教育",
+   "choices": [
+    "교육",
+    "관계",
+    "복잡함",
+    "사회"
+   ],
+   "answer": "교육",
+   "explain": "「教育」는 '교육'라는 뜻이에요. 읽기는 きょういく예요."
+  },
+  {
+   "id": "ja-av08",
+   "level": "고급",
+   "type": "단어",
+   "q": "「情報」의 뜻은 무엇일까요?",
+   "speak": "情報",
+   "choices": [
+    "정보",
+    "필요",
+    "간단함",
+    "정치"
+   ],
+   "answer": "정보",
+   "explain": "「情報」는 '정보'라는 뜻이에요. 읽기는 じょうほう예요."
+  },
+  {
+   "id": "ja-av09",
+   "level": "고급",
+   "type": "단어",
+   "q": "「技術」의 뜻은 무엇일까요?",
+   "speak": "技術",
+   "choices": [
+    "기술",
+    "가능",
+    "정확함",
+    "문화"
+   ],
+   "answer": "기술",
+   "explain": "「技術」는 '기술'라는 뜻이에요. 읽기는 ぎじゅつ예요."
+  },
+  {
+   "id": "ja-av10",
+   "level": "고급",
+   "type": "단어",
+   "q": "「発展」의 뜻은 무엇일까요?",
+   "speak": "発展",
+   "choices": [
+    "발전",
+    "안전",
+    "자유",
+    "환경"
+   ],
+   "answer": "발전",
+   "explain": "「発展」는 '발전'라는 뜻이에요. 읽기는 はってん예요."
+  },
+  {
+   "id": "ja-av11",
+   "level": "고급",
+   "type": "단어",
+   "q": "「影響」의 뜻은 무엇일까요?",
+   "speak": "影響",
+   "choices": [
+    "영향",
+    "위험",
+    "경제",
+    "국제"
+   ],
+   "answer": "영향",
+   "explain": "「影響」는 '영향'라는 뜻이에요. 읽기는 えいきょう예요."
+  },
+  {
+   "id": "ja-av12",
+   "level": "고급",
+   "type": "단어",
+   "q": "「関係」의 뜻은 무엇일까요?",
+   "speak": "関係",
+   "choices": [
+    "관계",
+    "복잡함",
+    "사회",
+    "교육"
+   ],
+   "answer": "관계",
+   "explain": "「関係」는 '관계'라는 뜻이에요. 읽기는 かんけい예요."
+  },
+  {
+   "id": "ja-av13",
+   "level": "고급",
+   "type": "단어",
+   "q": "「必要」의 뜻은 무엇일까요?",
+   "speak": "必要",
+   "choices": [
+    "필요",
+    "간단함",
+    "정치",
+    "정보"
+   ],
+   "answer": "필요",
+   "explain": "「必要」는 '필요'라는 뜻이에요. 읽기는 ひつよう예요."
+  },
+  {
+   "id": "ja-av14",
+   "level": "고급",
+   "type": "단어",
+   "q": "「可能」의 뜻은 무엇일까요?",
+   "speak": "可能",
+   "choices": [
+    "가능",
+    "정확함",
+    "문화",
+    "기술"
+   ],
+   "answer": "가능",
+   "explain": "「可能」는 '가능'라는 뜻이에요. 읽기는 かのう예요."
+  },
+  {
+   "id": "ja-av15",
+   "level": "고급",
+   "type": "단어",
+   "q": "「安全」의 뜻은 무엇일까요?",
+   "speak": "安全",
+   "choices": [
+    "안전",
+    "자유",
+    "환경",
+    "발전"
+   ],
+   "answer": "안전",
+   "explain": "「安全」는 '안전'라는 뜻이에요. 읽기는 あんぜん예요."
+  },
+  {
+   "id": "ja-av16",
+   "level": "고급",
+   "type": "단어",
+   "q": "「危険」의 뜻은 무엇일까요?",
+   "speak": "危険",
+   "choices": [
+    "위험",
+    "경제",
+    "국제",
+    "영향"
+   ],
+   "answer": "위험",
+   "explain": "「危険」는 '위험'라는 뜻이에요. 읽기는 きけん예요."
+  },
+  {
+   "id": "ja-av17",
+   "level": "고급",
+   "type": "단어",
+   "q": "「複雑」의 뜻은 무엇일까요?",
+   "speak": "複雑",
+   "choices": [
+    "복잡함",
+    "사회",
+    "교육",
+    "관계"
+   ],
+   "answer": "복잡함",
+   "explain": "「複雑」는 '복잡함'라는 뜻이에요. 읽기는 ふくざつ예요."
+  },
+  {
+   "id": "ja-av18",
+   "level": "고급",
+   "type": "단어",
+   "q": "「簡単」의 뜻은 무엇일까요?",
+   "speak": "簡単",
+   "choices": [
+    "간단함",
+    "정치",
+    "정보",
+    "필요"
+   ],
+   "answer": "간단함",
+   "explain": "「簡単」는 '간단함'라는 뜻이에요. 읽기는 かんたん예요."
+  },
+  {
+   "id": "ja-av19",
+   "level": "고급",
+   "type": "단어",
+   "q": "「正確」의 뜻은 무엇일까요?",
+   "speak": "正確",
+   "choices": [
+    "정확함",
+    "문화",
+    "기술",
+    "가능"
+   ],
+   "answer": "정확함",
+   "explain": "「正確」는 '정확함'라는 뜻이에요. 읽기는 せいかく예요."
+  },
+  {
+   "id": "ja-av20",
+   "level": "고급",
+   "type": "단어",
+   "q": "「自由」의 뜻은 무엇일까요?",
+   "speak": "自由",
+   "choices": [
+    "자유",
+    "환경",
+    "발전",
+    "안전"
+   ],
+   "answer": "자유",
+   "explain": "「自由」는 '자유'라는 뜻이에요. 읽기는 じゆう예요."
+  },
+  {
+   "id": "ja-as01",
+   "level": "고급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\n雨が降っている___、試合は行われました。",
+   "speak": "雨が降っているにもかかわらず、試合は行われました。",
+   "choices": [
+    "にもかかわらず",
+    "によって",
+    "について",
+    "に対して"
+   ],
+   "answer": "にもかかわらず",
+   "explain": "~にもかかわらず는 '~에도 불구하고'라는 뜻이에요."
+  },
+  {
+   "id": "ja-as02",
+   "level": "고급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\n彼は医者___、作家でもあります。",
+   "speak": "彼は医者であると同時に、作家でもあります。",
+   "choices": [
+    "であると同時に",
+    "であるために",
+    "であるから",
+    "であるのに"
+   ],
+   "answer": "であると同時に",
+   "explain": "~であると同時に는 '~인 동시에'라는 뜻이에요."
+  },
+  {
+   "id": "ja-as03",
+   "level": "고급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nこの問題は、話し合う___解決できません。",
+   "speak": "この問題は、話し合うことなしには解決できません。",
+   "choices": [
+    "ことなしには",
+    "ことによって",
+    "ことについて",
+    "ことに対して"
+   ],
+   "answer": "ことなしには",
+   "explain": "~ことなしには는 '~하지 않고서는'이라는 뜻이에요."
+  },
+  {
+   "id": "ja-as04",
+   "level": "고급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\n彼女はまるで何も知らない___振る舞った。",
+   "speak": "彼女はまるで何も知らないかのように振る舞った。",
+   "choices": [
+    "かのように",
+    "ようにして",
+    "ために",
+    "おかげで"
+   ],
+   "answer": "かのように",
+   "explain": "まるで ~かのように는 '마치 ~인 것처럼'이에요."
+  },
+  {
+   "id": "ja-as05",
+   "level": "고급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\n努力した___、結果は出なかった。",
+   "speak": "努力したにもかかわらず、結果は出なかった。",
+   "choices": [
+    "にもかかわらず",
+    "によって",
+    "について",
+    "に対して"
+   ],
+   "answer": "にもかかわらず",
+   "explain": "노력했음에도 결과가 없었다는 양보 표현이에요."
+  },
+  {
+   "id": "ja-as06",
+   "level": "고급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nこの本は読む___、新しい発見があります。",
+   "speak": "この本は読むたびに、新しい発見があります。",
+   "choices": [
+    "たびに",
+    "ために",
+    "おかげで",
+    "せいで"
+   ],
+   "answer": "たびに",
+   "explain": "~たびに는 '~할 때마다'라는 뜻이에요."
+  },
+  {
+   "id": "ja-as07",
+   "level": "고급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\n彼は忙しい___、毎日運動しています。",
+   "speak": "彼は忙しいながらも、毎日運動しています。",
+   "choices": [
+    "ながらも",
+    "ながらに",
+    "ために",
+    "おかげで"
+   ],
+   "answer": "ながらも",
+   "explain": "~ながらも는 '~이면서도'라는 뜻이에요."
+  },
+  {
+   "id": "ja-as08",
+   "level": "고급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\n会議は来週に延期される___。",
+   "speak": "会議は来週に延期されることになりました。",
+   "choices": [
+    "ことになりました",
+    "ことになりましたか",
+    "ことにしました",
+    "ことになりましたね"
+   ],
+   "answer": "ことになりました",
+   "explain": "~ことになりました는 그렇게 결정됐다는 뜻이에요."
+  },
+  {
+   "id": "ja-as09",
+   "level": "고급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nこの薬は、飲む___効果が現れます。",
+   "speak": "この薬は、飲むにつれて効果が現れます。",
+   "choices": [
+    "につれて",
+    "について",
+    "に対して",
+    "によって"
+   ],
+   "answer": "につれて",
+   "explain": "~につれて는 '~함에 따라'라는 뜻이에요."
+  },
+  {
+   "id": "ja-as10",
+   "level": "고급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\n彼は日本語ばかり___、英語も話せます。",
+   "speak": "彼は日本語ばかりでなく、英語も話せます。",
+   "choices": [
+    "でなく",
+    "ではなくて",
+    "だけ",
+    "しか"
+   ],
+   "answer": "でなく",
+   "explain": "~ばかりでなく …も는 '~뿐만 아니라 …도'예요."
   }
  ],
  "zh": [
@@ -2703,6 +3603,3841 @@ const QUESTIONS = {
    ],
    "answer": "有意思",
    "explain": "有意思는 '재미있다'는 표현이에요."
+  },
+  {
+   "id": "zh-av01",
+   "level": "고급",
+   "type": "단어",
+   "q": "「经济」의 뜻은 무엇일까요?",
+   "speak": "经济",
+   "choices": [
+    "경제",
+    "국제",
+    "영향",
+    "위험"
+   ],
+   "answer": "경제",
+   "explain": "「经济」는 '경제'라는 뜻이에요. 읽기는 jīngjì예요."
+  },
+  {
+   "id": "zh-av02",
+   "level": "고급",
+   "type": "단어",
+   "q": "「社会」의 뜻은 무엇일까요?",
+   "speak": "社会",
+   "choices": [
+    "사회",
+    "교육",
+    "관계",
+    "복잡함"
+   ],
+   "answer": "사회",
+   "explain": "「社会」는 '사회'라는 뜻이에요. 읽기는 shèhuì예요."
+  },
+  {
+   "id": "zh-av03",
+   "level": "고급",
+   "type": "단어",
+   "q": "「政治」의 뜻은 무엇일까요?",
+   "speak": "政治",
+   "choices": [
+    "정치",
+    "정보",
+    "필요",
+    "간단함"
+   ],
+   "answer": "정치",
+   "explain": "「政治」는 '정치'라는 뜻이에요. 읽기는 zhèngzhì예요."
+  },
+  {
+   "id": "zh-av04",
+   "level": "고급",
+   "type": "단어",
+   "q": "「文化」의 뜻은 무엇일까요?",
+   "speak": "文化",
+   "choices": [
+    "문화",
+    "기술",
+    "가능",
+    "정확함"
+   ],
+   "answer": "문화",
+   "explain": "「文化」는 '문화'라는 뜻이에요. 읽기는 wénhuà예요."
+  },
+  {
+   "id": "zh-av05",
+   "level": "고급",
+   "type": "단어",
+   "q": "「环境」의 뜻은 무엇일까요?",
+   "speak": "环境",
+   "choices": [
+    "환경",
+    "발전",
+    "안전",
+    "자유"
+   ],
+   "answer": "환경",
+   "explain": "「环境」는 '환경'라는 뜻이에요. 읽기는 huánjìng예요."
+  },
+  {
+   "id": "zh-av06",
+   "level": "고급",
+   "type": "단어",
+   "q": "「国际」의 뜻은 무엇일까요?",
+   "speak": "国际",
+   "choices": [
+    "국제",
+    "영향",
+    "위험",
+    "경제"
+   ],
+   "answer": "국제",
+   "explain": "「国际」는 '국제'라는 뜻이에요. 읽기는 guójì예요."
+  },
+  {
+   "id": "zh-av07",
+   "level": "고급",
+   "type": "단어",
+   "q": "「教育」의 뜻은 무엇일까요?",
+   "speak": "教育",
+   "choices": [
+    "교육",
+    "관계",
+    "복잡함",
+    "사회"
+   ],
+   "answer": "교육",
+   "explain": "「教育」는 '교육'라는 뜻이에요. 읽기는 jiàoyù예요."
+  },
+  {
+   "id": "zh-av08",
+   "level": "고급",
+   "type": "단어",
+   "q": "「信息」의 뜻은 무엇일까요?",
+   "speak": "信息",
+   "choices": [
+    "정보",
+    "필요",
+    "간단함",
+    "정치"
+   ],
+   "answer": "정보",
+   "explain": "「信息」는 '정보'라는 뜻이에요. 읽기는 xìnxī예요."
+  },
+  {
+   "id": "zh-av09",
+   "level": "고급",
+   "type": "단어",
+   "q": "「技术」의 뜻은 무엇일까요?",
+   "speak": "技术",
+   "choices": [
+    "기술",
+    "가능",
+    "정확함",
+    "문화"
+   ],
+   "answer": "기술",
+   "explain": "「技术」는 '기술'라는 뜻이에요. 읽기는 jìshù예요."
+  },
+  {
+   "id": "zh-av10",
+   "level": "고급",
+   "type": "단어",
+   "q": "「发展」의 뜻은 무엇일까요?",
+   "speak": "发展",
+   "choices": [
+    "발전",
+    "안전",
+    "자유",
+    "환경"
+   ],
+   "answer": "발전",
+   "explain": "「发展」는 '발전'라는 뜻이에요. 읽기는 fāzhǎn예요."
+  },
+  {
+   "id": "zh-av11",
+   "level": "고급",
+   "type": "단어",
+   "q": "「影响」의 뜻은 무엇일까요?",
+   "speak": "影响",
+   "choices": [
+    "영향",
+    "위험",
+    "경제",
+    "국제"
+   ],
+   "answer": "영향",
+   "explain": "「影响」는 '영향'라는 뜻이에요. 읽기는 yǐngxiǎng예요."
+  },
+  {
+   "id": "zh-av12",
+   "level": "고급",
+   "type": "단어",
+   "q": "「关系」의 뜻은 무엇일까요?",
+   "speak": "关系",
+   "choices": [
+    "관계",
+    "복잡함",
+    "사회",
+    "교육"
+   ],
+   "answer": "관계",
+   "explain": "「关系」는 '관계'라는 뜻이에요. 읽기는 guānxi예요."
+  },
+  {
+   "id": "zh-av13",
+   "level": "고급",
+   "type": "단어",
+   "q": "「必要」의 뜻은 무엇일까요?",
+   "speak": "必要",
+   "choices": [
+    "필요",
+    "간단함",
+    "정치",
+    "정보"
+   ],
+   "answer": "필요",
+   "explain": "「必要」는 '필요'라는 뜻이에요. 읽기는 bìyào예요."
+  },
+  {
+   "id": "zh-av14",
+   "level": "고급",
+   "type": "단어",
+   "q": "「可能」의 뜻은 무엇일까요?",
+   "speak": "可能",
+   "choices": [
+    "가능",
+    "정확함",
+    "문화",
+    "기술"
+   ],
+   "answer": "가능",
+   "explain": "「可能」는 '가능'라는 뜻이에요. 읽기는 kěnéng예요."
+  },
+  {
+   "id": "zh-av15",
+   "level": "고급",
+   "type": "단어",
+   "q": "「安全」의 뜻은 무엇일까요?",
+   "speak": "安全",
+   "choices": [
+    "안전",
+    "자유",
+    "환경",
+    "발전"
+   ],
+   "answer": "안전",
+   "explain": "「安全」는 '안전'라는 뜻이에요. 읽기는 ānquán예요."
+  },
+  {
+   "id": "zh-av16",
+   "level": "고급",
+   "type": "단어",
+   "q": "「危险」의 뜻은 무엇일까요?",
+   "speak": "危险",
+   "choices": [
+    "위험",
+    "경제",
+    "국제",
+    "영향"
+   ],
+   "answer": "위험",
+   "explain": "「危险」는 '위험'라는 뜻이에요. 읽기는 wēixiǎn예요."
+  },
+  {
+   "id": "zh-av17",
+   "level": "고급",
+   "type": "단어",
+   "q": "「复杂」의 뜻은 무엇일까요?",
+   "speak": "复杂",
+   "choices": [
+    "복잡함",
+    "사회",
+    "교육",
+    "관계"
+   ],
+   "answer": "복잡함",
+   "explain": "「复杂」는 '복잡함'라는 뜻이에요. 읽기는 fùzá예요."
+  },
+  {
+   "id": "zh-av18",
+   "level": "고급",
+   "type": "단어",
+   "q": "「简单」의 뜻은 무엇일까요?",
+   "speak": "简单",
+   "choices": [
+    "간단함",
+    "정치",
+    "정보",
+    "필요"
+   ],
+   "answer": "간단함",
+   "explain": "「简单」는 '간단함'라는 뜻이에요. 읽기는 jiǎndān예요."
+  },
+  {
+   "id": "zh-av19",
+   "level": "고급",
+   "type": "단어",
+   "q": "「准确」의 뜻은 무엇일까요?",
+   "speak": "准确",
+   "choices": [
+    "정확함",
+    "문화",
+    "기술",
+    "가능"
+   ],
+   "answer": "정확함",
+   "explain": "「准确」는 '정확함'라는 뜻이에요. 읽기는 zhǔnquè예요."
+  },
+  {
+   "id": "zh-av20",
+   "level": "고급",
+   "type": "단어",
+   "q": "「自由」의 뜻은 무엇일까요?",
+   "speak": "自由",
+   "choices": [
+    "자유",
+    "환경",
+    "발전",
+    "안전"
+   ],
+   "answer": "자유",
+   "explain": "「自由」는 '자유'라는 뜻이에요. 읽기는 zìyóu예요."
+  },
+  {
+   "id": "zh-as01",
+   "level": "고급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\n他___努力学习，而且成绩很好。",
+   "speak": "他不仅努力学习，而且成绩很好。",
+   "choices": [
+    "不仅",
+    "不但不",
+    "只要",
+    "除非"
+   ],
+   "answer": "不仅",
+   "explain": "不仅…而且…는 '~뿐만 아니라 …도'라는 뜻이에요."
+  },
+  {
+   "id": "zh-as02",
+   "level": "고급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\n___下雨，比赛也照常进行。",
+   "speak": "即使下雨，比赛也照常进行。",
+   "choices": [
+    "即使",
+    "因为",
+    "所以",
+    "如果不"
+   ],
+   "answer": "即使",
+   "explain": "即使…也…는 '설령 ~해도 …'라는 뜻이에요."
+  },
+  {
+   "id": "zh-as03",
+   "level": "고급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\n这本书___有趣，还很有用。",
+   "speak": "这本书既有趣，又很有用。",
+   "choices": [
+    "既",
+    "越",
+    "连",
+    "把"
+   ],
+   "answer": "既",
+   "explain": "既…又…는 '~이기도 하고 …이기도 하다'예요."
+  },
+  {
+   "id": "zh-as04",
+   "level": "고급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\n他越学越___。",
+   "speak": "他越学越感兴趣。",
+   "choices": [
+    "感兴趣",
+    "兴趣",
+    "有兴趣的",
+    "兴趣了"
+   ],
+   "answer": "感兴趣",
+   "explain": "越…越…는 '~할수록 더 …하다'예요."
+  },
+  {
+   "id": "zh-as05",
+   "level": "고급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\n___你去，我就去。",
+   "speak": "只要你去，我就去。",
+   "choices": [
+    "只要",
+    "除非",
+    "即使",
+    "因为"
+   ],
+   "answer": "只要",
+   "explain": "只要…就…는 '~하기만 하면 …'이에요."
+  },
+  {
+   "id": "zh-as06",
+   "level": "고급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\n这件事___他不知道，连我也不知道。",
+   "speak": "这件事连他不知道，连我也不知道。",
+   "choices": [
+    "连",
+    "既",
+    "越",
+    "把"
+   ],
+   "answer": "连",
+   "explain": "连…也…는 '~조차 …'라는 강조 표현이에요."
+  },
+  {
+   "id": "zh-as07",
+   "level": "고급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\n他把作业___了。",
+   "speak": "他把作业做完了。",
+   "choices": [
+    "做完",
+    "做",
+    "做的",
+    "做着"
+   ],
+   "answer": "做完",
+   "explain": "把자문에서는 동작의 결과를 나타내는 말을 써요."
+  },
+  {
+   "id": "zh-as08",
+   "level": "고급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\n我被他的话___了。",
+   "speak": "我被他的话感动了。",
+   "choices": [
+    "感动",
+    "感动的",
+    "感动着",
+    "感动过"
+   ],
+   "answer": "感动",
+   "explain": "被자문은 '~에게 …당하다/되다'를 나타내요."
+  },
+  {
+   "id": "zh-as09",
+   "level": "고급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\n___天气不好，我们还是去了。",
+   "speak": "尽管天气不好，我们还是去了。",
+   "choices": [
+    "尽管",
+    "因为",
+    "所以",
+    "只要"
+   ],
+   "answer": "尽管",
+   "explain": "尽管…还是…는 '~에도 불구하고 여전히 …'예요."
+  },
+  {
+   "id": "zh-as10",
+   "level": "고급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\n他一到家，___开始做饭。",
+   "speak": "他一到家，就开始做饭。",
+   "choices": [
+    "就",
+    "才",
+    "还",
+    "又"
+   ],
+   "answer": "就",
+   "explain": "一…就…는 '~하자마자 …'라는 뜻이에요."
+  }
+ ],
+ "es": [
+  {
+   "id": "es-bv01",
+   "level": "초급",
+   "type": "단어",
+   "q": "「hola」의 뜻은 무엇일까요?",
+   "speak": "hola",
+   "choices": [
+    "안녕",
+    "감사합니다",
+    "책",
+    "음식"
+   ],
+   "answer": "안녕",
+   "explain": "「hola」는 '안녕'라는 뜻이에요."
+  },
+  {
+   "id": "es-bv02",
+   "level": "초급",
+   "type": "단어",
+   "q": "「gracias」의 뜻은 무엇일까요?",
+   "speak": "gracias",
+   "choices": [
+    "감사합니다",
+    "물",
+    "학교",
+    "오늘"
+   ],
+   "answer": "감사합니다",
+   "explain": "「gracias」는 '감사합니다'라는 뜻이에요."
+  },
+  {
+   "id": "es-bv03",
+   "level": "초급",
+   "type": "단어",
+   "q": "「agua」의 뜻은 무엇일까요?",
+   "speak": "agua",
+   "choices": [
+    "물",
+    "집",
+    "친구",
+    "큰"
+   ],
+   "answer": "물",
+   "explain": "「agua」는 '물'라는 뜻이에요."
+  },
+  {
+   "id": "es-bv04",
+   "level": "초급",
+   "type": "단어",
+   "q": "「casa」의 뜻은 무엇일까요?",
+   "speak": "casa",
+   "choices": [
+    "집",
+    "책",
+    "음식",
+    "안녕"
+   ],
+   "answer": "집",
+   "explain": "「casa」는 '집'라는 뜻이에요."
+  },
+  {
+   "id": "es-bv05",
+   "level": "초급",
+   "type": "단어",
+   "q": "「libro」의 뜻은 무엇일까요?",
+   "speak": "libro",
+   "choices": [
+    "책",
+    "학교",
+    "오늘",
+    "감사합니다"
+   ],
+   "answer": "책",
+   "explain": "「libro」는 '책'라는 뜻이에요."
+  },
+  {
+   "id": "es-bv06",
+   "level": "초급",
+   "type": "단어",
+   "q": "「escuela」의 뜻은 무엇일까요?",
+   "speak": "escuela",
+   "choices": [
+    "학교",
+    "친구",
+    "큰",
+    "물"
+   ],
+   "answer": "학교",
+   "explain": "「escuela」는 '학교'라는 뜻이에요."
+  },
+  {
+   "id": "es-bv07",
+   "level": "초급",
+   "type": "단어",
+   "q": "「amigo」의 뜻은 무엇일까요?",
+   "speak": "amigo",
+   "choices": [
+    "친구",
+    "음식",
+    "안녕",
+    "집"
+   ],
+   "answer": "친구",
+   "explain": "「amigo」는 '친구'라는 뜻이에요."
+  },
+  {
+   "id": "es-bv08",
+   "level": "초급",
+   "type": "단어",
+   "q": "「comida」의 뜻은 무엇일까요?",
+   "speak": "comida",
+   "choices": [
+    "음식",
+    "오늘",
+    "감사합니다",
+    "책"
+   ],
+   "answer": "음식",
+   "explain": "「comida」는 '음식'라는 뜻이에요."
+  },
+  {
+   "id": "es-bv09",
+   "level": "초급",
+   "type": "단어",
+   "q": "「hoy」의 뜻은 무엇일까요?",
+   "speak": "hoy",
+   "choices": [
+    "오늘",
+    "큰",
+    "물",
+    "학교"
+   ],
+   "answer": "오늘",
+   "explain": "「hoy」는 '오늘'라는 뜻이에요."
+  },
+  {
+   "id": "es-bv10",
+   "level": "초급",
+   "type": "단어",
+   "q": "「grande」의 뜻은 무엇일까요?",
+   "speak": "grande",
+   "choices": [
+    "큰",
+    "안녕",
+    "집",
+    "친구"
+   ],
+   "answer": "큰",
+   "explain": "「grande」는 '큰'라는 뜻이에요."
+  },
+  {
+   "id": "es-bs01",
+   "level": "초급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nElla ___ mi amiga.",
+   "speak": "Ella es mi amiga.",
+   "choices": [
+    "es",
+    "soy",
+    "eres",
+    "somos"
+   ],
+   "answer": "es",
+   "explain": "ella(그녀)와 함께 쓰는 ser 동사는 es예요."
+  },
+  {
+   "id": "es-bs02",
+   "level": "초급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nNosotros ___ en casa.",
+   "speak": "Nosotros estamos en casa.",
+   "choices": [
+    "estamos",
+    "somos",
+    "es",
+    "está"
+   ],
+   "answer": "estamos",
+   "explain": "위치를 말할 때 nosotros는 estamos를 써요."
+  },
+  {
+   "id": "es-bs03",
+   "level": "초급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\n¿Dónde ___ el libro?",
+   "speak": "¿Dónde está el libro?",
+   "choices": [
+    "está",
+    "es",
+    "soy",
+    "estamos"
+   ],
+   "answer": "está",
+   "explain": "물건의 위치를 물을 때는 está를 써요."
+  },
+  {
+   "id": "es-bs04",
+   "level": "초급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nQuiero ___ agua.",
+   "speak": "Quiero beber agua.",
+   "choices": [
+    "beber",
+    "bebo",
+    "bebe",
+    "bebido"
+   ],
+   "answer": "beber",
+   "explain": "quiero 뒤에는 동사원형 beber가 와요."
+  },
+  {
+   "id": "es-bs05",
+   "level": "초급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nAyer yo ___ a la escuela.",
+   "speak": "Ayer yo fui a la escuela.",
+   "choices": [
+    "fui",
+    "voy",
+    "iré",
+    "va"
+   ],
+   "answer": "fui",
+   "explain": "ayer(어제)는 과거이므로 fui를 써요."
+  },
+  {
+   "id": "es-mv01",
+   "level": "중급",
+   "type": "단어",
+   "q": "「viaje」의 뜻은 무엇일까요?",
+   "speak": "viaje",
+   "choices": [
+    "여행",
+    "일",
+    "중요한",
+    "또한"
+   ],
+   "answer": "여행",
+   "explain": "「viaje」는 '여행'라는 뜻이에요."
+  },
+  {
+   "id": "es-mv02",
+   "level": "중급",
+   "type": "단어",
+   "q": "「trabajo」의 뜻은 무엇일까요?",
+   "speak": "trabajo",
+   "choices": [
+    "일",
+    "도시",
+    "항상",
+    "일찍"
+   ],
+   "answer": "일",
+   "explain": "「trabajo」는 '일'라는 뜻이에요."
+  },
+  {
+   "id": "es-mv03",
+   "level": "중급",
+   "type": "단어",
+   "q": "「ciudad」의 뜻은 무엇일까요?",
+   "speak": "ciudad",
+   "choices": [
+    "도시",
+    "배우다",
+    "왜냐하면",
+    "건강"
+   ],
+   "answer": "도시",
+   "explain": "「ciudad」는 '도시'라는 뜻이에요."
+  },
+  {
+   "id": "es-mv04",
+   "level": "중급",
+   "type": "단어",
+   "q": "「aprender」의 뜻은 무엇일까요?",
+   "speak": "aprender",
+   "choices": [
+    "배우다",
+    "중요한",
+    "또한",
+    "여행"
+   ],
+   "answer": "배우다",
+   "explain": "「aprender」는 '배우다'라는 뜻이에요."
+  },
+  {
+   "id": "es-mv05",
+   "level": "중급",
+   "type": "단어",
+   "q": "「importante」의 뜻은 무엇일까요?",
+   "speak": "importante",
+   "choices": [
+    "중요한",
+    "항상",
+    "일찍",
+    "일"
+   ],
+   "answer": "중요한",
+   "explain": "「importante」는 '중요한'라는 뜻이에요."
+  },
+  {
+   "id": "es-mv06",
+   "level": "중급",
+   "type": "단어",
+   "q": "「siempre」의 뜻은 무엇일까요?",
+   "speak": "siempre",
+   "choices": [
+    "항상",
+    "왜냐하면",
+    "건강",
+    "도시"
+   ],
+   "answer": "항상",
+   "explain": "「siempre」는 '항상'라는 뜻이에요."
+  },
+  {
+   "id": "es-mv07",
+   "level": "중급",
+   "type": "단어",
+   "q": "「porque」의 뜻은 무엇일까요?",
+   "speak": "porque",
+   "choices": [
+    "왜냐하면",
+    "또한",
+    "여행",
+    "배우다"
+   ],
+   "answer": "왜냐하면",
+   "explain": "「porque」는 '왜냐하면'라는 뜻이에요."
+  },
+  {
+   "id": "es-mv08",
+   "level": "중급",
+   "type": "단어",
+   "q": "「también」의 뜻은 무엇일까요?",
+   "speak": "también",
+   "choices": [
+    "또한",
+    "일찍",
+    "일",
+    "중요한"
+   ],
+   "answer": "또한",
+   "explain": "「también」는 '또한'라는 뜻이에요."
+  },
+  {
+   "id": "es-mv09",
+   "level": "중급",
+   "type": "단어",
+   "q": "「temprano」의 뜻은 무엇일까요?",
+   "speak": "temprano",
+   "choices": [
+    "일찍",
+    "건강",
+    "도시",
+    "항상"
+   ],
+   "answer": "일찍",
+   "explain": "「temprano」는 '일찍'라는 뜻이에요."
+  },
+  {
+   "id": "es-mv10",
+   "level": "중급",
+   "type": "단어",
+   "q": "「salud」의 뜻은 무엇일까요?",
+   "speak": "salud",
+   "choices": [
+    "건강",
+    "여행",
+    "배우다",
+    "왜냐하면"
+   ],
+   "answer": "건강",
+   "explain": "「salud」는 '건강'라는 뜻이에요."
+  },
+  {
+   "id": "es-ms01",
+   "level": "중급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nSi llueve mañana, ___ en casa.",
+   "speak": "Si llueve mañana, me quedaré en casa.",
+   "choices": [
+    "me quedaré",
+    "me quedé",
+    "quedarse",
+    "se queda"
+   ],
+   "answer": "me quedaré",
+   "explain": "내일 일을 말하므로 미래형 me quedaré를 써요."
+  },
+  {
+   "id": "es-ms02",
+   "level": "중급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nHe vivido aquí ___ 2020.",
+   "speak": "He vivido aquí desde 2020.",
+   "choices": [
+    "desde",
+    "por",
+    "para",
+    "hasta"
+   ],
+   "answer": "desde",
+   "explain": "시작 시점 앞에는 desde를 써요."
+  },
+  {
+   "id": "es-ms03",
+   "level": "중급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nEste libro es ___ interesante que ese.",
+   "speak": "Este libro es más interesante que ese.",
+   "choices": [
+    "más",
+    "muy",
+    "mucho",
+    "tan"
+   ],
+   "answer": "más",
+   "explain": "비교할 때는 más ~ que를 써요."
+  },
+  {
+   "id": "es-ms04",
+   "level": "중급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nCuando era niño, ___ al parque.",
+   "speak": "Cuando era niño, iba al parque.",
+   "choices": [
+    "iba",
+    "fui mañana",
+    "voy",
+    "iré"
+   ],
+   "answer": "iba",
+   "explain": "어릴 때의 습관은 iba로 말해요."
+  },
+  {
+   "id": "es-ms05",
+   "level": "중급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nEs importante que ___ temprano.",
+   "speak": "Es importante que llegues temprano.",
+   "choices": [
+    "llegues",
+    "llegas",
+    "llegar",
+    "llegado"
+   ],
+   "answer": "llegues",
+   "explain": "es importante que 뒤에는 접속법 llegues를 써요."
+  },
+  {
+   "id": "es-av01",
+   "level": "고급",
+   "type": "단어",
+   "q": "「desarrollo」의 뜻은 무엇일까요?",
+   "speak": "desarrollo",
+   "choices": [
+    "발전",
+    "지식",
+    "지속 가능한",
+    "취약한"
+   ],
+   "answer": "발전",
+   "explain": "「desarrollo」는 '발전'라는 뜻이에요."
+  },
+  {
+   "id": "es-av02",
+   "level": "고급",
+   "type": "단어",
+   "q": "「conocimiento」의 뜻은 무엇일까요?",
+   "speak": "conocimiento",
+   "choices": [
+    "지식",
+    "피할 수 없는",
+    "결과",
+    "협상하다"
+   ],
+   "answer": "지식",
+   "explain": "「conocimiento」는 '지식'라는 뜻이에요."
+  },
+  {
+   "id": "es-av03",
+   "level": "고급",
+   "type": "단어",
+   "q": "「inevitable」의 뜻은 무엇일까요?",
+   "speak": "inevitable",
+   "choices": [
+    "피할 수 없는",
+    "관점",
+    "대략",
+    "구별하다"
+   ],
+   "answer": "피할 수 없는",
+   "explain": "「inevitable」는 '피할 수 없는'라는 뜻이에요."
+  },
+  {
+   "id": "es-av04",
+   "level": "고급",
+   "type": "단어",
+   "q": "「perspectiva」의 뜻은 무엇일까요?",
+   "speak": "perspectiva",
+   "choices": [
+    "관점",
+    "지속 가능한",
+    "취약한",
+    "발전"
+   ],
+   "answer": "관점",
+   "explain": "「perspectiva」는 '관점'라는 뜻이에요."
+  },
+  {
+   "id": "es-av05",
+   "level": "고급",
+   "type": "단어",
+   "q": "「sostenible」의 뜻은 무엇일까요?",
+   "speak": "sostenible",
+   "choices": [
+    "지속 가능한",
+    "결과",
+    "협상하다",
+    "지식"
+   ],
+   "answer": "지속 가능한",
+   "explain": "「sostenible」는 '지속 가능한'라는 뜻이에요."
+  },
+  {
+   "id": "es-av06",
+   "level": "고급",
+   "type": "단어",
+   "q": "「consecuencia」의 뜻은 무엇일까요?",
+   "speak": "consecuencia",
+   "choices": [
+    "결과",
+    "대략",
+    "구별하다",
+    "피할 수 없는"
+   ],
+   "answer": "결과",
+   "explain": "「consecuencia」는 '결과'라는 뜻이에요."
+  },
+  {
+   "id": "es-av07",
+   "level": "고급",
+   "type": "단어",
+   "q": "「aproximadamente」의 뜻은 무엇일까요?",
+   "speak": "aproximadamente",
+   "choices": [
+    "대략",
+    "취약한",
+    "발전",
+    "관점"
+   ],
+   "answer": "대략",
+   "explain": "「aproximadamente」는 '대략'라는 뜻이에요."
+  },
+  {
+   "id": "es-av08",
+   "level": "고급",
+   "type": "단어",
+   "q": "「vulnerable」의 뜻은 무엇일까요?",
+   "speak": "vulnerable",
+   "choices": [
+    "취약한",
+    "협상하다",
+    "지식",
+    "지속 가능한"
+   ],
+   "answer": "취약한",
+   "explain": "「vulnerable」는 '취약한'라는 뜻이에요."
+  },
+  {
+   "id": "es-av09",
+   "level": "고급",
+   "type": "단어",
+   "q": "「negociar」의 뜻은 무엇일까요?",
+   "speak": "negociar",
+   "choices": [
+    "협상하다",
+    "구별하다",
+    "피할 수 없는",
+    "결과"
+   ],
+   "answer": "협상하다",
+   "explain": "「negociar」는 '협상하다'라는 뜻이에요."
+  },
+  {
+   "id": "es-av10",
+   "level": "고급",
+   "type": "단어",
+   "q": "「distinguir」의 뜻은 무엇일까요?",
+   "speak": "distinguir",
+   "choices": [
+    "구별하다",
+    "발전",
+    "관점",
+    "대략"
+   ],
+   "answer": "구별하다",
+   "explain": "「distinguir」는 '구별하다'라는 뜻이에요."
+  },
+  {
+   "id": "es-as01",
+   "level": "고급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nAunque ___ cansado, siguió trabajando.",
+   "speak": "Aunque estaba cansado, siguió trabajando.",
+   "choices": [
+    "estaba",
+    "estoy",
+    "estar",
+    "estará"
+   ],
+   "answer": "estaba",
+   "explain": "과거의 상태를 말하므로 estaba를 써요."
+  },
+  {
+   "id": "es-as02",
+   "level": "고급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nSi hubiera estudiado, ___ aprobado.",
+   "speak": "Si hubiera estudiado, habría aprobado.",
+   "choices": [
+    "habría",
+    "había",
+    "habrá",
+    "haya"
+   ],
+   "answer": "habría",
+   "explain": "과거 반대 가정은 habría + 과거분사로 말해요."
+  },
+  {
+   "id": "es-as03",
+   "level": "고급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nEl informe, ___ fue publicado ayer, sorprendió a todos.",
+   "speak": "El informe, que fue publicado ayer, sorprendió a todos.",
+   "choices": [
+    "que",
+    "quien",
+    "donde",
+    "cuyo"
+   ],
+   "answer": "que",
+   "explain": "사물을 설명하는 관계사는 que예요."
+  },
+  {
+   "id": "es-as04",
+   "level": "고급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nNo solo es inteligente, ___ también trabajador.",
+   "speak": "No solo es inteligente, sino también trabajador.",
+   "choices": [
+    "sino",
+    "pero",
+    "porque",
+    "aunque"
+   ],
+   "answer": "sino",
+   "explain": "no solo ~ sino también은 '~뿐만 아니라 …도'예요."
+  },
+  {
+   "id": "es-as05",
+   "level": "고급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nCuanto más practicas, ___ mejoras.",
+   "speak": "Cuanto más practicas, más mejoras.",
+   "choices": [
+    "más",
+    "muy",
+    "mucho",
+    "tan"
+   ],
+   "answer": "más",
+   "explain": "cuanto más ~, más …은 '~할수록 더 …'예요."
+  }
+ ],
+ "fr": [
+  {
+   "id": "fr-bv01",
+   "level": "초급",
+   "type": "단어",
+   "q": "「bonjour」의 뜻은 무엇일까요?",
+   "speak": "bonjour",
+   "choices": [
+    "안녕하세요",
+    "감사합니다",
+    "책",
+    "음식"
+   ],
+   "answer": "안녕하세요",
+   "explain": "「bonjour」는 '안녕하세요'라는 뜻이에요."
+  },
+  {
+   "id": "fr-bv02",
+   "level": "초급",
+   "type": "단어",
+   "q": "「merci」의 뜻은 무엇일까요?",
+   "speak": "merci",
+   "choices": [
+    "감사합니다",
+    "물",
+    "학교",
+    "오늘"
+   ],
+   "answer": "감사합니다",
+   "explain": "「merci」는 '감사합니다'라는 뜻이에요."
+  },
+  {
+   "id": "fr-bv03",
+   "level": "초급",
+   "type": "단어",
+   "q": "「eau」의 뜻은 무엇일까요?",
+   "speak": "eau",
+   "choices": [
+    "물",
+    "집",
+    "친구",
+    "큰"
+   ],
+   "answer": "물",
+   "explain": "「eau」는 '물'라는 뜻이에요."
+  },
+  {
+   "id": "fr-bv04",
+   "level": "초급",
+   "type": "단어",
+   "q": "「maison」의 뜻은 무엇일까요?",
+   "speak": "maison",
+   "choices": [
+    "집",
+    "책",
+    "음식",
+    "안녕하세요"
+   ],
+   "answer": "집",
+   "explain": "「maison」는 '집'라는 뜻이에요."
+  },
+  {
+   "id": "fr-bv05",
+   "level": "초급",
+   "type": "단어",
+   "q": "「livre」의 뜻은 무엇일까요?",
+   "speak": "livre",
+   "choices": [
+    "책",
+    "학교",
+    "오늘",
+    "감사합니다"
+   ],
+   "answer": "책",
+   "explain": "「livre」는 '책'라는 뜻이에요."
+  },
+  {
+   "id": "fr-bv06",
+   "level": "초급",
+   "type": "단어",
+   "q": "「école」의 뜻은 무엇일까요?",
+   "speak": "école",
+   "choices": [
+    "학교",
+    "친구",
+    "큰",
+    "물"
+   ],
+   "answer": "학교",
+   "explain": "「école」는 '학교'라는 뜻이에요."
+  },
+  {
+   "id": "fr-bv07",
+   "level": "초급",
+   "type": "단어",
+   "q": "「ami」의 뜻은 무엇일까요?",
+   "speak": "ami",
+   "choices": [
+    "친구",
+    "음식",
+    "안녕하세요",
+    "집"
+   ],
+   "answer": "친구",
+   "explain": "「ami」는 '친구'라는 뜻이에요."
+  },
+  {
+   "id": "fr-bv08",
+   "level": "초급",
+   "type": "단어",
+   "q": "「nourriture」의 뜻은 무엇일까요?",
+   "speak": "nourriture",
+   "choices": [
+    "음식",
+    "오늘",
+    "감사합니다",
+    "책"
+   ],
+   "answer": "음식",
+   "explain": "「nourriture」는 '음식'라는 뜻이에요."
+  },
+  {
+   "id": "fr-bv09",
+   "level": "초급",
+   "type": "단어",
+   "q": "「aujourd'hui」의 뜻은 무엇일까요?",
+   "speak": "aujourd'hui",
+   "choices": [
+    "오늘",
+    "큰",
+    "물",
+    "학교"
+   ],
+   "answer": "오늘",
+   "explain": "「aujourd'hui」는 '오늘'라는 뜻이에요."
+  },
+  {
+   "id": "fr-bv10",
+   "level": "초급",
+   "type": "단어",
+   "q": "「grand」의 뜻은 무엇일까요?",
+   "speak": "grand",
+   "choices": [
+    "큰",
+    "안녕하세요",
+    "집",
+    "친구"
+   ],
+   "answer": "큰",
+   "explain": "「grand」는 '큰'라는 뜻이에요."
+  },
+  {
+   "id": "fr-bs01",
+   "level": "초급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nJe ___ étudiant.",
+   "speak": "Je suis étudiant.",
+   "choices": [
+    "suis",
+    "es",
+    "est",
+    "sommes"
+   ],
+   "answer": "suis",
+   "explain": "je와 함께 쓰는 être는 suis예요."
+  },
+  {
+   "id": "fr-bs02",
+   "level": "초급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nNous ___ à la maison.",
+   "speak": "Nous sommes à la maison.",
+   "choices": [
+    "sommes",
+    "suis",
+    "est",
+    "êtes"
+   ],
+   "answer": "sommes",
+   "explain": "nous와 함께 쓰는 être는 sommes예요."
+  },
+  {
+   "id": "fr-bs03",
+   "level": "초급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nOù ___ le livre ?",
+   "speak": "Où est le livre ?",
+   "choices": [
+    "est",
+    "suis",
+    "sommes",
+    "es"
+   ],
+   "answer": "est",
+   "explain": "le livre(단수)의 위치는 est로 말해요."
+  },
+  {
+   "id": "fr-bs04",
+   "level": "초급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nJe veux ___ de l'eau.",
+   "speak": "Je veux boire de l'eau.",
+   "choices": [
+    "boire",
+    "bois",
+    "boit",
+    "bu"
+   ],
+   "answer": "boire",
+   "explain": "je veux 뒤에는 동사원형 boire가 와요."
+  },
+  {
+   "id": "fr-bs05",
+   "level": "초급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nHier, nous ___ à l'école.",
+   "speak": "Hier, nous sommes allés à l'école.",
+   "choices": [
+    "sommes allés",
+    "allons",
+    "irons",
+    "va"
+   ],
+   "answer": "sommes allés",
+   "explain": "hier(어제)는 과거이므로 sommes allés를 써요."
+  },
+  {
+   "id": "fr-mv01",
+   "level": "중급",
+   "type": "단어",
+   "q": "「voyage」의 뜻은 무엇일까요?",
+   "speak": "voyage",
+   "choices": [
+    "여행",
+    "일",
+    "중요한",
+    "또한"
+   ],
+   "answer": "여행",
+   "explain": "「voyage」는 '여행'라는 뜻이에요."
+  },
+  {
+   "id": "fr-mv02",
+   "level": "중급",
+   "type": "단어",
+   "q": "「travail」의 뜻은 무엇일까요?",
+   "speak": "travail",
+   "choices": [
+    "일",
+    "도시",
+    "항상",
+    "일찍"
+   ],
+   "answer": "일",
+   "explain": "「travail」는 '일'라는 뜻이에요."
+  },
+  {
+   "id": "fr-mv03",
+   "level": "중급",
+   "type": "단어",
+   "q": "「ville」의 뜻은 무엇일까요?",
+   "speak": "ville",
+   "choices": [
+    "도시",
+    "배우다",
+    "왜냐하면",
+    "건강"
+   ],
+   "answer": "도시",
+   "explain": "「ville」는 '도시'라는 뜻이에요."
+  },
+  {
+   "id": "fr-mv04",
+   "level": "중급",
+   "type": "단어",
+   "q": "「apprendre」의 뜻은 무엇일까요?",
+   "speak": "apprendre",
+   "choices": [
+    "배우다",
+    "중요한",
+    "또한",
+    "여행"
+   ],
+   "answer": "배우다",
+   "explain": "「apprendre」는 '배우다'라는 뜻이에요."
+  },
+  {
+   "id": "fr-mv05",
+   "level": "중급",
+   "type": "단어",
+   "q": "「important」의 뜻은 무엇일까요?",
+   "speak": "important",
+   "choices": [
+    "중요한",
+    "항상",
+    "일찍",
+    "일"
+   ],
+   "answer": "중요한",
+   "explain": "「important」는 '중요한'라는 뜻이에요."
+  },
+  {
+   "id": "fr-mv06",
+   "level": "중급",
+   "type": "단어",
+   "q": "「toujours」의 뜻은 무엇일까요?",
+   "speak": "toujours",
+   "choices": [
+    "항상",
+    "왜냐하면",
+    "건강",
+    "도시"
+   ],
+   "answer": "항상",
+   "explain": "「toujours」는 '항상'라는 뜻이에요."
+  },
+  {
+   "id": "fr-mv07",
+   "level": "중급",
+   "type": "단어",
+   "q": "「parce que」의 뜻은 무엇일까요?",
+   "speak": "parce que",
+   "choices": [
+    "왜냐하면",
+    "또한",
+    "여행",
+    "배우다"
+   ],
+   "answer": "왜냐하면",
+   "explain": "「parce que」는 '왜냐하면'라는 뜻이에요."
+  },
+  {
+   "id": "fr-mv08",
+   "level": "중급",
+   "type": "단어",
+   "q": "「aussi」의 뜻은 무엇일까요?",
+   "speak": "aussi",
+   "choices": [
+    "또한",
+    "일찍",
+    "일",
+    "중요한"
+   ],
+   "answer": "또한",
+   "explain": "「aussi」는 '또한'라는 뜻이에요."
+  },
+  {
+   "id": "fr-mv09",
+   "level": "중급",
+   "type": "단어",
+   "q": "「tôt」의 뜻은 무엇일까요?",
+   "speak": "tôt",
+   "choices": [
+    "일찍",
+    "건강",
+    "도시",
+    "항상"
+   ],
+   "answer": "일찍",
+   "explain": "「tôt」는 '일찍'라는 뜻이에요."
+  },
+  {
+   "id": "fr-mv10",
+   "level": "중급",
+   "type": "단어",
+   "q": "「santé」의 뜻은 무엇일까요?",
+   "speak": "santé",
+   "choices": [
+    "건강",
+    "여행",
+    "배우다",
+    "왜냐하면"
+   ],
+   "answer": "건강",
+   "explain": "「santé」는 '건강'라는 뜻이에요."
+  },
+  {
+   "id": "fr-ms01",
+   "level": "중급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nS'il pleut demain, je ___ à la maison.",
+   "speak": "S'il pleut demain, je resterai à la maison.",
+   "choices": [
+    "resterai",
+    "restais",
+    "rester",
+    "resté"
+   ],
+   "answer": "resterai",
+   "explain": "내일 일은 미래형 resterai로 말해요."
+  },
+  {
+   "id": "fr-ms02",
+   "level": "중급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nJ'habite ici ___ 2020.",
+   "speak": "J'habite ici depuis 2020.",
+   "choices": [
+    "depuis",
+    "pour",
+    "par",
+    "chez"
+   ],
+   "answer": "depuis",
+   "explain": "시작 시점부터 지금까지는 depuis를 써요."
+  },
+  {
+   "id": "fr-ms03",
+   "level": "중급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nCe livre est ___ intéressant que celui-là.",
+   "speak": "Ce livre est plus intéressant que celui-là.",
+   "choices": [
+    "plus",
+    "très",
+    "beaucoup",
+    "aussi"
+   ],
+   "answer": "plus",
+   "explain": "비교할 때는 plus ~ que를 써요."
+  },
+  {
+   "id": "fr-ms04",
+   "level": "중급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nQuand j'étais enfant, j'___ au parc.",
+   "speak": "Quand j'étais enfant, j'allais au parc.",
+   "choices": [
+    "allais",
+    "irai",
+    "vais",
+    "aller"
+   ],
+   "answer": "allais",
+   "explain": "어릴 때의 습관은 allais로 말해요."
+  },
+  {
+   "id": "fr-ms05",
+   "level": "중급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nIl faut que tu ___ tôt.",
+   "speak": "Il faut que tu arrives tôt.",
+   "choices": [
+    "arrives",
+    "arriver",
+    "arrivé",
+    "arrivais"
+   ],
+   "answer": "arrives",
+   "explain": "il faut que 뒤에는 접속법 arrives를 써요."
+  },
+  {
+   "id": "fr-av01",
+   "level": "고급",
+   "type": "단어",
+   "q": "「développement」의 뜻은 무엇일까요?",
+   "speak": "développement",
+   "choices": [
+    "발전",
+    "지식",
+    "지속 가능한",
+    "취약한"
+   ],
+   "answer": "발전",
+   "explain": "「développement」는 '발전'라는 뜻이에요."
+  },
+  {
+   "id": "fr-av02",
+   "level": "고급",
+   "type": "단어",
+   "q": "「connaissance」의 뜻은 무엇일까요?",
+   "speak": "connaissance",
+   "choices": [
+    "지식",
+    "피할 수 없는",
+    "결과",
+    "협상하다"
+   ],
+   "answer": "지식",
+   "explain": "「connaissance」는 '지식'라는 뜻이에요."
+  },
+  {
+   "id": "fr-av03",
+   "level": "고급",
+   "type": "단어",
+   "q": "「inévitable」의 뜻은 무엇일까요?",
+   "speak": "inévitable",
+   "choices": [
+    "피할 수 없는",
+    "관점",
+    "대략",
+    "구별하다"
+   ],
+   "answer": "피할 수 없는",
+   "explain": "「inévitable」는 '피할 수 없는'라는 뜻이에요."
+  },
+  {
+   "id": "fr-av04",
+   "level": "고급",
+   "type": "단어",
+   "q": "「perspective」의 뜻은 무엇일까요?",
+   "speak": "perspective",
+   "choices": [
+    "관점",
+    "지속 가능한",
+    "취약한",
+    "발전"
+   ],
+   "answer": "관점",
+   "explain": "「perspective」는 '관점'라는 뜻이에요."
+  },
+  {
+   "id": "fr-av05",
+   "level": "고급",
+   "type": "단어",
+   "q": "「durable」의 뜻은 무엇일까요?",
+   "speak": "durable",
+   "choices": [
+    "지속 가능한",
+    "결과",
+    "협상하다",
+    "지식"
+   ],
+   "answer": "지속 가능한",
+   "explain": "「durable」는 '지속 가능한'라는 뜻이에요."
+  },
+  {
+   "id": "fr-av06",
+   "level": "고급",
+   "type": "단어",
+   "q": "「conséquence」의 뜻은 무엇일까요?",
+   "speak": "conséquence",
+   "choices": [
+    "결과",
+    "대략",
+    "구별하다",
+    "피할 수 없는"
+   ],
+   "answer": "결과",
+   "explain": "「conséquence」는 '결과'라는 뜻이에요."
+  },
+  {
+   "id": "fr-av07",
+   "level": "고급",
+   "type": "단어",
+   "q": "「environ」의 뜻은 무엇일까요?",
+   "speak": "environ",
+   "choices": [
+    "대략",
+    "취약한",
+    "발전",
+    "관점"
+   ],
+   "answer": "대략",
+   "explain": "「environ」는 '대략'라는 뜻이에요."
+  },
+  {
+   "id": "fr-av08",
+   "level": "고급",
+   "type": "단어",
+   "q": "「vulnérable」의 뜻은 무엇일까요?",
+   "speak": "vulnérable",
+   "choices": [
+    "취약한",
+    "협상하다",
+    "지식",
+    "지속 가능한"
+   ],
+   "answer": "취약한",
+   "explain": "「vulnérable」는 '취약한'라는 뜻이에요."
+  },
+  {
+   "id": "fr-av09",
+   "level": "고급",
+   "type": "단어",
+   "q": "「négocier」의 뜻은 무엇일까요?",
+   "speak": "négocier",
+   "choices": [
+    "협상하다",
+    "구별하다",
+    "피할 수 없는",
+    "결과"
+   ],
+   "answer": "협상하다",
+   "explain": "「négocier」는 '협상하다'라는 뜻이에요."
+  },
+  {
+   "id": "fr-av10",
+   "level": "고급",
+   "type": "단어",
+   "q": "「distinguer」의 뜻은 무엇일까요?",
+   "speak": "distinguer",
+   "choices": [
+    "구별하다",
+    "발전",
+    "관점",
+    "대략"
+   ],
+   "answer": "구별하다",
+   "explain": "「distinguer」는 '구별하다'라는 뜻이에요."
+  },
+  {
+   "id": "fr-as01",
+   "level": "고급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nBien qu'il ___ fatigué, il a continué.",
+   "speak": "Bien qu'il soit fatigué, il a continué.",
+   "choices": [
+    "soit",
+    "est",
+    "était",
+    "être"
+   ],
+   "answer": "soit",
+   "explain": "bien que 뒤에는 접속법 soit를 써요."
+  },
+  {
+   "id": "fr-as02",
+   "level": "고급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nSi j'avais étudié, j'___ réussi.",
+   "speak": "Si j'avais étudié, j'aurais réussi.",
+   "choices": [
+    "aurais",
+    "avais",
+    "aurai",
+    "aie"
+   ],
+   "answer": "aurais",
+   "explain": "과거 반대 가정은 aurais + 과거분사로 말해요."
+  },
+  {
+   "id": "fr-as03",
+   "level": "고급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nLe rapport, ___ a été publié hier, a surpris tout le monde.",
+   "speak": "Le rapport, qui a été publié hier, a surpris tout le monde.",
+   "choices": [
+    "qui",
+    "que",
+    "où",
+    "dont"
+   ],
+   "answer": "qui",
+   "explain": "주어 역할을 하는 관계대명사는 qui예요."
+  },
+  {
+   "id": "fr-as04",
+   "level": "고급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nNon seulement il est intelligent, ___ aussi travailleur.",
+   "speak": "Non seulement il est intelligent, mais aussi travailleur.",
+   "choices": [
+    "mais",
+    "parce que",
+    "bien que",
+    "donc"
+   ],
+   "answer": "mais",
+   "explain": "non seulement ~ mais aussi는 '~뿐만 아니라 …도'예요."
+  },
+  {
+   "id": "fr-as05",
+   "level": "고급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nPlus tu pratiques, ___ tu progresses.",
+   "speak": "Plus tu pratiques, plus tu progresses.",
+   "choices": [
+    "plus",
+    "très",
+    "beaucoup",
+    "aussi"
+   ],
+   "answer": "plus",
+   "explain": "plus ~, plus …은 '~할수록 더 …'예요."
+  }
+ ],
+ "de": [
+  {
+   "id": "de-bv01",
+   "level": "초급",
+   "type": "단어",
+   "q": "「Hallo」의 뜻은 무엇일까요?",
+   "speak": "Hallo",
+   "choices": [
+    "안녕",
+    "고맙습니다",
+    "책",
+    "음식"
+   ],
+   "answer": "안녕",
+   "explain": "「Hallo」는 '안녕'라는 뜻이에요."
+  },
+  {
+   "id": "de-bv02",
+   "level": "초급",
+   "type": "단어",
+   "q": "「danke」의 뜻은 무엇일까요?",
+   "speak": "danke",
+   "choices": [
+    "고맙습니다",
+    "물",
+    "학교",
+    "오늘"
+   ],
+   "answer": "고맙습니다",
+   "explain": "「danke」는 '고맙습니다'라는 뜻이에요."
+  },
+  {
+   "id": "de-bv03",
+   "level": "초급",
+   "type": "단어",
+   "q": "「Wasser」의 뜻은 무엇일까요?",
+   "speak": "Wasser",
+   "choices": [
+    "물",
+    "집",
+    "친구",
+    "큰"
+   ],
+   "answer": "물",
+   "explain": "「Wasser」는 '물'라는 뜻이에요."
+  },
+  {
+   "id": "de-bv04",
+   "level": "초급",
+   "type": "단어",
+   "q": "「Haus」의 뜻은 무엇일까요?",
+   "speak": "Haus",
+   "choices": [
+    "집",
+    "책",
+    "음식",
+    "안녕"
+   ],
+   "answer": "집",
+   "explain": "「Haus」는 '집'라는 뜻이에요."
+  },
+  {
+   "id": "de-bv05",
+   "level": "초급",
+   "type": "단어",
+   "q": "「Buch」의 뜻은 무엇일까요?",
+   "speak": "Buch",
+   "choices": [
+    "책",
+    "학교",
+    "오늘",
+    "고맙습니다"
+   ],
+   "answer": "책",
+   "explain": "「Buch」는 '책'라는 뜻이에요."
+  },
+  {
+   "id": "de-bv06",
+   "level": "초급",
+   "type": "단어",
+   "q": "「Schule」의 뜻은 무엇일까요?",
+   "speak": "Schule",
+   "choices": [
+    "학교",
+    "친구",
+    "큰",
+    "물"
+   ],
+   "answer": "학교",
+   "explain": "「Schule」는 '학교'라는 뜻이에요."
+  },
+  {
+   "id": "de-bv07",
+   "level": "초급",
+   "type": "단어",
+   "q": "「Freund」의 뜻은 무엇일까요?",
+   "speak": "Freund",
+   "choices": [
+    "친구",
+    "음식",
+    "안녕",
+    "집"
+   ],
+   "answer": "친구",
+   "explain": "「Freund」는 '친구'라는 뜻이에요."
+  },
+  {
+   "id": "de-bv08",
+   "level": "초급",
+   "type": "단어",
+   "q": "「Essen」의 뜻은 무엇일까요?",
+   "speak": "Essen",
+   "choices": [
+    "음식",
+    "오늘",
+    "고맙습니다",
+    "책"
+   ],
+   "answer": "음식",
+   "explain": "「Essen」는 '음식'라는 뜻이에요."
+  },
+  {
+   "id": "de-bv09",
+   "level": "초급",
+   "type": "단어",
+   "q": "「heute」의 뜻은 무엇일까요?",
+   "speak": "heute",
+   "choices": [
+    "오늘",
+    "큰",
+    "물",
+    "학교"
+   ],
+   "answer": "오늘",
+   "explain": "「heute」는 '오늘'라는 뜻이에요."
+  },
+  {
+   "id": "de-bv10",
+   "level": "초급",
+   "type": "단어",
+   "q": "「groß」의 뜻은 무엇일까요?",
+   "speak": "groß",
+   "choices": [
+    "큰",
+    "안녕",
+    "집",
+    "친구"
+   ],
+   "answer": "큰",
+   "explain": "「groß」는 '큰'라는 뜻이에요."
+  },
+  {
+   "id": "de-bs01",
+   "level": "초급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nIch ___ Student.",
+   "speak": "Ich bin Student.",
+   "choices": [
+    "bin",
+    "bist",
+    "ist",
+    "sind"
+   ],
+   "answer": "bin",
+   "explain": "ich와 함께 쓰는 sein은 bin이에요."
+  },
+  {
+   "id": "de-bs02",
+   "level": "초급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nWir ___ zu Hause.",
+   "speak": "Wir sind zu Hause.",
+   "choices": [
+    "sind",
+    "bin",
+    "ist",
+    "seid"
+   ],
+   "answer": "sind",
+   "explain": "wir와 함께 쓰는 sein은 sind예요."
+  },
+  {
+   "id": "de-bs03",
+   "level": "초급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nWo ___ das Buch?",
+   "speak": "Wo ist das Buch?",
+   "choices": [
+    "ist",
+    "bin",
+    "sind",
+    "bist"
+   ],
+   "answer": "ist",
+   "explain": "das Buch(단수)는 ist를 써요."
+  },
+  {
+   "id": "de-bs04",
+   "level": "초급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nIch möchte Wasser ___.",
+   "speak": "Ich möchte Wasser trinken.",
+   "choices": [
+    "trinken",
+    "trinke",
+    "trinkt",
+    "getrunken"
+   ],
+   "answer": "trinken",
+   "explain": "möchte 뒤에는 동사원형 trinken이 와요."
+  },
+  {
+   "id": "de-bs05",
+   "level": "초급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nGestern ___ ich zur Schule gegangen.",
+   "speak": "Gestern bin ich zur Schule gegangen.",
+   "choices": [
+    "bin",
+    "habe",
+    "werde",
+    "ist"
+   ],
+   "answer": "bin",
+   "explain": "gehen의 완료형은 bin ~ gegangen이에요."
+  },
+  {
+   "id": "de-mv01",
+   "level": "중급",
+   "type": "단어",
+   "q": "「Reise」의 뜻은 무엇일까요?",
+   "speak": "Reise",
+   "choices": [
+    "여행",
+    "일",
+    "중요한",
+    "또한"
+   ],
+   "answer": "여행",
+   "explain": "「Reise」는 '여행'라는 뜻이에요."
+  },
+  {
+   "id": "de-mv02",
+   "level": "중급",
+   "type": "단어",
+   "q": "「Arbeit」의 뜻은 무엇일까요?",
+   "speak": "Arbeit",
+   "choices": [
+    "일",
+    "도시",
+    "항상",
+    "일찍"
+   ],
+   "answer": "일",
+   "explain": "「Arbeit」는 '일'라는 뜻이에요."
+  },
+  {
+   "id": "de-mv03",
+   "level": "중급",
+   "type": "단어",
+   "q": "「Stadt」의 뜻은 무엇일까요?",
+   "speak": "Stadt",
+   "choices": [
+    "도시",
+    "배우다",
+    "왜냐하면",
+    "건강"
+   ],
+   "answer": "도시",
+   "explain": "「Stadt」는 '도시'라는 뜻이에요."
+  },
+  {
+   "id": "de-mv04",
+   "level": "중급",
+   "type": "단어",
+   "q": "「lernen」의 뜻은 무엇일까요?",
+   "speak": "lernen",
+   "choices": [
+    "배우다",
+    "중요한",
+    "또한",
+    "여행"
+   ],
+   "answer": "배우다",
+   "explain": "「lernen」는 '배우다'라는 뜻이에요."
+  },
+  {
+   "id": "de-mv05",
+   "level": "중급",
+   "type": "단어",
+   "q": "「wichtig」의 뜻은 무엇일까요?",
+   "speak": "wichtig",
+   "choices": [
+    "중요한",
+    "항상",
+    "일찍",
+    "일"
+   ],
+   "answer": "중요한",
+   "explain": "「wichtig」는 '중요한'라는 뜻이에요."
+  },
+  {
+   "id": "de-mv06",
+   "level": "중급",
+   "type": "단어",
+   "q": "「immer」의 뜻은 무엇일까요?",
+   "speak": "immer",
+   "choices": [
+    "항상",
+    "왜냐하면",
+    "건강",
+    "도시"
+   ],
+   "answer": "항상",
+   "explain": "「immer」는 '항상'라는 뜻이에요."
+  },
+  {
+   "id": "de-mv07",
+   "level": "중급",
+   "type": "단어",
+   "q": "「weil」의 뜻은 무엇일까요?",
+   "speak": "weil",
+   "choices": [
+    "왜냐하면",
+    "또한",
+    "여행",
+    "배우다"
+   ],
+   "answer": "왜냐하면",
+   "explain": "「weil」는 '왜냐하면'라는 뜻이에요."
+  },
+  {
+   "id": "de-mv08",
+   "level": "중급",
+   "type": "단어",
+   "q": "「auch」의 뜻은 무엇일까요?",
+   "speak": "auch",
+   "choices": [
+    "또한",
+    "일찍",
+    "일",
+    "중요한"
+   ],
+   "answer": "또한",
+   "explain": "「auch」는 '또한'라는 뜻이에요."
+  },
+  {
+   "id": "de-mv09",
+   "level": "중급",
+   "type": "단어",
+   "q": "「früh」의 뜻은 무엇일까요?",
+   "speak": "früh",
+   "choices": [
+    "일찍",
+    "건강",
+    "도시",
+    "항상"
+   ],
+   "answer": "일찍",
+   "explain": "「früh」는 '일찍'라는 뜻이에요."
+  },
+  {
+   "id": "de-mv10",
+   "level": "중급",
+   "type": "단어",
+   "q": "「Gesundheit」의 뜻은 무엇일까요?",
+   "speak": "Gesundheit",
+   "choices": [
+    "건강",
+    "여행",
+    "배우다",
+    "왜냐하면"
+   ],
+   "answer": "건강",
+   "explain": "「Gesundheit」는 '건강'라는 뜻이에요."
+  },
+  {
+   "id": "de-ms01",
+   "level": "중급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nWenn es morgen regnet, werde ich zu Hause ___.",
+   "speak": "Wenn es morgen regnet, werde ich zu Hause bleiben.",
+   "choices": [
+    "bleiben",
+    "bleibe",
+    "blieb",
+    "geblieben"
+   ],
+   "answer": "bleiben",
+   "explain": "werde 뒤에는 동사원형 bleiben이 와요."
+  },
+  {
+   "id": "de-ms02",
+   "level": "중급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nIch wohne hier ___ 2020.",
+   "speak": "Ich wohne hier seit 2020.",
+   "choices": [
+    "seit",
+    "für",
+    "durch",
+    "ohne"
+   ],
+   "answer": "seit",
+   "explain": "시작 시점부터 지금까지는 seit를 써요."
+  },
+  {
+   "id": "de-ms03",
+   "level": "중급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nDieses Buch ist ___ als jenes.",
+   "speak": "Dieses Buch ist interessanter als jenes.",
+   "choices": [
+    "interessanter",
+    "interessant",
+    "am interessantesten",
+    "mehr interessant"
+   ],
+   "answer": "interessanter",
+   "explain": "als 앞에는 비교급 interessanter를 써요."
+  },
+  {
+   "id": "de-ms04",
+   "level": "중급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nAls ich ein Kind war, ___ ich oft in den Park.",
+   "speak": "Als ich ein Kind war, ging ich oft in den Park.",
+   "choices": [
+    "ging",
+    "gehe",
+    "werde gehen",
+    "gehen"
+   ],
+   "answer": "ging",
+   "explain": "어릴 때의 과거 습관은 ging으로 말해요."
+  },
+  {
+   "id": "de-ms05",
+   "level": "중급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nEs ist wichtig, dass du früh ___.",
+   "speak": "Es ist wichtig, dass du früh ankommst.",
+   "choices": [
+    "ankommst",
+    "ankommen",
+    "ankam",
+    "angekommen"
+   ],
+   "answer": "ankommst",
+   "explain": "dass 절에서는 동사가 끝에 오고 du는 ankommst예요."
+  },
+  {
+   "id": "de-av01",
+   "level": "고급",
+   "type": "단어",
+   "q": "「Entwicklung」의 뜻은 무엇일까요?",
+   "speak": "Entwicklung",
+   "choices": [
+    "발전",
+    "지식",
+    "지속 가능한",
+    "취약한"
+   ],
+   "answer": "발전",
+   "explain": "「Entwicklung」는 '발전'라는 뜻이에요."
+  },
+  {
+   "id": "de-av02",
+   "level": "고급",
+   "type": "단어",
+   "q": "「Wissen」의 뜻은 무엇일까요?",
+   "speak": "Wissen",
+   "choices": [
+    "지식",
+    "피할 수 없는",
+    "결과",
+    "협상하다"
+   ],
+   "answer": "지식",
+   "explain": "「Wissen」는 '지식'라는 뜻이에요."
+  },
+  {
+   "id": "de-av03",
+   "level": "고급",
+   "type": "단어",
+   "q": "「unvermeidlich」의 뜻은 무엇일까요?",
+   "speak": "unvermeidlich",
+   "choices": [
+    "피할 수 없는",
+    "관점",
+    "대략",
+    "구별하다"
+   ],
+   "answer": "피할 수 없는",
+   "explain": "「unvermeidlich」는 '피할 수 없는'라는 뜻이에요."
+  },
+  {
+   "id": "de-av04",
+   "level": "고급",
+   "type": "단어",
+   "q": "「Perspektive」의 뜻은 무엇일까요?",
+   "speak": "Perspektive",
+   "choices": [
+    "관점",
+    "지속 가능한",
+    "취약한",
+    "발전"
+   ],
+   "answer": "관점",
+   "explain": "「Perspektive」는 '관점'라는 뜻이에요."
+  },
+  {
+   "id": "de-av05",
+   "level": "고급",
+   "type": "단어",
+   "q": "「nachhaltig」의 뜻은 무엇일까요?",
+   "speak": "nachhaltig",
+   "choices": [
+    "지속 가능한",
+    "결과",
+    "협상하다",
+    "지식"
+   ],
+   "answer": "지속 가능한",
+   "explain": "「nachhaltig」는 '지속 가능한'라는 뜻이에요."
+  },
+  {
+   "id": "de-av06",
+   "level": "고급",
+   "type": "단어",
+   "q": "「Folge」의 뜻은 무엇일까요?",
+   "speak": "Folge",
+   "choices": [
+    "결과",
+    "대략",
+    "구별하다",
+    "피할 수 없는"
+   ],
+   "answer": "결과",
+   "explain": "「Folge」는 '결과'라는 뜻이에요."
+  },
+  {
+   "id": "de-av07",
+   "level": "고급",
+   "type": "단어",
+   "q": "「ungefähr」의 뜻은 무엇일까요?",
+   "speak": "ungefähr",
+   "choices": [
+    "대략",
+    "취약한",
+    "발전",
+    "관점"
+   ],
+   "answer": "대략",
+   "explain": "「ungefähr」는 '대략'라는 뜻이에요."
+  },
+  {
+   "id": "de-av08",
+   "level": "고급",
+   "type": "단어",
+   "q": "「verletzlich」의 뜻은 무엇일까요?",
+   "speak": "verletzlich",
+   "choices": [
+    "취약한",
+    "협상하다",
+    "지식",
+    "지속 가능한"
+   ],
+   "answer": "취약한",
+   "explain": "「verletzlich」는 '취약한'라는 뜻이에요."
+  },
+  {
+   "id": "de-av09",
+   "level": "고급",
+   "type": "단어",
+   "q": "「verhandeln」의 뜻은 무엇일까요?",
+   "speak": "verhandeln",
+   "choices": [
+    "협상하다",
+    "구별하다",
+    "피할 수 없는",
+    "결과"
+   ],
+   "answer": "협상하다",
+   "explain": "「verhandeln」는 '협상하다'라는 뜻이에요."
+  },
+  {
+   "id": "de-av10",
+   "level": "고급",
+   "type": "단어",
+   "q": "「unterscheiden」의 뜻은 무엇일까요?",
+   "speak": "unterscheiden",
+   "choices": [
+    "구별하다",
+    "발전",
+    "관점",
+    "대략"
+   ],
+   "answer": "구별하다",
+   "explain": "「unterscheiden」는 '구별하다'라는 뜻이에요."
+  },
+  {
+   "id": "de-as01",
+   "level": "고급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nObwohl er müde ___, arbeitete er weiter.",
+   "speak": "Obwohl er müde war, arbeitete er weiter.",
+   "choices": [
+    "war",
+    "ist",
+    "sei",
+    "wäre"
+   ],
+   "answer": "war",
+   "explain": "과거의 상태이므로 war를 써요."
+  },
+  {
+   "id": "de-as02",
+   "level": "고급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nWenn ich gelernt hätte, ___ ich bestanden.",
+   "speak": "Wenn ich gelernt hätte, hätte ich bestanden.",
+   "choices": [
+    "hätte",
+    "habe",
+    "werde",
+    "hatte"
+   ],
+   "answer": "hätte",
+   "explain": "과거 반대 가정은 hätte + 과거분사로 말해요."
+  },
+  {
+   "id": "de-as03",
+   "level": "고급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nDer Bericht, ___ gestern veröffentlicht wurde, überraschte alle.",
+   "speak": "Der Bericht, der gestern veröffentlicht wurde, überraschte alle.",
+   "choices": [
+    "der",
+    "den",
+    "dem",
+    "dessen"
+   ],
+   "answer": "der",
+   "explain": "남성 명사 Bericht를 받는 주격 관계대명사는 der예요."
+  },
+  {
+   "id": "de-as04",
+   "level": "고급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nEr ist nicht nur intelligent, ___ auch fleißig.",
+   "speak": "Er ist nicht nur intelligent, sondern auch fleißig.",
+   "choices": [
+    "sondern",
+    "aber",
+    "weil",
+    "obwohl"
+   ],
+   "answer": "sondern",
+   "explain": "nicht nur ~ sondern auch는 '~뿐만 아니라 …도'예요."
+  },
+  {
+   "id": "de-as05",
+   "level": "고급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nJe mehr du übst, ___ besser wirst du.",
+   "speak": "Je mehr du übst, desto besser wirst du.",
+   "choices": [
+    "desto",
+    "sehr",
+    "viel",
+    "so"
+   ],
+   "answer": "desto",
+   "explain": "je ~, desto …은 '~할수록 더 …'예요."
+  }
+ ],
+ "vi": [
+  {
+   "id": "vi-bv01",
+   "level": "초급",
+   "type": "단어",
+   "q": "「xin chào」의 뜻은 무엇일까요?",
+   "speak": "xin chào",
+   "choices": [
+    "안녕하세요",
+    "감사합니다",
+    "책",
+    "음식"
+   ],
+   "answer": "안녕하세요",
+   "explain": "「xin chào」는 '안녕하세요'라는 뜻이에요."
+  },
+  {
+   "id": "vi-bv02",
+   "level": "초급",
+   "type": "단어",
+   "q": "「cảm ơn」의 뜻은 무엇일까요?",
+   "speak": "cảm ơn",
+   "choices": [
+    "감사합니다",
+    "물",
+    "학교",
+    "오늘"
+   ],
+   "answer": "감사합니다",
+   "explain": "「cảm ơn」는 '감사합니다'라는 뜻이에요."
+  },
+  {
+   "id": "vi-bv03",
+   "level": "초급",
+   "type": "단어",
+   "q": "「nước」의 뜻은 무엇일까요?",
+   "speak": "nước",
+   "choices": [
+    "물",
+    "집",
+    "친구",
+    "큰"
+   ],
+   "answer": "물",
+   "explain": "「nước」는 '물'라는 뜻이에요."
+  },
+  {
+   "id": "vi-bv04",
+   "level": "초급",
+   "type": "단어",
+   "q": "「nhà」의 뜻은 무엇일까요?",
+   "speak": "nhà",
+   "choices": [
+    "집",
+    "책",
+    "음식",
+    "안녕하세요"
+   ],
+   "answer": "집",
+   "explain": "「nhà」는 '집'라는 뜻이에요."
+  },
+  {
+   "id": "vi-bv05",
+   "level": "초급",
+   "type": "단어",
+   "q": "「sách」의 뜻은 무엇일까요?",
+   "speak": "sách",
+   "choices": [
+    "책",
+    "학교",
+    "오늘",
+    "감사합니다"
+   ],
+   "answer": "책",
+   "explain": "「sách」는 '책'라는 뜻이에요."
+  },
+  {
+   "id": "vi-bv06",
+   "level": "초급",
+   "type": "단어",
+   "q": "「trường」의 뜻은 무엇일까요?",
+   "speak": "trường",
+   "choices": [
+    "학교",
+    "친구",
+    "큰",
+    "물"
+   ],
+   "answer": "학교",
+   "explain": "「trường」는 '학교'라는 뜻이에요."
+  },
+  {
+   "id": "vi-bv07",
+   "level": "초급",
+   "type": "단어",
+   "q": "「bạn」의 뜻은 무엇일까요?",
+   "speak": "bạn",
+   "choices": [
+    "친구",
+    "음식",
+    "안녕하세요",
+    "집"
+   ],
+   "answer": "친구",
+   "explain": "「bạn」는 '친구'라는 뜻이에요."
+  },
+  {
+   "id": "vi-bv08",
+   "level": "초급",
+   "type": "단어",
+   "q": "「thức ăn」의 뜻은 무엇일까요?",
+   "speak": "thức ăn",
+   "choices": [
+    "음식",
+    "오늘",
+    "감사합니다",
+    "책"
+   ],
+   "answer": "음식",
+   "explain": "「thức ăn」는 '음식'라는 뜻이에요."
+  },
+  {
+   "id": "vi-bv09",
+   "level": "초급",
+   "type": "단어",
+   "q": "「hôm nay」의 뜻은 무엇일까요?",
+   "speak": "hôm nay",
+   "choices": [
+    "오늘",
+    "큰",
+    "물",
+    "학교"
+   ],
+   "answer": "오늘",
+   "explain": "「hôm nay」는 '오늘'라는 뜻이에요."
+  },
+  {
+   "id": "vi-bv10",
+   "level": "초급",
+   "type": "단어",
+   "q": "「lớn」의 뜻은 무엇일까요?",
+   "speak": "lớn",
+   "choices": [
+    "큰",
+    "안녕하세요",
+    "집",
+    "친구"
+   ],
+   "answer": "큰",
+   "explain": "「lớn」는 '큰'라는 뜻이에요."
+  },
+  {
+   "id": "vi-bs01",
+   "level": "초급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nTôi ___ học sinh.",
+   "speak": "Tôi là học sinh.",
+   "choices": [
+    "là",
+    "ở",
+    "có",
+    "đi"
+   ],
+   "answer": "là",
+   "explain": "신분을 말할 때는 là를 써요."
+  },
+  {
+   "id": "vi-bs02",
+   "level": "초급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nChúng tôi ___ ở nhà.",
+   "speak": "Chúng tôi đang ở nhà.",
+   "choices": [
+    "đang",
+    "là",
+    "có",
+    "đi"
+   ],
+   "answer": "đang",
+   "explain": "지금 집에 있는 상태는 đang ở nhà예요."
+  },
+  {
+   "id": "vi-bs03",
+   "level": "초급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nQuyển sách ___ đâu?",
+   "speak": "Quyển sách ở đâu?",
+   "choices": [
+    "ở",
+    "là",
+    "có",
+    "đi"
+   ],
+   "answer": "ở",
+   "explain": "위치를 물을 때는 ở đâu예요."
+  },
+  {
+   "id": "vi-bs04",
+   "level": "초급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nTôi muốn ___ nước.",
+   "speak": "Tôi muốn uống nước.",
+   "choices": [
+    "uống",
+    "ăn",
+    "đi",
+    "học"
+   ],
+   "answer": "uống",
+   "explain": "물을 마시는 동작은 uống예요."
+  },
+  {
+   "id": "vi-bs05",
+   "level": "초급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nHôm qua tôi ___ học.",
+   "speak": "Hôm qua tôi đi học.",
+   "choices": [
+    "đi",
+    "sẽ",
+    "đang",
+    "muốn"
+   ],
+   "answer": "đi",
+   "explain": "đi học은 '학교에 가다/공부하러 가다'예요."
+  },
+  {
+   "id": "vi-mv01",
+   "level": "중급",
+   "type": "단어",
+   "q": "「du lịch」의 뜻은 무엇일까요?",
+   "speak": "du lịch",
+   "choices": [
+    "여행",
+    "일",
+    "중요한",
+    "또한"
+   ],
+   "answer": "여행",
+   "explain": "「du lịch」는 '여행'라는 뜻이에요."
+  },
+  {
+   "id": "vi-mv02",
+   "level": "중급",
+   "type": "단어",
+   "q": "「công việc」의 뜻은 무엇일까요?",
+   "speak": "công việc",
+   "choices": [
+    "일",
+    "도시",
+    "항상",
+    "일찍"
+   ],
+   "answer": "일",
+   "explain": "「công việc」는 '일'라는 뜻이에요."
+  },
+  {
+   "id": "vi-mv03",
+   "level": "중급",
+   "type": "단어",
+   "q": "「thành phố」의 뜻은 무엇일까요?",
+   "speak": "thành phố",
+   "choices": [
+    "도시",
+    "공부하다",
+    "왜냐하면",
+    "건강"
+   ],
+   "answer": "도시",
+   "explain": "「thành phố」는 '도시'라는 뜻이에요."
+  },
+  {
+   "id": "vi-mv04",
+   "level": "중급",
+   "type": "단어",
+   "q": "「học」의 뜻은 무엇일까요?",
+   "speak": "học",
+   "choices": [
+    "공부하다",
+    "중요한",
+    "또한",
+    "여행"
+   ],
+   "answer": "공부하다",
+   "explain": "「học」는 '공부하다'라는 뜻이에요."
+  },
+  {
+   "id": "vi-mv05",
+   "level": "중급",
+   "type": "단어",
+   "q": "「quan trọng」의 뜻은 무엇일까요?",
+   "speak": "quan trọng",
+   "choices": [
+    "중요한",
+    "항상",
+    "일찍",
+    "일"
+   ],
+   "answer": "중요한",
+   "explain": "「quan trọng」는 '중요한'라는 뜻이에요."
+  },
+  {
+   "id": "vi-mv06",
+   "level": "중급",
+   "type": "단어",
+   "q": "「luôn luôn」의 뜻은 무엇일까요?",
+   "speak": "luôn luôn",
+   "choices": [
+    "항상",
+    "왜냐하면",
+    "건강",
+    "도시"
+   ],
+   "answer": "항상",
+   "explain": "「luôn luôn」는 '항상'라는 뜻이에요."
+  },
+  {
+   "id": "vi-mv07",
+   "level": "중급",
+   "type": "단어",
+   "q": "「vì」의 뜻은 무엇일까요?",
+   "speak": "vì",
+   "choices": [
+    "왜냐하면",
+    "또한",
+    "여행",
+    "공부하다"
+   ],
+   "answer": "왜냐하면",
+   "explain": "「vì」는 '왜냐하면'라는 뜻이에요."
+  },
+  {
+   "id": "vi-mv08",
+   "level": "중급",
+   "type": "단어",
+   "q": "「cũng」의 뜻은 무엇일까요?",
+   "speak": "cũng",
+   "choices": [
+    "또한",
+    "일찍",
+    "일",
+    "중요한"
+   ],
+   "answer": "또한",
+   "explain": "「cũng」는 '또한'라는 뜻이에요."
+  },
+  {
+   "id": "vi-mv09",
+   "level": "중급",
+   "type": "단어",
+   "q": "「sớm」의 뜻은 무엇일까요?",
+   "speak": "sớm",
+   "choices": [
+    "일찍",
+    "건강",
+    "도시",
+    "항상"
+   ],
+   "answer": "일찍",
+   "explain": "「sớm」는 '일찍'라는 뜻이에요."
+  },
+  {
+   "id": "vi-mv10",
+   "level": "중급",
+   "type": "단어",
+   "q": "「sức khỏe」의 뜻은 무엇일까요?",
+   "speak": "sức khỏe",
+   "choices": [
+    "건강",
+    "여행",
+    "공부하다",
+    "왜냐하면"
+   ],
+   "answer": "건강",
+   "explain": "「sức khỏe」는 '건강'라는 뜻이에요."
+  },
+  {
+   "id": "vi-ms01",
+   "level": "중급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nNếu ngày mai mưa, tôi ___ ở nhà.",
+   "speak": "Nếu ngày mai mưa, tôi sẽ ở nhà.",
+   "choices": [
+    "sẽ",
+    "đã",
+    "đang",
+    "vừa"
+   ],
+   "answer": "sẽ",
+   "explain": "내일 일은 sẽ로 나타내요."
+  },
+  {
+   "id": "vi-ms02",
+   "level": "중급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nTôi sống ở đây ___ năm 2020.",
+   "speak": "Tôi sống ở đây từ năm 2020.",
+   "choices": [
+    "từ",
+    "đến",
+    "trong",
+    "với"
+   ],
+   "answer": "từ",
+   "explain": "시작 시점 앞에는 từ를 써요."
+  },
+  {
+   "id": "vi-ms03",
+   "level": "중급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nQuyển sách này thú vị ___ quyển kia.",
+   "speak": "Quyển sách này thú vị hơn quyển kia.",
+   "choices": [
+    "hơn",
+    "nhất",
+    "rất",
+    "quá"
+   ],
+   "answer": "hơn",
+   "explain": "비교할 때는 hơn을 써요."
+  },
+  {
+   "id": "vi-ms04",
+   "level": "중급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nKhi còn nhỏ, tôi thường ___ công viên.",
+   "speak": "Khi còn nhỏ, tôi thường đi công viên.",
+   "choices": [
+    "đi",
+    "sẽ",
+    "đã",
+    "muốn"
+   ],
+   "answer": "đi",
+   "explain": "공원에 가는 동작은 đi예요."
+  },
+  {
+   "id": "vi-ms05",
+   "level": "중급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nBạn cần đến sớm ___ không bị muộn.",
+   "speak": "Bạn cần đến sớm để không bị muộn.",
+   "choices": [
+    "để",
+    "vì",
+    "nhưng",
+    "hoặc"
+   ],
+   "answer": "để",
+   "explain": "목적을 말할 때는 để를 써요."
+  },
+  {
+   "id": "vi-av01",
+   "level": "고급",
+   "type": "단어",
+   "q": "「phát triển」의 뜻은 무엇일까요?",
+   "speak": "phát triển",
+   "choices": [
+    "발전",
+    "지식",
+    "지속 가능한",
+    "취약한"
+   ],
+   "answer": "발전",
+   "explain": "「phát triển」는 '발전'라는 뜻이에요."
+  },
+  {
+   "id": "vi-av02",
+   "level": "고급",
+   "type": "단어",
+   "q": "「kiến thức」의 뜻은 무엇일까요?",
+   "speak": "kiến thức",
+   "choices": [
+    "지식",
+    "피할 수 없는",
+    "결과",
+    "협상하다"
+   ],
+   "answer": "지식",
+   "explain": "「kiến thức」는 '지식'라는 뜻이에요."
+  },
+  {
+   "id": "vi-av03",
+   "level": "고급",
+   "type": "단어",
+   "q": "「không thể tránh khỏi」의 뜻은 무엇일까요?",
+   "speak": "không thể tránh khỏi",
+   "choices": [
+    "피할 수 없는",
+    "관점",
+    "대략",
+    "구별하다"
+   ],
+   "answer": "피할 수 없는",
+   "explain": "「không thể tránh khỏi」는 '피할 수 없는'라는 뜻이에요."
+  },
+  {
+   "id": "vi-av04",
+   "level": "고급",
+   "type": "단어",
+   "q": "「quan điểm」의 뜻은 무엇일까요?",
+   "speak": "quan điểm",
+   "choices": [
+    "관점",
+    "지속 가능한",
+    "취약한",
+    "발전"
+   ],
+   "answer": "관점",
+   "explain": "「quan điểm」는 '관점'라는 뜻이에요."
+  },
+  {
+   "id": "vi-av05",
+   "level": "고급",
+   "type": "단어",
+   "q": "「bền vững」의 뜻은 무엇일까요?",
+   "speak": "bền vững",
+   "choices": [
+    "지속 가능한",
+    "결과",
+    "협상하다",
+    "지식"
+   ],
+   "answer": "지속 가능한",
+   "explain": "「bền vững」는 '지속 가능한'라는 뜻이에요."
+  },
+  {
+   "id": "vi-av06",
+   "level": "고급",
+   "type": "단어",
+   "q": "「hậu quả」의 뜻은 무엇일까요?",
+   "speak": "hậu quả",
+   "choices": [
+    "결과",
+    "대략",
+    "구별하다",
+    "피할 수 없는"
+   ],
+   "answer": "결과",
+   "explain": "「hậu quả」는 '결과'라는 뜻이에요."
+  },
+  {
+   "id": "vi-av07",
+   "level": "고급",
+   "type": "단어",
+   "q": "「khoảng」의 뜻은 무엇일까요?",
+   "speak": "khoảng",
+   "choices": [
+    "대략",
+    "취약한",
+    "발전",
+    "관점"
+   ],
+   "answer": "대략",
+   "explain": "「khoảng」는 '대략'라는 뜻이에요."
+  },
+  {
+   "id": "vi-av08",
+   "level": "고급",
+   "type": "단어",
+   "q": "「dễ bị tổn thương」의 뜻은 무엇일까요?",
+   "speak": "dễ bị tổn thương",
+   "choices": [
+    "취약한",
+    "협상하다",
+    "지식",
+    "지속 가능한"
+   ],
+   "answer": "취약한",
+   "explain": "「dễ bị tổn thương」는 '취약한'라는 뜻이에요."
+  },
+  {
+   "id": "vi-av09",
+   "level": "고급",
+   "type": "단어",
+   "q": "「đàm phán」의 뜻은 무엇일까요?",
+   "speak": "đàm phán",
+   "choices": [
+    "협상하다",
+    "구별하다",
+    "피할 수 없는",
+    "결과"
+   ],
+   "answer": "협상하다",
+   "explain": "「đàm phán」는 '협상하다'라는 뜻이에요."
+  },
+  {
+   "id": "vi-av10",
+   "level": "고급",
+   "type": "단어",
+   "q": "「phân biệt」의 뜻은 무엇일까요?",
+   "speak": "phân biệt",
+   "choices": [
+    "구별하다",
+    "발전",
+    "관점",
+    "대략"
+   ],
+   "answer": "구별하다",
+   "explain": "「phân biệt」는 '구별하다'라는 뜻이에요."
+  },
+  {
+   "id": "vi-as01",
+   "level": "고급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nMặc dù mệt, anh ấy ___ tiếp tục làm việc.",
+   "speak": "Mặc dù mệt, anh ấy vẫn tiếp tục làm việc.",
+   "choices": [
+    "vẫn",
+    "sẽ",
+    "đã",
+    "mới"
+   ],
+   "answer": "vẫn",
+   "explain": "mặc dù ~ vẫn …은 '~에도 불구하고 여전히 …'예요."
+  },
+  {
+   "id": "vi-as02",
+   "level": "고급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nNếu tôi học chăm hơn, tôi ___ đỗ rồi.",
+   "speak": "Nếu tôi học chăm hơn, tôi đã đỗ rồi.",
+   "choices": [
+    "đã",
+    "sẽ",
+    "đang",
+    "sắp"
+   ],
+   "answer": "đã",
+   "explain": "과거 반대 가정에서는 đã ~ rồi를 써요."
+  },
+  {
+   "id": "vi-as03",
+   "level": "고급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nĐây là cuốn sách ___ tôi đã đọc.",
+   "speak": "Đây là cuốn sách mà tôi đã đọc.",
+   "choices": [
+    "mà",
+    "vì",
+    "nên",
+    "nếu"
+   ],
+   "answer": "mà",
+   "explain": "앞 명사를 설명하는 절 앞에는 mà를 써요."
+  },
+  {
+   "id": "vi-as04",
+   "level": "고급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nAnh ấy không chỉ thông minh ___ còn chăm chỉ.",
+   "speak": "Anh ấy không chỉ thông minh mà còn chăm chỉ.",
+   "choices": [
+    "mà",
+    "vì",
+    "nhưng",
+    "hoặc"
+   ],
+   "answer": "mà",
+   "explain": "không chỉ ~ mà còn …은 '~뿐만 아니라 …도'예요."
+  },
+  {
+   "id": "vi-as05",
+   "level": "고급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nCàng luyện tập nhiều, bạn ___ tiến bộ.",
+   "speak": "Càng luyện tập nhiều, bạn càng tiến bộ.",
+   "choices": [
+    "càng",
+    "rất",
+    "quá",
+    "nhất"
+   ],
+   "answer": "càng",
+   "explain": "càng ~ càng …은 '~할수록 더 …'예요."
+  }
+ ],
+ "th": [
+  {
+   "id": "th-bv01",
+   "level": "초급",
+   "type": "단어",
+   "q": "「สวัสดี」의 뜻은 무엇일까요?",
+   "speak": "สวัสดี",
+   "choices": [
+    "안녕하세요",
+    "감사합니다",
+    "책",
+    "음식"
+   ],
+   "answer": "안녕하세요",
+   "explain": "「สวัสดี」는 '안녕하세요'라는 뜻이에요."
+  },
+  {
+   "id": "th-bv02",
+   "level": "초급",
+   "type": "단어",
+   "q": "「ขอบคุณ」의 뜻은 무엇일까요?",
+   "speak": "ขอบคุณ",
+   "choices": [
+    "감사합니다",
+    "물",
+    "학교",
+    "오늘"
+   ],
+   "answer": "감사합니다",
+   "explain": "「ขอบคุณ」는 '감사합니다'라는 뜻이에요."
+  },
+  {
+   "id": "th-bv03",
+   "level": "초급",
+   "type": "단어",
+   "q": "「น้ำ」의 뜻은 무엇일까요?",
+   "speak": "น้ำ",
+   "choices": [
+    "물",
+    "집",
+    "친구",
+    "큰"
+   ],
+   "answer": "물",
+   "explain": "「น้ำ」는 '물'라는 뜻이에요."
+  },
+  {
+   "id": "th-bv04",
+   "level": "초급",
+   "type": "단어",
+   "q": "「บ้าน」의 뜻은 무엇일까요?",
+   "speak": "บ้าน",
+   "choices": [
+    "집",
+    "책",
+    "음식",
+    "안녕하세요"
+   ],
+   "answer": "집",
+   "explain": "「บ้าน」는 '집'라는 뜻이에요."
+  },
+  {
+   "id": "th-bv05",
+   "level": "초급",
+   "type": "단어",
+   "q": "「หนังสือ」의 뜻은 무엇일까요?",
+   "speak": "หนังสือ",
+   "choices": [
+    "책",
+    "학교",
+    "오늘",
+    "감사합니다"
+   ],
+   "answer": "책",
+   "explain": "「หนังสือ」는 '책'라는 뜻이에요."
+  },
+  {
+   "id": "th-bv06",
+   "level": "초급",
+   "type": "단어",
+   "q": "「โรงเรียน」의 뜻은 무엇일까요?",
+   "speak": "โรงเรียน",
+   "choices": [
+    "학교",
+    "친구",
+    "큰",
+    "물"
+   ],
+   "answer": "학교",
+   "explain": "「โรงเรียน」는 '학교'라는 뜻이에요."
+  },
+  {
+   "id": "th-bv07",
+   "level": "초급",
+   "type": "단어",
+   "q": "「เพื่อน」의 뜻은 무엇일까요?",
+   "speak": "เพื่อน",
+   "choices": [
+    "친구",
+    "음식",
+    "안녕하세요",
+    "집"
+   ],
+   "answer": "친구",
+   "explain": "「เพื่อน」는 '친구'라는 뜻이에요."
+  },
+  {
+   "id": "th-bv08",
+   "level": "초급",
+   "type": "단어",
+   "q": "「อาหาร」의 뜻은 무엇일까요?",
+   "speak": "อาหาร",
+   "choices": [
+    "음식",
+    "오늘",
+    "감사합니다",
+    "책"
+   ],
+   "answer": "음식",
+   "explain": "「อาหาร」는 '음식'라는 뜻이에요."
+  },
+  {
+   "id": "th-bv09",
+   "level": "초급",
+   "type": "단어",
+   "q": "「วันนี้」의 뜻은 무엇일까요?",
+   "speak": "วันนี้",
+   "choices": [
+    "오늘",
+    "큰",
+    "물",
+    "학교"
+   ],
+   "answer": "오늘",
+   "explain": "「วันนี้」는 '오늘'라는 뜻이에요."
+  },
+  {
+   "id": "th-bv10",
+   "level": "초급",
+   "type": "단어",
+   "q": "「ใหญ่」의 뜻은 무엇일까요?",
+   "speak": "ใหญ่",
+   "choices": [
+    "큰",
+    "안녕하세요",
+    "집",
+    "친구"
+   ],
+   "answer": "큰",
+   "explain": "「ใหญ่」는 '큰'라는 뜻이에요."
+  },
+  {
+   "id": "th-bs01",
+   "level": "초급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nฉัน ___ นักเรียน",
+   "speak": "ฉันเป็นนักเรียน",
+   "choices": [
+    "เป็น",
+    "อยู่",
+    "มี",
+    "ไป"
+   ],
+   "answer": "เป็น",
+   "explain": "신분을 말할 때는 เป็น을 써요."
+  },
+  {
+   "id": "th-bs02",
+   "level": "초급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nพวกเรา ___ ที่บ้าน",
+   "speak": "พวกเราอยู่ที่บ้าน",
+   "choices": [
+    "อยู่",
+    "เป็น",
+    "มี",
+    "ไป"
+   ],
+   "answer": "อยู่",
+   "explain": "위치를 말할 때는 อยู่를 써요."
+  },
+  {
+   "id": "th-bs03",
+   "level": "초급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nหนังสือ ___ ที่ไหน",
+   "speak": "หนังสืออยู่ที่ไหน",
+   "choices": [
+    "อยู่",
+    "เป็น",
+    "มี",
+    "ไป"
+   ],
+   "answer": "อยู่",
+   "explain": "물건의 위치를 물을 때는 อยู่예요."
+  },
+  {
+   "id": "th-bs04",
+   "level": "초급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nฉันอยาก ___ น้ำ",
+   "speak": "ฉันอยากดื่มน้ำ",
+   "choices": [
+    "ดื่ม",
+    "กิน",
+    "ไป",
+    "เรียน"
+   ],
+   "answer": "ดื่ม",
+   "explain": "물을 마시는 동작은 ดื่ม이에요."
+  },
+  {
+   "id": "th-bs05",
+   "level": "초급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nเมื่อวานฉัน ___ โรงเรียน",
+   "speak": "เมื่อวานฉันไปโรงเรียน",
+   "choices": [
+    "ไป",
+    "จะ",
+    "กำลัง",
+    "อยาก"
+   ],
+   "answer": "ไป",
+   "explain": "학교에 가는 동작은 ไป예요."
+  },
+  {
+   "id": "th-mv01",
+   "level": "중급",
+   "type": "단어",
+   "q": "「การเดินทาง」의 뜻은 무엇일까요?",
+   "speak": "การเดินทาง",
+   "choices": [
+    "여행",
+    "일",
+    "중요한",
+    "또한"
+   ],
+   "answer": "여행",
+   "explain": "「การเดินทาง」는 '여행'라는 뜻이에요."
+  },
+  {
+   "id": "th-mv02",
+   "level": "중급",
+   "type": "단어",
+   "q": "「งาน」의 뜻은 무엇일까요?",
+   "speak": "งาน",
+   "choices": [
+    "일",
+    "도시",
+    "항상",
+    "자주"
+   ],
+   "answer": "일",
+   "explain": "「งาน」는 '일'라는 뜻이에요."
+  },
+  {
+   "id": "th-mv03",
+   "level": "중급",
+   "type": "단어",
+   "q": "「เมือง」의 뜻은 무엇일까요?",
+   "speak": "เมือง",
+   "choices": [
+    "도시",
+    "공부하다",
+    "왜냐하면",
+    "건강"
+   ],
+   "answer": "도시",
+   "explain": "「เมือง」는 '도시'라는 뜻이에요."
+  },
+  {
+   "id": "th-mv04",
+   "level": "중급",
+   "type": "단어",
+   "q": "「เรียน」의 뜻은 무엇일까요?",
+   "speak": "เรียน",
+   "choices": [
+    "공부하다",
+    "중요한",
+    "또한",
+    "여행"
+   ],
+   "answer": "공부하다",
+   "explain": "「เรียน」는 '공부하다'라는 뜻이에요."
+  },
+  {
+   "id": "th-mv05",
+   "level": "중급",
+   "type": "단어",
+   "q": "「สำคัญ」의 뜻은 무엇일까요?",
+   "speak": "สำคัญ",
+   "choices": [
+    "중요한",
+    "항상",
+    "자주",
+    "일"
+   ],
+   "answer": "중요한",
+   "explain": "「สำคัญ」는 '중요한'라는 뜻이에요."
+  },
+  {
+   "id": "th-mv06",
+   "level": "중급",
+   "type": "단어",
+   "q": "「เสมอ」의 뜻은 무엇일까요?",
+   "speak": "เสมอ",
+   "choices": [
+    "항상",
+    "왜냐하면",
+    "건강",
+    "도시"
+   ],
+   "answer": "항상",
+   "explain": "「เสมอ」는 '항상'라는 뜻이에요."
+  },
+  {
+   "id": "th-mv07",
+   "level": "중급",
+   "type": "단어",
+   "q": "「เพราะว่า」의 뜻은 무엇일까요?",
+   "speak": "เพราะว่า",
+   "choices": [
+    "왜냐하면",
+    "또한",
+    "여행",
+    "공부하다"
+   ],
+   "answer": "왜냐하면",
+   "explain": "「เพราะว่า」는 '왜냐하면'라는 뜻이에요."
+  },
+  {
+   "id": "th-mv08",
+   "level": "중급",
+   "type": "단어",
+   "q": "「ด้วย」의 뜻은 무엇일까요?",
+   "speak": "ด้วย",
+   "choices": [
+    "또한",
+    "자주",
+    "일",
+    "중요한"
+   ],
+   "answer": "또한",
+   "explain": "「ด้วย」는 '또한'라는 뜻이에요."
+  },
+  {
+   "id": "th-mv09",
+   "level": "중급",
+   "type": "단어",
+   "q": "「บ่อย」의 뜻은 무엇일까요?",
+   "speak": "บ่อย",
+   "choices": [
+    "자주",
+    "건강",
+    "도시",
+    "항상"
+   ],
+   "answer": "자주",
+   "explain": "「บ่อย」는 '자주'라는 뜻이에요."
+  },
+  {
+   "id": "th-mv10",
+   "level": "중급",
+   "type": "단어",
+   "q": "「สุขภาพ」의 뜻은 무엇일까요?",
+   "speak": "สุขภาพ",
+   "choices": [
+    "건강",
+    "여행",
+    "공부하다",
+    "왜냐하면"
+   ],
+   "answer": "건강",
+   "explain": "「สุขภาพ」는 '건강'라는 뜻이에요."
+  },
+  {
+   "id": "th-ms01",
+   "level": "중급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nถ้าพรุ่งนี้ฝนตก ฉันจะ ___ ที่บ้าน",
+   "speak": "ถ้าพรุ่งนี้ฝนตก ฉันจะอยู่ที่บ้าน",
+   "choices": [
+    "อยู่",
+    "เป็น",
+    "มี",
+    "ไป"
+   ],
+   "answer": "อยู่",
+   "explain": "집에 있는 상태는 อยู่ที่บ้าน이에요."
+  },
+  {
+   "id": "th-ms02",
+   "level": "중급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nฉันอาศัยที่นี่ ___ ปี 2020",
+   "speak": "ฉันอาศัยที่นี่ตั้งแต่ปี 2020",
+   "choices": [
+    "ตั้งแต่",
+    "ถึง",
+    "ใน",
+    "กับ"
+   ],
+   "answer": "ตั้งแต่",
+   "explain": "시작 시점 앞에는 ตั้งแต่를 써요."
+  },
+  {
+   "id": "th-ms03",
+   "level": "중급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nหนังสือเล่มนี้น่าสนใจ ___ เล่มนั้น",
+   "speak": "หนังสือเล่มนี้น่าสนใจกว่าเล่มนั้น",
+   "choices": [
+    "กว่า",
+    "ที่สุด",
+    "มาก",
+    "เกินไป"
+   ],
+   "answer": "กว่า",
+   "explain": "비교할 때는 กว่า를 써요."
+  },
+  {
+   "id": "th-ms04",
+   "level": "중급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nตอนเด็ก ๆ ฉันมัก ___ สวนสาธารณะ",
+   "speak": "ตอนเด็ก ๆ ฉันมักไปสวนสาธารณะ",
+   "choices": [
+    "ไป",
+    "จะ",
+    "กำลัง",
+    "อยาก"
+   ],
+   "answer": "ไป",
+   "explain": "공원에 가는 동작은 ไป예요."
+  },
+  {
+   "id": "th-ms05",
+   "level": "중급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nคุณต้องมาเช้า ___ จะได้ไม่สาย",
+   "speak": "คุณต้องมาเช้าเพื่อจะได้ไม่สาย",
+   "choices": [
+    "เพื่อ",
+    "เพราะ",
+    "แต่",
+    "หรือ"
+   ],
+   "answer": "เพื่อ",
+   "explain": "목적을 말할 때는 เพื่อ를 써요."
+  },
+  {
+   "id": "th-av01",
+   "level": "고급",
+   "type": "단어",
+   "q": "「การพัฒนา」의 뜻은 무엇일까요?",
+   "speak": "การพัฒนา",
+   "choices": [
+    "발전",
+    "지식",
+    "지속 가능한",
+    "취약한"
+   ],
+   "answer": "발전",
+   "explain": "「การพัฒนา」는 '발전'라는 뜻이에요."
+  },
+  {
+   "id": "th-av02",
+   "level": "고급",
+   "type": "단어",
+   "q": "「ความรู้」의 뜻은 무엇일까요?",
+   "speak": "ความรู้",
+   "choices": [
+    "지식",
+    "피할 수 없는",
+    "결과",
+    "협상하다"
+   ],
+   "answer": "지식",
+   "explain": "「ความรู้」는 '지식'라는 뜻이에요."
+  },
+  {
+   "id": "th-av03",
+   "level": "고급",
+   "type": "단어",
+   "q": "「หลีกเลี่ยงไม่ได้」의 뜻은 무엇일까요?",
+   "speak": "หลีกเลี่ยงไม่ได้",
+   "choices": [
+    "피할 수 없는",
+    "관점",
+    "대략",
+    "구별하다"
+   ],
+   "answer": "피할 수 없는",
+   "explain": "「หลีกเลี่ยงไม่ได้」는 '피할 수 없는'라는 뜻이에요."
+  },
+  {
+   "id": "th-av04",
+   "level": "고급",
+   "type": "단어",
+   "q": "「มุมมอง」의 뜻은 무엇일까요?",
+   "speak": "มุมมอง",
+   "choices": [
+    "관점",
+    "지속 가능한",
+    "취약한",
+    "발전"
+   ],
+   "answer": "관점",
+   "explain": "「มุมมอง」는 '관점'라는 뜻이에요."
+  },
+  {
+   "id": "th-av05",
+   "level": "고급",
+   "type": "단어",
+   "q": "「ยั่งยืน」의 뜻은 무엇일까요?",
+   "speak": "ยั่งยืน",
+   "choices": [
+    "지속 가능한",
+    "결과",
+    "협상하다",
+    "지식"
+   ],
+   "answer": "지속 가능한",
+   "explain": "「ยั่งยืน」는 '지속 가능한'라는 뜻이에요."
+  },
+  {
+   "id": "th-av06",
+   "level": "고급",
+   "type": "단어",
+   "q": "「ผลที่ตามมา」의 뜻은 무엇일까요?",
+   "speak": "ผลที่ตามมา",
+   "choices": [
+    "결과",
+    "대략",
+    "구별하다",
+    "피할 수 없는"
+   ],
+   "answer": "결과",
+   "explain": "「ผลที่ตามมา」는 '결과'라는 뜻이에요."
+  },
+  {
+   "id": "th-av07",
+   "level": "고급",
+   "type": "단어",
+   "q": "「ประมาณ」의 뜻은 무엇일까요?",
+   "speak": "ประมาณ",
+   "choices": [
+    "대략",
+    "취약한",
+    "발전",
+    "관점"
+   ],
+   "answer": "대략",
+   "explain": "「ประมาณ」는 '대략'라는 뜻이에요."
+  },
+  {
+   "id": "th-av08",
+   "level": "고급",
+   "type": "단어",
+   "q": "「เปราะบาง」의 뜻은 무엇일까요?",
+   "speak": "เปราะบาง",
+   "choices": [
+    "취약한",
+    "협상하다",
+    "지식",
+    "지속 가능한"
+   ],
+   "answer": "취약한",
+   "explain": "「เปราะบาง」는 '취약한'라는 뜻이에요."
+  },
+  {
+   "id": "th-av09",
+   "level": "고급",
+   "type": "단어",
+   "q": "「เจรจา」의 뜻은 무엇일까요?",
+   "speak": "เจรจา",
+   "choices": [
+    "협상하다",
+    "구별하다",
+    "피할 수 없는",
+    "결과"
+   ],
+   "answer": "협상하다",
+   "explain": "「เจรจา」는 '협상하다'라는 뜻이에요."
+  },
+  {
+   "id": "th-av10",
+   "level": "고급",
+   "type": "단어",
+   "q": "「แยกแยะ」의 뜻은 무엇일까요?",
+   "speak": "แยกแยะ",
+   "choices": [
+    "구별하다",
+    "발전",
+    "관점",
+    "대략"
+   ],
+   "answer": "구별하다",
+   "explain": "「แยกแยะ」는 '구별하다'라는 뜻이에요."
+  },
+  {
+   "id": "th-as01",
+   "level": "고급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nแม้จะเหนื่อย เขาก็ ___ ทำงานต่อ",
+   "speak": "แม้จะเหนื่อย เขาก็ยังทำงานต่อ",
+   "choices": [
+    "ยัง",
+    "จะ",
+    "เคย",
+    "เพิ่ง"
+   ],
+   "answer": "ยัง",
+   "explain": "แม้ ~ ก็ยัง …은 '~에도 불구하고 여전히 …'예요."
+  },
+  {
+   "id": "th-as02",
+   "level": "고급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nถ้าฉันตั้งใจเรียนกว่านี้ ฉันคง ___ ไปแล้ว",
+   "speak": "ถ้าฉันตั้งใจเรียนกว่านี้ ฉันคงสอบผ่านไปแล้ว",
+   "choices": [
+    "สอบผ่าน",
+    "สอบ",
+    "เรียน",
+    "ผ่านสอบ"
+   ],
+   "answer": "สอบผ่าน",
+   "explain": "สอบผ่าน은 '시험에 합격하다'예요."
+  },
+  {
+   "id": "th-as03",
+   "level": "고급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nนี่คือหนังสือ ___ ฉันอ่านแล้ว",
+   "speak": "นี่คือหนังสือที่ฉันอ่านแล้ว",
+   "choices": [
+    "ที่",
+    "เพราะ",
+    "ดังนั้น",
+    "ถ้า"
+   ],
+   "answer": "ที่",
+   "explain": "앞 명사를 설명하는 절 앞에는 ที่를 써요."
+  },
+  {
+   "id": "th-as04",
+   "level": "고급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nเขาไม่เพียงฉลาด ___ ยังขยันด้วย",
+   "speak": "เขาไม่เพียงฉลาดแต่ยังขยันด้วย",
+   "choices": [
+    "แต่",
+    "เพราะ",
+    "หรือ",
+    "และก็"
+   ],
+   "answer": "แต่",
+   "explain": "ไม่เพียง ~ แต่ยัง …은 '~뿐만 아니라 …도'예요."
+  },
+  {
+   "id": "th-as05",
+   "level": "고급",
+   "type": "문장",
+   "q": "빈칸에 들어갈 말은?\nยิ่งฝึกมาก คุณก็ยิ่ง ___",
+   "speak": "ยิ่งฝึกมาก คุณก็ยิ่งเก่งขึ้น",
+   "choices": [
+    "เก่งขึ้น",
+    "เก่งมาก",
+    "เก่งที่สุด",
+    "เก่งเกินไป"
+   ],
+   "answer": "เก่งขึ้น",
+   "explain": "ยิ่ง ~ ยิ่ง …은 '~할수록 더 …'예요."
   }
  ]
 };
