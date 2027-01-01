@@ -64,6 +64,8 @@
   .ht-day{background:rgba(255,255,255,.13);border-radius:9px;padding:8px 0;font-size:13px}
   .ht-day.ht-on{background:#f7c948;color:#3b1d00;font-weight:900}
   .ht-day.ht-today{outline:2px solid #fff}
+  .ht-day{position:relative}
+  .ht-day.ht-on::after{content:'출석완료';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:#d32f2f;border:2px solid #d32f2f;border-radius:50%;transform:rotate(-18deg) scale(.92);background:rgba(255,255,255,.25);letter-spacing:-.5px;pointer-events:none}
   .ht-day.ht-empty{background:transparent}
   .ht-all{display:flex;justify-content:center;gap:4px;flex-wrap:wrap;margin-top:16px}
   .ht-mini{font-size:12px;font-weight:800;width:68px}
