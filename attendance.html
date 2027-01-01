@@ -291,7 +291,7 @@ function rankBadge(rank,size){
     for(var i=0;i<first;i++)cal+='<div class="ht-day ht-empty"></div>';
     for(var d=1;d<=lastDay;d++){
       var k=y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
-      cal+='<div class="ht-day'+(state.dates.indexOf(k)>=0?' ht-on':'')+(k===today?' ht-today':'')+'"'+(k===today?' onclick="htCheckToday()" style="cursor:pointer" title="눌러서 출석하기"':'')+'>'+d+'</div>';
+      cal+='<div class="ht-day'+(state.dates.indexOf(k)>=0?' ht-on':'')+(k===today?' ht-today':'')+'"'+(k===today?' onclick="htCheckToday()" style="cursor:pointer" title="눌러서 출석하기"':'')+'>'+d+(state.dates.indexOf(k)>=0?'<span style="display:block;font-size:10px;font-weight:900;color:#d32f2f;border:2px solid #d32f2f;border-radius:999px;transform:rotate(-14deg);margin:2px 1px 0;background:rgba(255,255,255,.55)">출석완료</span>':'')+'</div>';
     }
     var all=RANKS.map(function(x){return '<div class="ht-mini">'+rankBadge(x,52)+'<div>'+x.name+'</div><div class="ht-mini-pt">'+x.need.toLocaleString()+'점</div></div>';}).join('');
     var lockedNick='';
@@ -311,7 +311,7 @@ function rankBadge(rank,size){
       +((lockedNick||state.rankNick)?'':'<input id="htTopNick" type="text" maxlength="12" placeholder="닉네임을 먼저 입력해줘 (한글·영어·숫자 2~12자)" style="width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:0;margin:8px 0 2px;font-size:15px;text-align:center"/>')
       +'<button type="button" id="htCheckBtn" class="ht-btn"'+(done?' disabled':'')+'>'+(done?'오늘 출석 완료! 내일 또 와줘':'오늘 출석하기 +30점 (달력 오늘 날짜를 눌러도 돼)')+'</button>'
       +(msg?'<div class="ht-msg">'+msg+'</div>':'')
-      +'<div class="ht-cal-ttl">'+y+'년 '+(m+1)+'월 출석 달력</div><div class="ht-cal">'+cal+'</div>'
+      +'<div class="ht-cal-ttl">'+y+'년 '+(m+1)+'월 출석달력 (포인트 30점)</div><div class="ht-cal">'+cal+'</div>'
       +'<div class="ht-all">'+all+'</div><div style="text-align:center;font-size:11px;opacity:.75;margin-top:2px">© 2027 히나툰 · 계급 배지 그림의 무단 복제·저장·재배포를 금지합니다</div>'
       +'<div class="ht-note">🏆 <b>'+seasonLabel()+'</b> · 시즌은 1년에 2번 새로 시작해. 랭킹은 매일 밤 12시에 갱신돼!'
       +(state.points>=6000?'<br>👑 왕관 장식 <b>'+Math.floor((state.points-6000)/1000)+'개</b> (최고 계급 뒤 1,000점마다 1개)':'')
