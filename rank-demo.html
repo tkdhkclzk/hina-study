@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>히나툰 계급별 랭킹 데모</title>
+<style>/* 히나 자체 계급 배지: 해골·별·달·동관·은관·금관·3봉왕관으로 올라간다 (외부 게임 아이콘 복제 아님) */
+  .rankbadge{display:inline-block;vertical-align:middle;line-height:0}
+  .rankbadge svg{display:block;overflow:visible}
+  .rankbadge.big{animation:rankFloat 2.6s ease-in-out infinite;filter:drop-shadow(0 8px 14px rgba(0,0,0,.28))}
+  .rankbadge.top svg{animation:rankGlow 1.8s ease-in-out infinite}
+  /* 반짝임 차등: 동관은 약하게, 은관은 더, 금관은 강하게, 3봉왕관은 제일 강하게 */
+  .rankbadge.bronze svg{animation:rankGlowBronze 3s ease-in-out infinite}
+  .rankbadge.silver svg{animation:rankGlowSilver 1.7s ease-in-out infinite}
+  .rankbadge.gold svg{animation:rankGlowGold .95s ease-in-out infinite}
+  .rankbadge.topcrown svg{animation:rankGlowTop .8s ease-in-out infinite}
+  /* 별·달·동관은 반짝임 없이 차분하게 */
+  @keyframes rankGlowMoon{0%,100%{filter:drop-shadow(0 0 4px rgba(253,224,71,.55)) drop-shadow(0 0 8px rgba(99,102,241,.45))}50%{filter:drop-shadow(0 0 10px rgba(253,224,71,.9)) drop-shadow(0 0 16px rgba(99,102,241,.7))}}
+  .rankspark{transform-box:fill-box;transform-origin:center}
+  .bronzespark{animation:rankTwinkleBronze 3s ease-in-out infinite;filter:drop-shadow(0 0 2px rgba(232,161,92,.55))}
+  .silverspark{animation:rankTwinkleSilver 1.6s ease-in-out infinite;filter:drop-shadow(0 0 4px rgba(186,220,255,.95))}
+  .goldspark{animation:rankTwinkleGold .8s ease-in-out infinite;filter:drop-shadow(0 0 7px rgba(255,215,64,1))}
+  @keyframes rankGlowBronze{0%,100%{filter:drop-shadow(0 0 1px rgba(243,192,138,.25))}50%{filter:drop-shadow(0 0 7px rgba(232,161,92,.65))}}
+  @keyframes rankTwinkleBronze{0%,100%{opacity:.1;transform:scale(.6) rotate(0deg)}50%{opacity:.65;transform:scale(1) rotate(18deg)}}
+  @keyframes rankGlowSilver{0%,100%{filter:drop-shadow(0 0 6px rgba(203,225,255,.7))}50%{filter:drop-shadow(0 0 16px rgba(186,220,255,1)) drop-shadow(0 0 7px rgba(255,255,255,.9))}}
+  @keyframes rankGlowTop{0%,100%{filter:drop-shadow(0 0 14px rgba(255,209,102,1)) drop-shadow(0 0 8px rgba(255,107,157,.8))}50%{filter:drop-shadow(0 0 36px rgba(255,183,0,1)) drop-shadow(0 0 18px rgba(255,107,157,1))}}
+  @keyframes rankGlowGold{0%,100%{filter:drop-shadow(0 0 11px rgba(255,209,102,1))}50%{filter:drop-shadow(0 0 30px rgba(255,183,0,1)) drop-shadow(0 0 14px rgba(255,107,157,.95))}}
+  @keyframes rankTwinkleSilver{0%,100%{opacity:.3;transform:scale(.6) rotate(0deg)}50%{opacity:1;transform:scale(1.3) rotate(25deg)}}
+  @keyframes rankTwinkleGold{0%,100%{opacity:.35;transform:scale(.55) rotate(0deg)}50%{opacity:1;transform:scale(1.6) rotate(40deg)}}
+  .rankrays{transform-origin:60px 58px;animation:rankSpin 26s linear infinite}
+  @keyframes rankFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+  @keyframes rankGlow{0%,100%{filter:drop-shadow(0 0 4px rgba(255,209,102,.7))}50%{filter:drop-shadow(0 0 16px rgba(255,107,157,.95))}}
+  @keyframes rankSpin{to{transform:rotate(360deg)}}
+  /* 현재 배지 옆 누르기 버튼: 전체 계급은 평소 숨기고 눌렀을 때만 펼친다 */
+  .rankhead{display:flex;align-items:center;justify-content:center;gap:12px;margin:2px 0 4px}
+  .ranktoggle{display:inline-flex;align-items:center;gap:5px;border:2px solid rgba(255,209,102,.95);background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;border-radius:999px;padding:9px 13px;font-size:12.5px;font-weight:900;line-height:1.25;cursor:pointer;box-shadow:0 4px 14px rgba(124,58,237,.38);-webkit-tap-highlight-color:transparent}
+  .ranktoggle:active{transform:scale(.96)}
+  .ranktoggle-arrow{font-size:21px;line-height:1}
+  .rankladderwrap{display:none}
+  .rankladderwrap.open{display:block;animation:rankLadderIn .28s ease}
+  @keyframes rankLadderIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+  .rankladder{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin:9px 0 3px}
+  .rankladder figure{width:54px;margin:0;padding:4px 0 5px;border-radius:12px;text-align:center;font-size:10px;font-weight:800;line-height:1.3;opacity:.78}
+  .rankladder figure.cur{opacity:1;transform:scale(1.08);background:rgba(255,209,102,.22);outline:1.5px solid rgba(255,209,102,.85)}
+  .rankladder figcaption{margin-top:1px;white-space:nowrap}
+  .rankladder figcaption small{display:block;font-size:8.5px;font-weight:700;opacity:.75;margin:0}
+  /* 운영자 다이아몬드 왕관: 3봉왕관처럼 제일 강하게 반짝인다 */
+  .ht-operator{margin:8px 0;padding:3px 10px;font-size:14px;background:#14100a;border:1px solid #8a6d1f;border-radius:10px;color:#f5d76e;font-weight:800;text-align:center;animation:htOpGlow .8s ease-in-out infinite}
+  .ht-operator svg{display:inline-block;vertical-align:middle;overflow:visible;animation:rankGlowTop .8s ease-in-out infinite}
+  .ht-opspark{display:inline-block;color:#fff8c9;animation:rankTwinkleGold .8s ease-in-out infinite;filter:drop-shadow(0 0 7px rgba(255,215,64,1))}
+  @keyframes htOpGlow{0%,100%{box-shadow:0 0 14px rgba(255,209,102,.9),0 0 8px rgba(125,211,252,.8)}50%{box-shadow:0 0 34px rgba(255,183,0,1),0 0 20px rgba(125,211,252,1)}}
+  @media(prefers-reduced-motion:reduce){.rankbadge.big,.rankbadge.top svg,.rankbadge.star svg,.rankbadge.moon svg,.rankbadge.bronze svg,.rankbadge.silver svg,.rankbadge.gold svg,.rankspark,.rankrays,.rankladderwrap.open,.ht-operator,.ht-operator svg,.ht-opspark{animation:none}}
+  #hinatoonAttendance{width:100%;max-width:560px;overflow-x:hidden;margin:0 auto;background:linear-gradient(170deg,#2b1b4d,#4c1d95);border-radius:20px;padding:20px 16px;color:#fff;text-align:center;font-family:inherit;box-sizing:border-box}
+  #hinatoonAttendance *{box-sizing:border-box}
+  .ht-ttl{font-size:22px;font-weight:900}
+  .ht-sub{font-size:13px;opacity:.88;margin-top:3px}
+  .ht-badge{margin-top:6px}
+  .ht-pts{font-size:16px;font-weight:800}
+  .ht-bar{height:11px;background:rgba(255,255,255,.22);border-radius:99px;margin:12px 4px 5px;overflow:hidden}
+  .ht-bar i{display:block;height:100%;background:linear-gradient(90deg,#f7c948,#fb7185);border-radius:99px;transition:width .5s}
+  .ht-next{font-size:13px;opacity:.92}
+  .ht-btn{width:100%;margin:10px 0 2px;background:linear-gradient(180deg,#f7c948,#d97706);color:#3b1d00;font-weight:900;font-size:15px;border:0;border-radius:12px;padding:9px;cursor:pointer}
+  .ht-btn:disabled{background:rgba(255,255,255,.25);color:#fff;cursor:default}
+  .ht-msg{margin-top:10px;background:rgba(255,255,255,.16);border-radius:12px;padding:10px;font-weight:800;font-size:14px}
+  .ht-cal-ttl{font-weight:900;margin:12px 0 6px}
+  .ht-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+  .ht-day{background:rgba(255,255,255,.13);border-radius:8px;padding:8px 0;font-size:12px;position:relative;overflow:hidden}
+  .ht-day.ht-on{background:#fdf2f8;color:#3b1d00;font-weight:900}
+  .ht-stamp{position:absolute;inset:1px;margin:auto;width:30px;height:30px;border:2px solid rgba(236,72,153,.75);border-radius:50%;background:rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;font-size:19px;transform:rotate(-10deg)}
+  .ht-day.ht-today{outline:2px solid #fff}
+  .ht-day.ht-empty{background:transparent}
+  .ht-all{display:flex;justify-content:center;gap:4px;flex-wrap:wrap;margin-top:16px}
+  .ht-mini{font-size:11px;font-weight:800;width:58px}
+  .ht-mini-pt{font-size:11px;opacity:.85;font-weight:400}
+  .ht-note{font-size:12px;opacity:.88;line-height:1.6;margin-top:14px}
+  .ht-code{margin-top:12px;background:rgba(0,0,0,.22);border-radius:14px;padding:12px}
+  .ht-code input{width:100%;border:0;border-radius:10px;padding:11px;font-size:13px}
+  .ht-code-btns{display:flex;gap:8px;margin-top:8px}
+  .ht-code-btns button{flex:1;border:0;border-radius:10px;padding:11px;font-weight:900;font-size:14px;background:#fff;color:#2b1b4d;cursor:pointer}
+  /* PC 넓은 화면: 히나스터디·히나게임즈와 같은 860px로 크게 (모바일은 그대로) */
+  @media(min-width:900px){
+    body{padding:36px 24px 48px}
+    #hinatoonAttendance{max-width:860px;border-radius:28px;padding:36px 40px}
+    #hinatoonAttendance>a{font-size:19px!important;padding:17px 24px!important;border-radius:16px!important;margin-bottom:20px!important}
+    .ht-ttl{font-size:36px}
+    .ht-sub{font-size:16px;margin-top:6px}
+    .ht-badge{margin-top:14px}
+    .ht-badge svg{width:118px;height:118px}
+    .ht-pts{font-size:21px;margin-top:8px}
+    .ht-bar{height:15px;margin:16px 4px 7px}
+    .ht-next{font-size:16px}
+    #htTopNick{font-size:18px!important;padding:16px!important;border-radius:14px!important;margin-top:14px!important}
+    .ht-btn{font-size:20px;padding:16px;border-radius:16px;margin-top:16px}
+    .ht-msg{font-size:17px;padding:16px;border-radius:16px}
+    .ht-cal-ttl{font-size:20px;margin:22px 0 10px}
+    .ht-cal{gap:7px}
+    .ht-day{font-size:16px;padding:15px 0;border-radius:12px}
+    .ht-stamp{width:44px;height:44px;font-size:27px}
+    .ht-all{gap:10px;margin-top:24px}
+    .ht-mini{width:84px;font-size:14px}
+    .ht-mini svg{width:64px;height:64px}
+    .ht-mini-pt{font-size:13px}
+    .ht-all+div{font-size:13px!important;margin-top:6px!important}
+    .ht-note{font-size:15.5px;line-height:1.7;margin-top:20px}
+    .ht-note button{font-size:17px!important;padding:12px 20px!important;border-radius:14px!important;margin:6px!important}
+    .ht-operator{font-size:17px;padding:7px 14px;margin:12px 0;border-radius:14px}
+    #htRankList>div{font-size:20px!important;gap:14px!important;padding:11px 18px!important;margin:8px 0!important;border-radius:14px!important}
+    #htPrevSeason{font-size:17px!important}
+    #htRankingBox>div{font-size:16px!important}
+    #htRankingBox>.ht-operator{font-size:17px!important}
+    .ht-code{padding:20px;border-radius:18px;margin-top:18px}
+    .ht-code input{font-size:16px;padding:15px;border-radius:14px}
+    .ht-code-btns{gap:12px;margin-top:12px}
+    .ht-code-btns button{font-size:17px;padding:15px;border-radius:14px}
+  }
+</style>
+<style>
+body{margin:0;padding:18px 12px;background:#17102b;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.wrap{max-width:560px;margin:0 auto;background:linear-gradient(170deg,#2b1b4d,#4c1d95);border-radius:20px;padding:20px 16px;box-sizing:border-box}
+h1{font-size:20px;text-align:center;margin:0 0 4px}
+.sub{font-size:13px;opacity:.88;text-align:center;margin-bottom:14px;line-height:1.5}
+.row{display:flex;align-items:center;gap:10px;border-radius:12px;padding:8px 14px;margin:6px 0;font-size:16px;line-height:1.4;white-space:nowrap}
+.pos{flex:0 0 48px;text-align:right;font-weight:900}
+.ico{flex:0 0 40px;display:flex;align-items:center;justify-content:center;line-height:0}
+.rname{flex:0 0 auto}
+.nick{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.pts{flex:0 0 auto;margin-left:auto}
+.author{display:flex;align-items:center;justify-content:center;gap:8px;background:#14100a;border:1px solid #8a6d1f;border-radius:12px;padding:5px 10px;margin:6px 0;font-size:14px;color:#f5d76e;font-weight:800}
+.note{font-size:12.5px;opacity:.9;line-height:1.6;margin-top:14px;text-align:center}
+@media(min-width:700px){.row{gap:14px}}
+</style></head><body><div class="wrap">
+<h1>🏆 시즌 랭킹 TOP 10 · 데모</h1>
+<div class="sub">실제 출석체크 아이콘 그대로 · 해골 22→26으로 키웠어</div>
+<div id="list"></div>
+<div class="note">크기: 작가 34 · 3봉왕관 33 · 금관 32 · 은관 30 · 동관 29 · 달 28 · 별 27 · 해골 26<br/>해골만 키우면 별·달이랑 같아져서, 차등 유지하게 별·달·동관도 1씩 같이 키웠어.</div>
+</div>
+<script>
+const RANKS=[
+ {name:'해골',icon:'💀',need:0,c:['#f5f0e1','#b8ad94'],gem:'#e7dfc8',trim:'#57503f'},
+ {name:'별',icon:'⭐',need:200,c:['#fde68a','#d97706'],gem:'#fff7cc',trim:'#92400e'},
+ {name:'달',icon:'🌙',need:600,c:['#e0e7ff','#6366f1'],gem:'#fef9c3',trim:'#3730a3'},
+ {name:'동관',icon:'👑',need:1200,c:['#f3c08a','#a85b1e'],gem:'#fde68a',trim:'#6b3410'},
+ {name:'은관',icon:'👑',need:2200,c:['#f8fafc','#94a3b8'],gem:'#e0f2fe',trim:'#64748b'},
+ {name:'금관',icon:'👑',need:4000,c:['#fff3a6','#d99a16'],gem:'#ff6b9d',trim:'#92400e'},
+ {name:'3봉왕관',icon:'👑',need:6000,c:['#fff7cc','#e11d48'],gem:'#ff6b9d',trim:'#7c2d12'}
+];
+let rankBadgeSeq=0;
+function rankBadge(rank,size){
+  size=size||72;const i=({'해골':0,'별':6,'달':7,'동관':8,'은관':9,'금관':10,'3봉왕관':11}[rank.name]||0),id='hinaRank'+i+'_'+size+'_'+(++rankBadgeSeq);
+  const stops='<stop offset="0" stop-color="'+rank.c[0]+'"/><stop offset=".55" stop-color="'+rank.c[1]+'"/><stop offset="1" stop-color="'+rank.c[0]+'"/>';
+  let defs='';
+  if(i>=1){ // 해골 다음 전부 롤식 엠블럼 3D 질감: 금속·방패 그라데이션 + 보석·구슬 방사 그라데이션
+    const metalStops=i===8?'<stop offset="0" stop-color="#fff1e0"/><stop offset=".3" stop-color="#f3c08a"/><stop offset=".58" stop-color="#b45309"/><stop offset=".8" stop-color="#e8a15c"/><stop offset="1" stop-color="#6b3410"/>'
+      :i===9?'<stop offset="0" stop-color="#ffffff"/><stop offset=".28" stop-color="#e2e8f0"/><stop offset=".55" stop-color="#94a3b8"/><stop offset=".78" stop-color="#f1f5f9"/><stop offset="1" stop-color="#64748b"/>'
+      :i>=10?'<stop offset="0" stop-color="#fff7cc"/><stop offset=".28" stop-color="#fde047"/><stop offset=".55" stop-color="#d97706"/><stop offset=".78" stop-color="#facc15"/><stop offset="1" stop-color="#92400e"/>'
+      :i===6||i===7?'<stop offset="0" stop-color="#fffbeb"/><stop offset=".35" stop-color="#fde68a"/><stop offset=".72" stop-color="#f59e0b"/><stop offset="1" stop-color="#b45309"/>'
+      :'<stop offset="0" stop-color="#ffffff"/><stop offset=".3" stop-color="'+rank.c[0]+'"/><stop offset=".65" stop-color="'+rank.c[1]+'"/><stop offset="1" stop-color="'+rank.trim+'"/>';
+    defs='<linearGradient id="'+id+'metal" x1="0" y1="0" x2="1" y2="1">'+metalStops+'</linearGradient>'
+      +'<radialGradient id="'+id+'gem" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="'+(i>=10?'#fb7185':i===6?'#fda4af':i===8?'#fbbf24':'#7dd3fc')+'"/><stop offset="1" stop-color="'+(i>=10?'#881337':i===6?'#be123c':i===8?'#92400e':'#075985')+'"/></radialGradient>'
+      +'<radialGradient id="'+id+'gem2" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="'+(i>=10?'#c4b5fd':i===8?'#fde68a':'#e0f2fe')+'"/><stop offset="1" stop-color="'+(i>=10?'#5b21b6':i===8?'#b45309':'#0369a1')+'"/></radialGradient>'
+      +'<radialGradient id="'+id+'orb" cx=".32" cy=".28" r=".9"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="'+rank.c[0]+'"/><stop offset="1" stop-color="'+rank.c[1]+'"/></radialGradient>'
+      +'<linearGradient id="'+id+'shield" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+rank.c[1]+'"/><stop offset=".45" stop-color="#232946"/><stop offset="1" stop-color="#0b1026"/></linearGradient>';
+    if(i===7)defs+='<mask id="'+id+'mm"><circle cx="56" cy="60" r="43" fill="#fff"/><circle cx="79" cy="47" r="37" fill="#000"/></mask>';
+  }
+  let back='';
+  if(false){ // 엠블럼 없음: 해골부터 금관까지 그림만 크게 보인다
+    const wing='<path d="M36 40 C22 30 12 19 7 6 C20 10 32 19 40 30Z"/><path d="M33 56 C19 50 9 41 4 28 C17 30 29 38 37 47Z"/><path d="M33 72 C21 70 11 64 5 53 C17 53 28 59 35 66Z"/>';
+    back='<g fill="url(#'+id+'metal)" stroke="'+rank.trim+'" stroke-width="2.4" stroke-linejoin="round">'+wing+'<g transform="translate(120 0) scale(-1 1)">'+wing+'</g></g>'
+      +'<path d="M60 6 L94 18 V56 C94 84 80 102 60 114 C40 102 26 84 26 56 V18Z" fill="url(#'+id+'shield)" stroke="'+rank.trim+'" stroke-width="3.2" stroke-linejoin="round"/>'
+      +'<path d="M60 13 L87 23 V56 C87 79 76 94 60 104 C44 94 33 79 33 56 V23Z" fill="none" stroke="'+rank.gem+'" stroke-width="2" opacity=".55"/>'
+      +'<path d="M60 9 L66 17 L60 25 L54 17Z" fill="url(#'+id+'gem)" stroke="'+rank.trim+'" stroke-width="1.8" stroke-linejoin="round"/>';
+  }
+  let symbol='';
+  if(i===0){ // 해골: 처음 계급. 둥근 머리뼈 + 눈구멍 + 코 + 이빨 (자체 디자인)
+    symbol='<path d="M60 16 C38 16 26 32 26 52 C26 66 32 74 40 79 L40 94 C40 100 44 103 49 103 L71 103 C76 103 80 100 80 94 L80 79 C88 74 94 66 94 52 C94 32 82 16 60 16Z" fill="url(#'+id+')" stroke="'+rank.trim+'" stroke-width="3.2" stroke-linejoin="round"/>'
+      +'<ellipse cx="45" cy="55" rx="9" ry="11" fill="#2b2620"/><ellipse cx="75" cy="55" rx="9" ry="11" fill="#2b2620"/>'
+      +'<path d="M60 66 L54 78 L66 78Z" fill="#2b2620" stroke-linejoin="round"/>'
+      +'<path d="M47 88 V100 M56 89 V102 M65 89 V102 M74 88 V100" stroke="'+rank.trim+'" stroke-width="2.6" stroke-linecap="round"/>'
+      +'<path d="M36 34 C40 26 48 21 56 20" fill="none" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round" opacity=".65"/>'
+      +'<path d="M82 30 l5 7 M87 30 l-5 7" stroke="'+rank.trim+'" stroke-width="2.2" stroke-linecap="round" opacity=".55"/>';
+  }else if(i<=2){ // 망치: 비스듬한 자루 + 머리
+    symbol='<g transform="rotate(-28 60 60)"><rect x="55" y="38" width="10" height="52" rx="4" fill="#8a5a2b" stroke="'+rank.trim+'" stroke-width="2.4"/>'
+      +'<path d="M34 24 H82 L88 34 L82 46 H34 L28 34Z" fill="url(#'+id+')" stroke="'+rank.trim+'" stroke-width="3" stroke-linejoin="round"/>'
+      +'<path d="M38 28 H78" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity=".55"/></g>';
+  }else if(i<=5){ // 도끼: 자루 + 넓은 날
+    symbol='<g transform="rotate(-18 60 60)"><rect x="55" y="30" width="10" height="62" rx="4" fill="#8a5a2b" stroke="'+rank.trim+'" stroke-width="2.4"/>'
+      +'<path d="M58 26 C78 18 94 28 94 46 C94 64 78 72 58 66Z" fill="url(#'+id+')" stroke="'+rank.trim+'" stroke-width="3" stroke-linejoin="round"/>'
+      +'<path d="M86 30 C92 40 92 54 85 63" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity=".7"/></g>';
+  }else if(i===6){ // 별: 다섯 꼭지 면 분할 + 가운데 보석으로 입체감 낸 3D 별
+    const star='M60 14 L71.2 44.6 L103.7 45.8 L78.1 65.9 L87 97.2 L60 79 L33 97.2 L41.9 65.9 L16.3 45.8 L48.8 44.6Z';
+    symbol='<ellipse cx="60" cy="105" rx="32" ry="6" fill="rgba(146,64,14,.30)"/>'
+      +'<path d="'+star+'" transform="translate(0 5)" fill="'+rank.trim+'" opacity=".38" stroke-linejoin="round"/>'
+      +'<path d="'+star+'" fill="url(#'+id+'metal)" stroke="'+rank.trim+'" stroke-width="3.2" stroke-linejoin="round"/>'
+      +'<path d="M60 14 L60 62 L48.8 44.6Z" fill="#ffffff" opacity=".38"/>'
+      +'<path d="M60 14 L71.2 44.6 L60 62Z" fill="#000000" opacity=".10"/>'
+      +'<path d="M103.7 45.8 L71.2 44.6 L60 62Z" fill="#ffffff" opacity=".20"/>'
+      +'<path d="M103.7 45.8 L60 62 L78.1 65.9Z" fill="#000000" opacity=".15"/>'
+      +'<path d="M87 97.2 L78.1 65.9 L60 62Z" fill="#ffffff" opacity=".16"/>'
+      +'<path d="M87 97.2 L60 62 L60 79Z" fill="#000000" opacity=".18"/>'
+      +'<path d="M33 97.2 L60 79 L60 62Z" fill="#ffffff" opacity=".28"/>'
+      +'<path d="M33 97.2 L60 62 L41.9 65.9Z" fill="#000000" opacity=".07"/>'
+      +'<path d="M16.3 45.8 L41.9 65.9 L60 62Z" fill="#ffffff" opacity=".24"/>'
+      +'<path d="M16.3 45.8 L60 62 L48.8 44.6Z" fill="#000000" opacity=".06"/>'
+      +'<ellipse cx="49" cy="34" rx="11" ry="5" transform="rotate(-58 49 34)" fill="#ffffff" opacity=".55"/>'
+      +'<circle cx="60" cy="62" r="10.5" fill="url(#'+id+'gem)" stroke="'+rank.trim+'" stroke-width="2.2"/>'
+      +'<path d="M60 51.5 V72.5 M49.5 62 H70.5" stroke="#ffffff" stroke-width="1.2" opacity=".5"/>'
+      +'<circle cx="56.4" cy="57.8" r="2.6" fill="#ffffff" opacity=".95"/>';
+  }else if(i===7){ // 달: 또렷한 초승달 3D (마스크로 파낸 곡선 + 그림자·광택·분화구)
+    symbol='<ellipse cx="58" cy="106" rx="30" ry="6" fill="rgba(55,48,163,.28)"/>'
+      +'<g transform="translate(3.5 4)" opacity=".38"><circle cx="56" cy="60" r="43" fill="#4338ca" mask="url(#'+id+'mm)"/></g>'
+      +'<g mask="url(#'+id+'mm)"><circle cx="56" cy="60" r="43" fill="url(#'+id+'metal)"/>'
+      +'<ellipse cx="36" cy="36" rx="20" ry="9" transform="rotate(-38 36 36)" fill="#ffffff" opacity=".6"/>'
+      +'<circle cx="37" cy="52" r="6.5" fill="#b45309" opacity=".16"/><circle cx="29" cy="73" r="4.6" fill="#b45309" opacity=".15"/><circle cx="47" cy="85" r="5.4" fill="#b45309" opacity=".14"/>'
+      +'<path d="M14 78 C26 96 48 105 70 100 L70 112 L10 112Z" fill="#92400e" opacity=".18"/></g>'
+      +'<path d="M57 17 A43 43 0 1 0 94 81" fill="none" stroke="#fff7cc" stroke-width="3" stroke-linecap="round" opacity=".9"/>'
+      +'';
+  }else if(i===11){ // 3봉왕관: 금관 위 최고 계급. 높게 솟은 3봉 + 빨간 벨벳 + 큰 루비 + 빛살, 하단은 직선
+    const rays=Array.from({length:12},(_,k)=>'<path d="M60 8 L65 34 L55 34Z" transform="rotate('+(k*30)+' 60 58)"/>').join('');
+    symbol='<g class="rankrays" fill="#fde047" opacity=".28">'+rays+'</g>'
+      +'<ellipse cx="60" cy="108" rx="40" ry="6.5" fill="rgba(0,0,0,.32)"/>'
+      +'<path d="M16 94 L11 24 L42 54 L60 10 L78 54 L109 24 L104 94Z" fill="url(#'+id+'metal)" stroke="'+rank.trim+'" stroke-width="3.6" stroke-linejoin="round"/>'
+      +'<path d="M11 24 L42 54 L34 94 L16 94Z" fill="#ffffff" opacity=".30"/>'
+      +'<path d="M60 10 L42 54 L60 94Z" fill="#ffffff" opacity=".34"/>'
+      +'<path d="M60 10 L78 54 L60 94Z" fill="#000000" opacity=".13"/>'
+      +'<path d="M109 24 L104 94 L86 94 L78 54Z" fill="#000000" opacity=".15"/>'
+      +'<path d="M25 66 L38 56 L36 88 L23 88Z" fill="#b91c1c" stroke="#450a0a" stroke-width="2" stroke-linejoin="round"/>'
+      +'<path d="M95 66 L82 56 L84 88 L97 88Z" fill="#b91c1c" stroke="#450a0a" stroke-width="2" stroke-linejoin="round"/>'
+      +'<circle cx="11" cy="18" r="7.5" fill="url(#'+id+'orb)" stroke="'+rank.trim+'" stroke-width="2.6"/><circle cx="109" cy="18" r="7.5" fill="url(#'+id+'orb)" stroke="'+rank.trim+'" stroke-width="2.6"/>'
+      +'<circle cx="60" cy="8" r="8" fill="url(#'+id+'orb)" stroke="'+rank.trim+'" stroke-width="2.8"/>'
+      +'<path d="M60 2.5 L61.6 6.4 L65.5 6.4 L62.4 8.8 L63.5 12.5 L60 10.2 L56.5 12.5 L57.6 8.8 L54.5 6.4 L58.4 6.4Z" fill="#fff7cc"/>'
+      +'<path d="M60 34 L76 58 L60 84 L44 58Z" fill="url(#'+id+'gem)" stroke="'+rank.trim+'" stroke-width="2.6" stroke-linejoin="round"/>'
+      +'<path d="M44 58 H76 M60 34 V84" stroke="#ffffff" stroke-width="1.5" opacity=".6"/>'
+      +'<circle cx="55" cy="49" r="3.2" fill="#ffffff" opacity=".95"/>'
+      +'<rect x="14" y="88" width="92" height="15" fill="url(#'+id+'metal)" stroke="'+rank.trim+'" stroke-width="3.2"/>'
+      +'<rect x="14" y="88" width="92" height="6" fill="#ffffff" opacity=".28"/>'
+      +'<circle cx="34" cy="95.5" r="3.2" fill="url(#'+id+'gem2)" stroke="'+rank.trim+'" stroke-width="1.3"/><circle cx="60" cy="95.5" r="3.8" fill="url(#'+id+'gem)" stroke="'+rank.trim+'" stroke-width="1.3"/><circle cx="86" cy="95.5" r="3.2" fill="url(#'+id+'gem2)" stroke="'+rank.trim+'" stroke-width="1.3"/>';
+  }else{ // 동관·은관·금관: 통통한 3봉 왕관 (둥근 구슬 + 곡선 밴드)
+    const body='M20 82 C16 60 13 42 12 26 L40 52 C46 40 53 25 60 14 C67 25 74 40 80 52 L108 26 C107 42 104 60 100 82Z';
+    symbol='<ellipse cx="60" cy="107" rx="38" ry="6.5" fill="rgba(0,0,0,.30)"/>'
+      +'<path d="'+body+'" transform="translate(0 5.5)" fill="'+rank.trim+'" opacity=".40"/>'
+      +'<path d="'+body+'" fill="url(#'+id+'metal)" stroke="'+rank.trim+'" stroke-width="3.6" stroke-linejoin="round"/>'
+      +'<path d="M12 26 L40 52 L31 82 L20 82 C16 60 13 42 12 26Z" fill="#ffffff" opacity=".32"/>'
+      +'<path d="M60 14 C53 25 46 40 40 52 L60 82Z" fill="#ffffff" opacity=".36"/>'
+      +'<path d="M60 14 C67 25 74 40 80 52 L60 82Z" fill="#000000" opacity=".14"/>'
+      +'<path d="M108 26 L80 52 L89 82 L100 82 C104 60 107 42 108 26Z" fill="#000000" opacity=".12"/>'
+      +'<path d="M34 48 L40 82 L49 82 L42 42Z" fill="#ffffff" opacity=".40"/>'
+      +'<path d="M40 52 C44 64 44 73 42 82 M80 52 C76 64 76 73 78 82" fill="none" stroke="'+rank.trim+'" stroke-width="1.8" opacity=".38"/>'
+      +'<path d="M18 82 H102 L99 97 Q60 106 21 97Z" fill="url(#'+id+'metal)" stroke="'+rank.trim+'" stroke-width="3.2" stroke-linejoin="round"/>'
+      +'<path d="M18 82 H102 L101.4 88.5 Q60 97 18.6 88.5Z" fill="#ffffff" opacity=".32"/>'
+      +'<path d="M24 94 Q60 102 96 94" fill="none" stroke="'+rank.trim+'" stroke-width="1.6" opacity=".45"/>'
+      +'<circle cx="12" cy="21" r="7.5" fill="url(#'+id+'orb)" stroke="'+rank.trim+'" stroke-width="2.6"/><circle cx="60" cy="9.5" r="9" fill="url(#'+id+'orb)" stroke="'+rank.trim+'" stroke-width="2.8"/><circle cx="108" cy="21" r="7.5" fill="url(#'+id+'orb)" stroke="'+rank.trim+'" stroke-width="2.6"/>'
+      +'<circle cx="9.3" cy="18" r="2.2" fill="#ffffff" opacity=".95"/><circle cx="56.7" cy="6.2" r="2.7" fill="#ffffff" opacity=".95"/><circle cx="105.3" cy="18" r="2.2" fill="#ffffff" opacity=".95"/>'
+      +'<path d="M60 38 L74 59 L60 80 L46 59Z" fill="url(#'+id+'gem)" stroke="'+rank.trim+'" stroke-width="2.4" stroke-linejoin="round"/>'
+      +'<path d="M46 59 H74 M60 38 V80" stroke="#ffffff" stroke-width="1.4" opacity=".55"/>'
+      +'<circle cx="55.8" cy="51" r="2.7" fill="#ffffff" opacity=".95"/>'
+      +'<circle cx="33" cy="68" r="6.4" fill="url(#'+id+'gem2)" stroke="'+rank.trim+'" stroke-width="2"/><circle cx="87" cy="68" r="6.4" fill="url(#'+id+'gem2)" stroke="'+rank.trim+'" stroke-width="2"/>'
+      +'<circle cx="30.9" cy="65.4" r="1.9" fill="#ffffff" opacity=".95"/><circle cx="84.9" cy="65.4" r="1.9" fill="#ffffff" opacity=".95"/>'
+      +'<circle cx="36" cy="90" r="2.8" fill="url(#'+id+'gem2)" stroke="'+rank.trim+'" stroke-width="1.2"/><circle cx="60" cy="92.5" r="3.2" fill="url(#'+id+'gem)" stroke="'+rank.trim+'" stroke-width="1.2"/><circle cx="84" cy="90" r="2.8" fill="url(#'+id+'gem2)" stroke="'+rank.trim+'" stroke-width="1.2"/>';
+  }
+  let sparkles='';
+  if(i===11){ // 3봉왕관: 반짝이가 제일 많고 빠르게 빛난다
+    sparkles='<path class="rankspark goldspark" style="animation-delay:0s" d="M12 10 l3 8.6 8.6 3 -8.6 3 -3 8.6 -3-8.6 -8.6-3 8.6-3Z" fill="#fff8c9"/>'
+      +'<path class="rankspark goldspark" style="animation-delay:.16s" d="M108 12 l2.6 7.5 7.5 2.6 -7.5 2.6 -2.6 7.5 -2.6-7.5 -7.5-2.6 7.5-2.6Z" fill="#ffffff"/>'
+      +'<path class="rankspark goldspark" style="animation-delay:.32s" d="M100 92 l3 8.6 8.6 3 -8.6 3 -3 8.6 -3-8.6 -8.6-3 8.6-3Z" fill="#ffe66d"/>'
+      +'<path class="rankspark goldspark" style="animation-delay:.48s" d="M18 94 l2.4 7 7 2.4 -7 2.4 -2.4 7 -2.4-7 -7-2.4 7-2.4Z" fill="#ffffff"/>'
+      +'<path class="rankspark goldspark" style="animation-delay:.24s" d="M60 0 l2 5.8 5.8 2 -5.8 2 -2 5.8 -2-5.8 -5.8-2 5.8-2Z" fill="#fff3a6"/>'
+      +'<path class="rankspark goldspark" style="animation-delay:.4s" d="M34 30 l1.8 5.2 5.2 1.8 -5.2 1.8 -1.8 5.2 -1.8-5.2 -5.2-1.8 5.2-1.8Z" fill="#ffffff"/>'
+      +'<path class="rankspark goldspark" style="animation-delay:.56s" d="M86 30 l1.8 5.2 5.2 1.8 -5.2 1.8 -1.8 5.2 -1.8-5.2 -5.2-1.8 5.2-1.8Z" fill="#fff8c9"/>';
+  }else if(i===10){ // 금관: 반짝이 여러 개가 빠르게 번갈아 빛난다
+    sparkles='<path class="rankspark goldspark" style="animation-delay:0s" d="M16 14 l2.6 7.5 7.5 2.6 -7.5 2.6 -2.6 7.5 -2.6-7.5 -7.5-2.6 7.5-2.6Z" fill="#fff8c9"/>'
+      +'<path class="rankspark goldspark" style="animation-delay:.28s" d="M104 18 l2.2 6.4 6.4 2.2 -6.4 2.2 -2.2 6.4 -2.2-6.4 -6.4-2.2 6.4-2.2Z" fill="#ffffff"/>'
+      +'<path class="rankspark goldspark" style="animation-delay:.55s" d="M96 92 l2.6 7.5 7.5 2.6 -7.5 2.6 -2.6 7.5 -2.6-7.5 -7.5-2.6 7.5-2.6Z" fill="#ffe66d"/>'
+      +'<path class="rankspark goldspark" style="animation-delay:.82s" d="M22 94 l2 5.8 5.8 2 -5.8 2 -2 5.8 -2-5.8 -5.8-2 5.8-2Z" fill="#ffffff"/>'
+      +'<path class="rankspark goldspark" style="animation-delay:.42s" d="M60 2 l1.8 5.2 5.2 1.8 -5.2 1.8 -1.8 5.2 -1.8-5.2 -5.2-1.8 5.2-1.8Z" fill="#fff3a6"/>';
+  }else if(i===9){ // 은관: 반짝이 4개가 번갈아 또렷하게 빛난다
+    sparkles='<path class="rankspark silverspark" style="animation-delay:0s" d="M16 14 l2.4 7 7 2.4 -7 2.4 -2.4 7 -2.4-7 -7-2.4 7-2.4Z" fill="#f4faff"/>'
+      +'<path class="rankspark silverspark" style="animation-delay:.4s" d="M104 20 l2 6 6 2 -6 2 -2 6 -2-6 -6-2 6-2Z" fill="#ffffff"/>'
+      +'<path class="rankspark silverspark" style="animation-delay:.8s" d="M98 90 l2.4 7 7 2.4 -7 2.4 -2.4 7 -2.4-7 -7-2.4 7-2.4Z" fill="#eaf6ff"/>'
+      +'<path class="rankspark silverspark" style="animation-delay:1.2s" d="M22 92 l1.8 5.4 5.4 1.8 -5.4 1.8 -1.8 5.4 -1.8-5.4 -5.4-1.8 5.4-1.8Z" fill="#ffffff"/>';
+  }else if(i===8){ // 동관: 반짝이 2개가 느리고 약하게 빛난다
+    sparkles='<path class="rankspark bronzespark" style="animation-delay:0s" d="M18 16 l1.8 5.4 5.4 1.8 -5.4 1.8 -1.8 5.4 -1.8-5.4 -5.4-1.8 5.4-1.8Z" fill="#ffe9d2"/>'
+      +'<path class="rankspark bronzespark" style="animation-delay:1.7s" d="M102 88 l1.5 4.5 4.5 1.5 -4.5 1.5 -1.5 4.5 -1.5-4.5 -4.5-1.5 4.5-1.5Z" fill="#fff3e0"/>';
+  } // 해골·별·달은 반짝이 없음
+  return '<span class="rankbadge'+(size>=70?' big':'')+(i===6?' star':i===7?' moon':i===8?' bronze':i===9?' silver':i===10?' gold':i===11?' topcrown':'')+'" role="img" aria-label="'+rank.name+' 계급 배지"><svg width="'+size+'" height="'+size+'" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="1" y2="1">'+stops+'</linearGradient>'+defs+'</defs>'
+    +back
+    +(i===0?'<circle cx="60" cy="60" r="46" fill="rgba(15,15,40,.18)" stroke="'+rank.trim+'" stroke-width="2" stroke-dasharray="3 5" opacity=".55"/>':'')
+    +symbol+sparkles+'</svg></span>';
+}
+
+var AUTHOR_SVG='<svg width="34" height="34" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="htDiaBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#bdeaff"/><stop offset=".62" stop-color="#5cc8f5"/><stop offset=".85" stop-color="#dff6ff"/><stop offset="1" stop-color="#38a8dd"/></linearGradient><linearGradient id="htDiaBand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#8fdcff"/><stop offset="1" stop-color="#2b93c9"/></linearGradient><radialGradient id="htDiaOrb" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#c9f1ff"/><stop offset="1" stop-color="#38a8dd"/></radialGradient></defs><g class="rankrays" fill="#bae6fd" opacity=".3"><path d="M60 6 L65 34 L55 34Z" transform="rotate(0 60 58)"/><path d="M60 6 L65 34 L55 34Z" transform="rotate(30 60 58)"/><path d="M60 6 L65 34 L55 34Z" transform="rotate(60 60 58)"/><path d="M60 6 L65 34 L55 34Z" transform="rotate(90 60 58)"/><path d="M60 6 L65 34 L55 34Z" transform="rotate(120 60 58)"/><path d="M60 6 L65 34 L55 34Z" transform="rotate(150 60 58)"/><path d="M60 6 L65 34 L55 34Z" transform="rotate(180 60 58)"/><path d="M60 6 L65 34 L55 34Z" transform="rotate(210 60 58)"/><path d="M60 6 L65 34 L55 34Z" transform="rotate(240 60 58)"/><path d="M60 6 L65 34 L55 34Z" transform="rotate(270 60 58)"/><path d="M60 6 L65 34 L55 34Z" transform="rotate(300 60 58)"/><path d="M60 6 L65 34 L55 34Z" transform="rotate(330 60 58)"/></g><ellipse cx="60" cy="109" rx="40" ry="6.5" fill="rgba(0,0,0,.35)"/><path d="M16 94 L11 24 L42 54 L60 10 L78 54 L109 24 L104 94Z" fill="url(#htDiaBody)" stroke="#eaf9ff" stroke-width="3.6" stroke-linejoin="round"/><path d="M11 24 L42 54 L34 94 L16 94Z" fill="#ffffff" opacity=".45"/><path d="M60 10 L42 54 L60 94Z" fill="#ffffff" opacity=".5"/><path d="M60 10 L78 54 L60 94Z" fill="#0369a1" opacity=".22"/><path d="M109 24 L104 94 L86 94 L78 54Z" fill="#0369a1" opacity=".28"/><path d="M25 66 L38 56 L36 88 L23 88Z" fill="#7dd3fc" stroke="#eaf9ff" stroke-width="2" stroke-linejoin="round" opacity=".85"/><path d="M95 66 L82 56 L84 88 L97 88Z" fill="#38bdf8" stroke="#eaf9ff" stroke-width="2" stroke-linejoin="round" opacity=".85"/><polygon points="11,8 18,18 11,28 4,18" fill="url(#htDiaOrb)" stroke="#ffffff" stroke-width="2.2"/><polygon points="109,8 116,18 109,28 102,18" fill="url(#htDiaOrb)" stroke="#ffffff" stroke-width="2.2"/><polygon points="60,-2 69,9 60,20 51,9" fill="url(#htDiaOrb)" stroke="#ffffff" stroke-width="2.4"/><path d="M51 9 H69 M60 -2 V20" stroke="#ffffff" stroke-width="1.3" opacity=".8"/><path d="M60 34 L76 58 L60 84 L44 58Z" fill="url(#htDiaOrb)" stroke="#ffffff" stroke-width="2.6" stroke-linejoin="round"/><path d="M44 58 H76 M60 34 V84 M44 58 L60 44 L76 58" stroke="#ffffff" stroke-width="1.5" fill="none" opacity=".75"/><circle cx="55" cy="49" r="3.2" fill="#ffffff"/><rect x="14" y="88" width="92" height="15" fill="url(#htDiaBand)" stroke="#eaf9ff" stroke-width="3.2"/><rect x="14" y="88" width="92" height="6" fill="#ffffff" opacity=".45"/><polygon points="34,90 38,95.5 34,101 30,95.5" fill="#ffffff"/><polygon points="60,89 65,95.5 60,102 55,95.5" fill="#ffffff"/><polygon points="86,90 90,95.5 86,101 82,95.5" fill="#ffffff"/><path class="rankspark goldspark" style="animation-delay:0s" d="M12 10 l3 8.6 8.6 3 -8.6 3 -3 8.6 -3-8.6 -8.6-3 8.6-3Z" fill="#ffffff"/><path class="rankspark goldspark" style="animation-delay:.16s" d="M108 12 l2.6 7.5 7.5 2.6 -7.5 2.6 -2.6 7.5 -2.6-7.5 -7.5-2.6 7.5-2.6Z" fill="#e0f7ff"/><path class="rankspark goldspark" style="animation-delay:.32s" d="M100 92 l3 8.6 8.6 3 -8.6 3 -3 8.6 -3-8.6 -8.6-3 8.6-3Z" fill="#ffffff"/><path class="rankspark goldspark" style="animation-delay:.48s" d="M18 94 l2.4 7 7 2.4 -7 2.4 -2.4 7 -2.4-7 -7-2.4 7-2.4Z" fill="#e0f7ff"/><path class="rankspark goldspark" style="animation-delay:.24s" d="M34 30 l1.8 5.2 5.2 1.8 -5.2 1.8 -1.8 5.2 -1.8-5.2 -5.2-1.8 5.2-1.8Z" fill="#ffffff"/><path class="rankspark goldspark" style="animation-delay:.4s" d="M86 30 l1.8 5.2 5.2 1.8 -5.2 1.8 -1.8 5.2 -1.8-5.2 -5.2-1.8 5.2-1.8Z" fill="#ffffff"/></svg>';
+var SIZES={'3봉왕관':33,'금관':32,'은관':30,'동관':29,'달':28,'별':27,'해골':26};
+var demo=[
+ {rank:RANKS[6],nick:'왕관독자',points:6120},
+ {rank:RANKS[5],nick:'금관독자',points:4300},
+ {rank:RANKS[4],nick:'은관독자',points:2510},
+ {rank:RANKS[3],nick:'동관독자',points:1380},
+ {rank:RANKS[2],nick:'달독자',points:720},
+ {rank:RANKS[1],nick:'별독자',points:260},
+ {rank:RANKS[0],nick:'테스트',points:30}
+];
+var html='<div class="author"><span class="rankbadge topcrown">'+AUTHOR_SVG+'</span> 작가 · 히나툰</div>';
+html+=demo.map(function(x,i){
+ var st=i===0?'background:linear-gradient(135deg,#f7c948,#f59e0b);color:#3a2400;box-shadow:0 0 18px rgba(247,201,72,.65)':i===1?'background:rgba(226,232,240,.22)':i===2?'background:rgba(217,119,6,.25)':'background:rgba(255,255,255,.08)';
+ return '<div class="row" style="'+st+'"><span class="pos">'+(i+1)+'위</span><span class="ico">'+rankBadge(x.rank,SIZES[x.rank.name])+'</span><span class="rname">'+x.rank.name+'</span><b class="nick">'+x.nick+'</b><span class="pts">'+x.points.toLocaleString()+'점</span></div>';
+}).join('');
+document.getElementById('list').innerHTML=html;
+</script></body></html>
