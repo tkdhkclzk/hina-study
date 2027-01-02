@@ -2075,7 +2075,7 @@ checkSaveCodeLink();
 <script>
 // 숨은그림찾기: 재미모드 밑 버튼으로 전체 화면을 열고, 물건 5개를 찾으면 하루 1번 +30점 (닉네임 없으면 플레이만)
 (function(){
-  var SCENES=[{src:"hidden.jpg",items:[["🍉","수박조각",874,702],["🌀🎏","바람개비",388,562],["🌈🍡","무지개떡",204,644],["🏮","석등",652,278],["🪭","부채",851,516],["🪷","연꽃",657,958]]},{src:"hidden2.jpg",items:[["🌀🎏","바람개비",651,469],["🌈🍡","무지개떡",888,470],["🐢","거북이",630,702],["🪣","파란 물뿌리개",386,925],["🍉","수박조각",777,945],["🏺","작은 장독",325,697]]},{src:"hidden3.jpg",items:[["🐢","거북이",598,945],["🌀🎏","바람개비",306,412],["🍉","수박",155,902],["🌈🍡","무지개떡",227,860],["🦢","백로",826,774],["🐞","무당벌레",153,968],["🪷","연꽃",675,926]]},{src:"hidden4.jpg",items:[["🍉","수박",136,892],["🌀🎏","바람개비",222,199],["🐢","거북이",696,885],["🏮","석등",855,455],["🍊","감 간판",786,264],["👶","아기",539,825]]},{src:"hidden5.jpg",items:[["🐢","거북이",580,877],["🍉","수박",330,592],["🌀🎏","바람개비",216,281],["🐌","달팽이",267,705],["🦋","나비",192,743],["🧹","빗자루",724,510],["🏺","작은 장독",419,603]]}]; // 그림 5장 확정, 좌표는 0~1000 기준, 작은 물건만 찾기
+  var SCENES=[{src:"hidden.jpg",items:[["🍉","수박조각",874,702],["🌀🎏","바람개비",388,562],["🐱","고양이",197,948],["🏮","석등",652,278],["🪭","부채",851,516],["🪣","나무 물통",254,911]]},{src:"hidden2.jpg",items:[["🎣","낚시하는 소년",398,464],["🚲","자전거",910,641],["🐢","거북이",630,702],["🪣","파란 물뿌리개",386,925],["🍉","수박조각",777,945],["🏺","작은 장독",325,697]]},{src:"hidden3.jpg",items:[["🐢","거북이",598,945],["🌀🎏","바람개비",306,412],["🍉","수박",155,902],["🐱","자는 고양이",285,891],["🦢","백로",826,774],["🐞","무당벌레",188,971],["🪷","흰 연꽃",675,926]]},{src:"hidden4.jpg",items:[["🍉","수박",136,892],["🌀🎏","바람개비",222,199],["🐢","거북이",696,885],["🏮","석등",855,455],["🪁","연",691,57],["👶","아기",539,825]]},{src:"hidden5.jpg",items:[["🐢","거북이",580,877],["🍉","수박",330,592],["📖","책 읽는 소녀",74,464],["🐌","달팽이",267,705],["🦋","나비",192,743],["🧹","빗자루",724,510],["🏺","작은 장독",419,603]]}]; // 그림 5장 확정, 좌표는 0~1000 기준, 작은 물건만 찾기
   var sceneIdx=Math.floor(Math.random()*SCENES.length);
   var targets=[],found=new Set(),lastCombo='',downX=0,downY=0,bodyOverflow='',lastOpener=null,nextTimer=null;
   var box=document.getElementById('hiddenGameBox'),viewport=document.getElementById('hiddenGameViewport'),
@@ -2101,12 +2101,12 @@ checkSaveCodeLink();
     setTimeout(function(){mag.remove();rip.remove();},650);
   }
   function renderTargets(){
-    var src=SCENES[sceneIdx].src,ratio=SCENES[sceneIdx].ratio||1.333,cropH=14*ratio;
+    var src=SCENES[sceneIdx].src,ratio=SCENES[sceneIdx].ratio||1.333,cropH=8*ratio;
     text.innerHTML='찾아 보세요:<br>'+targets.map(function(o){
       var isFound=found.has(o[1]);
-      var px=Math.max(0,Math.min(100,(o[2]/10-7)/86*100));
+      var px=Math.max(0,Math.min(100,(o[2]/10-4)/92*100));
       var py=Math.max(0,Math.min(100,(o[3]/10-cropH/2)/(100-cropH)*100));
-      return '<span class="hidden-target'+(isFound?' found':'')+'" aria-label="'+o[1]+(isFound?' 찾음':'')+'"><span class="hidden-target-thumb" style="background-image:url('+src+');background-size:714.29% '+(10000/cropH).toFixed(2)+'%;background-position:'+px.toFixed(2)+'% '+py.toFixed(2)+'%"><span class="hidden-target-check">✓</span></span><span class="hidden-target-name">'+o[1]+'</span>'+(isFound?'<span aria-hidden="true">✓</span>':'')+'</span>';
+      return '<span class="hidden-target'+(isFound?' found':'')+'" aria-label="'+o[1]+(isFound?' 찾음':'')+'"><span class="hidden-target-thumb" style="background-image:url('+src+');background-size:1250% '+(10000/cropH).toFixed(2)+'%;background-position:'+px.toFixed(2)+'% '+py.toFixed(2)+'%"><span class="hidden-target-check">✓</span></span><span class="hidden-target-name">'+o[1]+'</span>'+(isFound?'<span aria-hidden="true">✓</span>':'')+'</span>';
     }).join('')+'<br>다 찾으면 <b>+30점</b> (하루 1번)';
   }
   function start(){
