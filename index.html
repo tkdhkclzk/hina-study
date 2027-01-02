@@ -931,7 +931,7 @@ function rankingHTML(list){
     'display:flex;align-items:center;background:linear-gradient(135deg,#f0b27a,#cd7f32,#f5c99b);color:#3a1f08;border-radius:12px;gap:10px;padding:8px 14px;margin:6px 0;font-size:20px;white-space:nowrap;text-align:left;font-weight:900;box-shadow:0 0 10px rgba(205,127,50,.6)'
   ];
   return list.map((x,i)=>{
-    const ri=rankInfo(x.points);const line='<span style="flex:0 0 52px;text-align:right">'+((i+1)+'위')+'</span><span style="flex:0 0 44px;display:flex;align-items:center;justify-content:center;line-height:0">'+rankBadge(ri.cur,({'3봉왕관':33,'금관':32,'은관':30,'동관':29,'달':28,'별':27,'해골':26}[ri.cur.name]||26))+'</span><span style="flex:0 0 auto">'+ri.cur.name+'</span><b style="flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;text-align:left">'+x.nick.replace(/[<>&"]/g,'')+'</b><span style="flex:0 0 auto;margin-left:auto">'+x.points.toLocaleString()+'점</span>';
+    const ri=rankInfo(x.points);const line='<span style="flex:0 0 52px;text-align:right">'+((i+1)+'위')+'</span><span style="flex:0 0 44px;display:flex;align-items:center;justify-content:center;line-height:0">'+rankBadge(ri.cur,({'3봉왕관':33,'금관':32,'은관':30,'동관':29,'달':28,'별':27,'해골':38}[ri.cur.name]||38))+'</span><span style="flex:0 0 auto">'+ri.cur.name+'</span><b style="flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;text-align:left">'+x.nick.replace(/[<>&"]/g,'')+'</b><span style="flex:0 0 auto;margin-left:auto">'+x.points.toLocaleString()+'점</span>';
     return '<span style="'+(i<3?topStyles[i]:'display:flex;align-items:center;gap:10px;padding:8px 14px;margin:6px 0;border-radius:12px;white-space:nowrap;text-align:left')+'">'+line+'</span>';
   }).join('');
 }
@@ -1021,7 +1021,7 @@ function commentDateText(ts){
   return (d.getMonth()+1)+'월 '+d.getDate()+'일 '+p(d.getHours())+':'+p(d.getMinutes());
 }
 let openReplyId=null;
-function commentBadgeSize(points){return ({'3봉왕관':33,'금관':32,'은관':30,'동관':29,'달':28,'별':27,'해골':26}[rankInfo(points||0).cur.name]||26);}
+function commentBadgeSize(points){return ({'3봉왕관':33,'금관':32,'은관':30,'동관':29,'달':28,'별':27,'해골':38}[rankInfo(points||0).cur.name]||38);}
 function renderCommentItem(c,isReply){
     const item=document.createElement('div');
     item.className='comment-item'+(isReply?' comment-reply':'');
