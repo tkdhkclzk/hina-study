@@ -506,6 +506,16 @@ function rankBadge(rank,size){
   function htClaimPending(){var p=state.pendingPoints||0;if(p>0){state.points=(state.points||0)+p;state.pendingPoints=0;}return p;}
   function htRankTabsHTML(mode){var tabs=[['today','🔥 오늘'],['week','📅 이번 주 리그'],['season','🏆 시즌']];return '<div style="display:flex;gap:6px;justify-content:center;margin:10px 0 4px;flex-wrap:wrap">'+tabs.map(function(x){return '<button type="button" onclick="window.htSetRankTab(\''+x[0]+'\')" aria-pressed="'+(mode===x[0])+'" style="border:2px solid '+(mode===x[0]?'#f59e0b':'rgba(255,255,255,.4)')+';background:'+(mode===x[0]?'linear-gradient(90deg,#f59e0b,#db2777)':'rgba(255,255,255,.12)')+';color:#fff;border-radius:999px;padding:8px 16px;font-weight:900;font-size:14px;cursor:pointer">'+x[1]+'</button>';}).join('')+'</div><div style="font-size:12.5px;opacity:.9;text-align:center">'+(mode==='today'?'오늘 얻은 점수만 실시간으로 보여!':mode==='week'?'이번 주(월~일) 얻은 점수 리그야. 매주 새로 시작해!':'시즌 전체 점수야. 밤 12시에 갱신돼.')+'</div>';}
   async function htShareCard(o){
+    var htShareStart=Date.now(),htShareHiddenAt=0,htShareHiddenMs=0,htShareBlurred=false;
+    function htShareVis(){if(document.hidden){htShareHiddenAt=Date.now();}else if(htShareHiddenAt){htShareHiddenMs+=Date.now()-htShareHiddenAt;htShareHiddenAt=0;}}
+    function htShareBlur(){htShareBlurred=true;}
+    document.addEventListener('visibilitychange',htShareVis);window.addEventListener('blur',htShareBlur);window.addEventListener('pagehide',htShareBlur);
+    function htShareDone(ok){
+      document.removeEventListener('visibilitychange',htShareVis);window.removeEventListener('blur',htShareBlur);window.removeEventListener('pagehide',htShareBlur);
+      if(htShareHiddenAt)htShareHiddenMs+=Date.now()-htShareHiddenAt;
+      var elapsed=Date.now()-htShareStart;
+      return !!(ok&&elapsed>=1500&&htShareHiddenMs>=1200);
+    }
     try{
       var c=document.createElement('canvas');c.width=900;c.height=540;var x=c.getContext('2d');
       var g=x.createLinearGradient(0,0,900,540);g.addColorStop(0,'#2b1b4d');g.addColorStop(.55,'#7c3aed');g.addColorStop(1,'#db2777');x.fillStyle=g;x.fillRect(0,0,900,540);
@@ -517,10 +527,10 @@ function rankBadge(rank,size){
       x.font='800 34px sans-serif';x.fillText(o.rankText,450,435);
       x.fillStyle='#ffe9a8';x.font='900 30px sans-serif';x.fillText('너도 출석하고 계급 올려봐! 👑',450,495);
       var blob=await new Promise(function(r){c.toBlob(r,'image/png');});
-      if(blob&&navigator.canShare){var file=new File([blob],'hinatoon-result.png',{type:'image/png'});if(navigator.canShare({files:[file]})){await navigator.share({title:'히나툰',text:o.text,url:o.url,files:[file]});return true;}}
-    }catch(e){if(e&&e.name==='AbortError')return false;}
-    if(navigator.share){try{await navigator.share({title:'히나툰',text:o.text,url:o.url});return true;}catch(e){if(e&&e.name==='AbortError')return false;}}
-    return false;
+      if(blob&&navigator.canShare){var file=new File([blob],'hinatoon-result.png',{type:'image/png'});if(navigator.canShare({files:[file]})){await navigator.share({title:'히나툰',text:o.text,url:o.url,files:[file]});return htShareDone(true);}}
+    }catch(e){if(e&&e.name==='AbortError')return htShareDone(false);}
+    if(navigator.share){try{await navigator.share({title:'히나툰',text:o.text,url:o.url});return htShareDone(true);}catch(e){if(e&&e.name==='AbortError')return htShareDone(false);}}
+    return htShareDone(false);
   }
 
   (function(){var sk=seasonKey();
@@ -758,7 +768,7 @@ function rankBadge(rank,size){
         if(box){box.innerHTML='공유창이 안 열리면 아래 링크를 복사해서 친구에게 보내줘 💌<br/>복사만으로는 포인트가 안 올라가. 폰에서 공유를 완료해야 +20점이야!<br/><input type="text" readonly value="'+url+'" onclick="this.select()" style="width:100%;padding:10px;border-radius:10px;border:0;margin-top:6px;font-size:14px"/>';}
       }
       htShareCard({title:'히나툰 출석체크',scoreText:state.points.toLocaleString()+'점',grid:'💗👑💗',rankText:rankOf(state.points).cur.name+' 계급 · 오늘 +'+pg0.today+'점',url:url,text:'💗 히나툰 출석체크 결과카드\n'+rankOf(state.points).cur.name+' 계급 · '+state.points.toLocaleString()+'점 · 🔥 오늘 +'+pg0.today+'점 · 이번 주 +'+pg0.week+'점 · 연속 '+state.streak+'일\n너도 출석하고 계급 올려봐! '+url})
-        .then(function(ok){if(ok)grant();else showCopy();});
+        .then(function(ok){if(ok)grant();else if(box)box.textContent='공유가 완료되지 않았어. 친구에게 실제로 공유를 완료하면 +20점을 받아!';});
       if(false){
         navigator.share({title:'히나툰',text:'로맨스 웹툰 히나툰, 출석하고 왕관 계급 올려봐! 👑',url:url})
           .then(grant)
