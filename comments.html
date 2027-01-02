@@ -35,6 +35,23 @@ html,body{margin:0;padding:0;background:#fff;color:#222;font-family:-apple-syste
 .htc-cancel{background:#fff;color:#7c3aed;border:1px solid #d8c9ff;border-radius:12px;padding:10px 16px;font-weight:900;font-size:14px;cursor:pointer}
 .htc-gate-inline{margin:8px 0 4px 38px;background:#faf7ff;border:1px solid #e9e2ff;border-radius:14px;padding:14px;text-align:center;font-size:14px;line-height:1.6}
 .htc-gate-inline a{display:inline-block;margin-top:8px;background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;text-decoration:none;border-radius:12px;padding:10px 18px;font-weight:900}
+
+.crown-like-btn{border:0;border-radius:999px;padding:6px 11px;font-weight:900;font-size:13px;cursor:pointer;display:inline-flex;gap:6px;align-items:center;background:#f5f3ff;color:#4c1d95;-webkit-tap-highlight-color:transparent}
+.crown-like-btn:active{transform:scale(.96)}
+.crown-like-btn .crown{position:relative;display:inline-flex;line-height:0}
+.crown-like-btn svg{width:26px;height:22px;overflow:visible}
+.crown-like-btn.tier50{background:linear-gradient(135deg,#f8fafc,#e2e8f0);color:#475569}
+.crown-like-btn.tier100{background:linear-gradient(135deg,#fef3c7,#fde68a);color:#92400e}
+.crown-like-btn.tier1000{background:linear-gradient(135deg,#eff6ff,#bfdbfe);color:#1e3a8a;box-shadow:0 0 16px rgba(96,165,250,.75)}
+.crown-like-btn.liked{outline:2px solid currentColor;outline-offset:1px}
+.crown-like-btn .spark{position:absolute;pointer-events:none;animation:crownLikeTw .8s ease-in-out infinite alternate;line-height:1}
+.crown-like-btn .s1{right:-3px;top:-6px;font-size:12px}
+.crown-like-btn .s2{left:-4px;top:1px;font-size:10px;animation-delay:.2s}
+.crown-like-btn .s3{right:7px;top:-10px;font-size:11px;animation-delay:.4s}
+.crown-like-btn .s4{left:7px;top:-9px;font-size:12px;animation-delay:.1s}
+.crown-like-btn .s5{right:-5px;top:5px;font-size:10px;animation-delay:.3s}
+@keyframes crownLikeTw{from{opacity:.25;transform:scale(.8)}to{opacity:1;transform:scale(1.3)}}
+.comment-like-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
 </style>
 <style>/* 히나 자체 계급 배지: 해골·별·달·동관·은관·금관·3봉왕관으로 올라간다 (외부 게임 아이콘 복제 아님) */
   .rankbadge{display:inline-block;vertical-align:middle;line-height:0}
@@ -480,7 +497,7 @@ function fetchAllDocs(){var docs=[];function page(token){var u=RANK_API+'/rankin
     if(d.nextPageToken&&docs.length<5000)return page(d.nextPageToken);return docs;});}
   return page('');}
 function field(d,k){var f=(d.fields||{})[k]||{};return f.stringValue!==undefined?f.stringValue:(f.integerValue!==undefined?Number(f.integerValue):'');}
-var pointsByNick={},myPoints=null,me=myNick(),isRegistered=false,openReplyId=null;
+var pointsByNick={},myPoints=null,me=myNick(),isRegistered=false,openReplyId=null,likesByComment={},myLikes={},likeBusy={};
 function badgeHtml(nick,points){
   if(normNick(nick)==='히나툰')return '<span class="rankbadge topcrown" role="img" aria-label="작가 다이아몬드 왕관">'+AUTHOR_SVG+'</span>';
   var r=rankOf(points||0);
@@ -493,6 +510,33 @@ function fmtDate(ts){var d=new Date(ts);if(isNaN(d))return '';
 function sendHeight(){try{parent.postMessage({type:'hinatoon-comments-height',height:document.documentElement.scrollHeight},'*');}catch(e){}}
 
 function canWrite(){return !!me&&isRegistered;}
+
+var crownLikeSeq=0;
+function crownLikeTier(n){return n>=1000?1000:n>=100?100:n>=50?50:0;}
+function crownLikeSvg(n){
+  const t=crownLikeTier(n),id='crownLike'+(++crownLikeSeq);
+  const c=t===1000?['#bfdbfe','#3b82f6','#1d4ed8','#eff6ff','#60a5fa']:t===100?['#fde68a','#f59e0b','#92400e','#ef4444','#b45309']:t===50?['#f8fafc','#94a3b8','#64748b','#e5e7eb','#64748b']:['#c4b5fd','#7c3aed','#4c1d95','#a78bfa','#7c3aed'];
+  const sparkColor=t===1000?'#1d4ed8':t===100?'#92400e':'#64748b';
+  const sparks=t===1000?'<span class="spark s1" style="color:'+sparkColor+'">✦</span><span class="spark s2" style="color:'+sparkColor+'">✦</span><span class="spark s3" style="color:'+sparkColor+'">✦</span><span class="spark s4" style="color:'+sparkColor+'">✦</span><span class="spark s5" style="color:'+sparkColor+'">✦</span>':t===100?'<span class="spark s1" style="color:'+sparkColor+'">✦</span><span class="spark s2" style="color:'+sparkColor+'">✦</span><span class="spark s3" style="color:'+sparkColor+'">✦</span>':t===50?'<span class="spark s1" style="color:'+sparkColor+'">✦</span>':'';
+  return '<span class="crown">'+sparks+'<svg viewBox="0 0 64 48" aria-hidden="true"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+c[0]+'"/><stop offset="1" stop-color="'+c[1]+'"/></linearGradient></defs><path d="M8 38 L5 15 Q6 10 11 13 L22 22 L30 8 Q32 5 34 8 L42 22 L53 13 Q58 10 59 15 L56 38 Z" fill="url(#'+id+')" stroke="'+c[2]+'" stroke-width="3" stroke-linejoin="round"/><rect x="8" y="38" width="48" height="7" rx="3.5" fill="'+c[2]+'"/><circle cx="32" cy="29" r="5" fill="'+c[3]+'"/><circle cx="18" cy="32" r="3.5" fill="'+c[4]+'"/><circle cx="46" cy="32" r="3.5" fill="'+c[4]+'"/></svg></span>';
+}
+function crownLikeClass(n,liked){const t=crownLikeTier(n);return 'crown-like-btn'+(t?' tier'+t:'')+(liked?' liked':'');}
+
+function likeButtonHtml(c){
+  var n=likesByComment[c.id]||0,liked=!!myLikes[c.id];
+  return '<button type="button" class="'+crownLikeClass(n,liked)+'" data-like="'+esc(c.id)+'" aria-pressed="'+liked+'" aria-label="왕관 좋아요 '+n+'개">'+crownLikeSvg(n)+'<span>왕관 '+n+'</span></button>';
+}
+function toggleLike(commentId){
+  if(likeBusy[commentId])return;
+  if(!canWrite()){alert('닉네임을 등록해야 왕관 좋아요를 누를 수 있어요!');return;}
+  var next=!myLikes[commentId];likeBusy[commentId]=true;
+  var id='hinatoon_comment_like_'+commentId+'_'+normNick(me);
+  var fields={nick:{stringValue:me},points:{integerValue:next?'1':'0'},app:{stringValue:'hinatoon-comment-like'},season:{stringValue:seasonKey()},ep:{stringValue:EP},commentId:{stringValue:commentId},ts:{integerValue:String(Date.now())}};
+  fetch(RANK_API+'/rankings/'+encodeURIComponent(id)+'?key='+RANK_KEY,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:fields})})
+    .then(function(r){if(!r.ok)throw 0;likeBusy[commentId]=false;load();})
+    .catch(function(){likeBusy[commentId]=false;alert('좋아요 처리에 실패했어. 잠시 뒤 다시 눌러줘.');});
+}
+
 function hasBadWord(text){
   var bad=['씨발','시발','ㅅㅂ','병신','ㅂㅅ','개새끼','새끼','좆','지랄','미친놈','미친년','죽어라','꺼져','fuck','shit','bitch'];
   var low=text.toLowerCase().replace(/\s/g,'');
@@ -572,12 +616,16 @@ function submitReply(parentId){
 }
 function load(){
   fetchAllDocs().then(function(docs){
-    pointsByNick={};var comments=[];
+    pointsByNick={};likesByComment={};myLikes={};var comments=[];
     docs.forEach(function(d){
       var app=field(d,'app');
       if((app==='hinatoon'||app==='hinatoon-pending')&&field(d,'season')===seasonKey()){
         var k=normNick(field(d,'nick'));var p=Number(field(d,'points')||0);
         if(k&&(!(k in pointsByNick)||p>pointsByNick[k]))pointsByNick[k]=p;
+      }
+      if(app==='hinatoon-comment-like'&&String(field(d,'ep'))===EP&&Number(field(d,'points')||0)>0){
+        var cid=String(field(d,'commentId')||'');
+        if(cid){likesByComment[cid]=(likesByComment[cid]||0)+1;if(me&&normNick(field(d,'nick'))===normNick(me))myLikes[cid]=true;}
       }
       if(app==='hinatoon-comment'&&String(field(d,'ep'))===EP){
         comments.push({id:String(d.name||'').split('/').pop(),parentId:String(field(d,'parentId')||''),nick:field(d,'nick'),text:field(d,'text'),ts:Number(field(d,'ts')||0),points:Number(field(d,'points')||0),country:field(d,'country')||'KR'});
@@ -595,7 +643,9 @@ function load(){
         +'<div class="htc-head"><span class="htc-nick">'+esc(c.nick)+'</span><span class="htc-rank">'+esc(rankLabel(c.nick,cur))+'</span>'
         +'<span class="htc-date">'+fmtDate(c.ts)+'</span>'+(['히나툰','히나스터디','히나게임즈'].indexOf(String(c.nick||'').replace(/\s+/g,'').toLowerCase())>=0?'':window.HinaGlobal.flagSpan(c.country,true))+'</div>'
         +'<div class="htc-text">'+esc(c.text)+'</div>';
+      html+='<div class="comment-like-actions">'+likeButtonHtml(c);
       if(!isReply)html+='<button type="button" class="htc-reply-btn" data-reply="'+esc(c.id)+'">답글 달기</button>';
+      html+='</div>';
       html+='</div></div>';
       if(!isReply&&openReplyId===c.id)html+=replyFormHtml(c.id);
       return html;
@@ -611,6 +661,8 @@ function load(){
         (repliesByParent[c.id]||[]).forEach(function(r){html+=itemHtml(r,true);});
         return html;
       }).join('');
+      var likeBtns=list.querySelectorAll('[data-like]');
+      for(var li=0;li<likeBtns.length;li++){likeBtns[li].onclick=(function(id){return function(){toggleLike(id);};})(likeBtns[li].getAttribute('data-like'));}
       var btns=list.querySelectorAll('[data-reply]');
       for(var bi=0;bi<btns.length;bi++){btns[bi].onclick=(function(id){return function(){openReplyId=(openReplyId===id?null:id);load();};})(btns[bi].getAttribute('data-reply'));}
       if(openReplyId)bindReplyForm(openReplyId);
