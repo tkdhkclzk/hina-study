@@ -546,7 +546,7 @@ function hasBadWord(text){
   for(var i=0;i<bad.length;i++){if(low.indexOf(bad[i])>=0)return true;}
   return false;
 }
-function hasHinaWord(text){var low=String(text||'').toLowerCase().replace(/[^가-힣a-z0-9]/g,'');return low.indexOf('히나')>=0||low.indexOf('hina')>=0;}
+function hasHinaWord(text){var low=String(text||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').normalize('NFC').replace(/[^\p{L}\p{M}\p{N}]/gu,'');return ['히나','hina','ヒナ','ひな','希娜','希纳','ฮินะ','ฮีน่า','хина','хіна','هينا','هینا','ہینا','हीना','हिना','হিনা','ஹினா','హినా','ഹിന','הינה','χίνα','χινα','ჰინა','հինա','ហ៊ីណា','ຮິນາ','ဟီနာ','හිනා','ሂና','hína','hìna','hïna','hīna','hįna'].some(function(w){return low.indexOf(w)>=0;});}
 function isOperatorNick(nick){return ['히나툰','히나스터디','히나게임즈'].indexOf(normNick(nick))>=0;}
 function gateHtml(){
   return '<div class="htc-gate-inline">답글은 <b>닉네임을 등록한 독자</b>만 쓸 수 있어요.<br/><a href="https://tkdhkclzk.github.io/hina-study/attendance.html" target="_top">닉네임 등록하러 가기</a></div>';
