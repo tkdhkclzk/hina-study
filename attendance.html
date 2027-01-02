@@ -7,18 +7,18 @@
   .rankbadge.big{animation:rankFloat 2.6s ease-in-out infinite;filter:drop-shadow(0 8px 14px rgba(0,0,0,.28))}
   .rankbadge.top svg{animation:rankGlow 1.8s ease-in-out infinite}
   /* 반짝임 차등: 동관은 약하게, 은관은 더, 금관은 강하게, 3봉왕관은 제일 강하게 */
-  .rankbadge.bronze svg{animation:rankGlowBronze 3.4s ease-in-out infinite}
+  .rankbadge.bronze svg{animation:rankGlowBronze 4.5s ease-in-out infinite}
   .rankbadge.silver svg{animation:rankGlowSilver 1.7s ease-in-out infinite}
   .rankbadge.gold svg{animation:rankGlowGold .95s ease-in-out infinite}
   .rankbadge.topcrown svg{animation:rankGlowTop .8s ease-in-out infinite}
   /* 별·달·동관은 반짝임 없이 차분하게 */
   @keyframes rankGlowMoon{0%,100%{filter:drop-shadow(0 0 4px rgba(253,224,71,.55)) drop-shadow(0 0 8px rgba(99,102,241,.45))}50%{filter:drop-shadow(0 0 10px rgba(253,224,71,.9)) drop-shadow(0 0 16px rgba(99,102,241,.7))}}
   .rankspark{transform-box:fill-box;transform-origin:center}
-  .bronzespark{animation:rankTwinkleBronze 3.4s ease-in-out infinite}
+  .bronzespark{animation:rankTwinkleBronze 4.5s ease-in-out infinite}
   .silverspark{animation:rankTwinkleSilver 1.6s ease-in-out infinite;filter:drop-shadow(0 0 4px rgba(186,220,255,.95))}
   .goldspark{animation:rankTwinkleGold .8s ease-in-out infinite;filter:drop-shadow(0 0 7px rgba(255,215,64,1))}
-  @keyframes rankGlowBronze{0%,100%{filter:drop-shadow(0 0 2px rgba(243,192,138,.35))}50%{filter:drop-shadow(0 0 6px rgba(232,161,92,.55))}}
-  @keyframes rankTwinkleBronze{0%,100%{opacity:.12;transform:scale(.6) rotate(0deg)}50%{opacity:.5;transform:scale(.95) rotate(15deg)}}
+  @keyframes rankGlowBronze{0%,100%{filter:drop-shadow(0 0 0 rgba(243,192,138,0))}50%{filter:drop-shadow(0 0 2px rgba(232,161,92,.28))}}
+  @keyframes rankTwinkleBronze{0%,100%{opacity:0;transform:scale(.55) rotate(0deg)}50%{opacity:.26;transform:scale(.8) rotate(12deg)}}
   @keyframes rankGlowSilver{0%,100%{filter:drop-shadow(0 0 6px rgba(203,225,255,.7))}50%{filter:drop-shadow(0 0 16px rgba(186,220,255,1)) drop-shadow(0 0 7px rgba(255,255,255,.9))}}
   @keyframes rankGlowTop{0%,100%{filter:drop-shadow(0 0 14px rgba(255,209,102,1)) drop-shadow(0 0 8px rgba(255,107,157,.8))}50%{filter:drop-shadow(0 0 36px rgba(255,183,0,1)) drop-shadow(0 0 18px rgba(255,107,157,1))}}
   @keyframes rankGlowGold{0%,100%{filter:drop-shadow(0 0 11px rgba(255,209,102,1))}50%{filter:drop-shadow(0 0 30px rgba(255,183,0,1)) drop-shadow(0 0 14px rgba(255,107,157,.95))}}
