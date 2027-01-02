@@ -610,7 +610,7 @@ function rankBadge(rank,size){
       +'<div class="ht-badge">'+rankBadge(r.cur,84)+'</div>'
       +'<div class="ht-pts">'+(lockedNick?lockedNick.replace(/[<>&"]/g,'')+' · ':'')+'Lv.'+(1+Math.floor(state.points/100))+' '+r.cur.name+' · '+state.points.toLocaleString()+'점<span id="htMyRank"></span> · 연속 '+state.streak+'일</div>'
       +'<div class="ht-bar"><i style="width:'+(state.points%100)+'%"></i></div><div class="ht-next">다음 레벨까지 '+(100-state.points%100)+'점 · '+nextTxt+'</div>'
-      +((lockedNick||state.rankNick)?'':'<input id="htTopNick" type="text" maxlength="12" placeholder="닉네임을 입력해야 포인트를 받을 수 있어 (한글·영어·숫자 2~12자)" style="width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:0;margin:8px 0 2px;font-size:15px;text-align:center"/>')
+      +((lockedNick||state.rankNick)?'':'<div id="htNickRow" style="display:flex;gap:8px;width:100%;box-sizing:border-box;margin:8px 0 2px"><input id="htTopNick" type="text" maxlength="12" placeholder="닉네임을 입력해야 포인트를 받을 수 있어 (한글·영어·숫자 2~12자)" onkeydown="if(event.key===\'Enter\')htCreateTopNick()" style="flex:1 1 auto;min-width:0;box-sizing:border-box;padding:12px;border-radius:12px;border:0;font-size:15px;text-align:center"/><button type="button" id="htTopNickCreate" onclick="htCreateTopNick()" style="flex:0 0 auto;background:linear-gradient(90deg,#db2777,#9333ea);color:#fff;border:0;border-radius:12px;padding:12px 18px;font-weight:900;font-size:15px;cursor:pointer;white-space:nowrap">만들기</button></div>')
       +'<button type="button" id="htCheckBtn" class="ht-btn hina3d-attend"'+(done?' disabled':'')+'><span class="hina3d-spark hina3d-s1">✦</span><span class="hina3d-spark hina3d-s2">✦</span><span class="hina3d-spark hina3d-s3">✦</span><svg class="hina3d-crown" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="hinaRedCrownHt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fca5a5"/><stop offset="1" stop-color="#dc2626"/></linearGradient></defs><path d="M8 44L5 20l14 10L32 10l13 20 14-10-3 24z" fill="url(#hinaRedCrownHt)" stroke="#7f1d1d" stroke-width="2" stroke-linejoin="round"/><rect x="8" y="44" width="48" height="9" rx="4" fill="#dc2626"/><circle cx="32" cy="34" r="6" fill="#ef4444" stroke="#7f1d1d" stroke-width="2"/><circle cx="17" cy="38" r="4" fill="#b91c1c"/><circle cx="47" cy="38" r="4" fill="#b91c1c"/></svg><span class="hina3d-txt">'+(done?'오늘 출석 완료! 내일 또 와줘':'오늘 출석하기 +30점 (달력 오늘 날짜를 눌러도 돼)')+'</span></button>'
       +(msg?'<div class="ht-msg">'+msg+'</div>':'')
       +'<div class="ht-cal-ttl">'+y+'년 '+(m+1)+'월 출석달력 (포인트 30점)</div><div class="ht-cal">'+cal+'</div>'
@@ -754,9 +754,25 @@ function rankBadge(rank,size){
           if(!r.ok)throw 0;
           state.rankNick=nick;state.rankNickSeason=seasonKey();save(state);
           try{localStorage.setItem('hinatoon_nick',nick);localStorage.setItem('hinatoon_nick_season',seasonKey());}catch(e){}
-          htJoinDone();if(window.htAutoJoin){window.htAutoJoin=false;}else{alert(norm==='히나툰'?'👑 작가는 순위와 별도로 상단에 고정 표시돼!':'🏆 랭킹에 올렸어! 오늘·이번 주 랭킹에 바로 반영돼!');}htLoadRanking();
+          htJoinDone();if(window.htAutoJoin){window.htAutoJoin=false;}else{alert(norm==='히나툰'?'👑 작가는 순위와 별도로 상단에 고정 표시돼!':'🏆 랭킹에 올렸어! 오늘·이번 주 랭킹에 바로 반영돼!');}if(window.htCreateNick){window.htCreateNick=false;msg='🎉 닉네임 만들었어! 이제 포인트를 받을 수 있어.';render();}else htLoadRanking();
         })
         .catch(function(){htJoinDone();alert('랭킹 올리기에 실패했어. 잠시 뒤 다시 눌러줘.');});
+    };
+    window.htCreateTopNick=function(){
+      var topInp=document.getElementById('htTopNick');
+      var nick=topInp?(topInp.value||'').trim():'';
+      if(!nick){alert('닉네임을 적어줘!');if(topInp)topInp.focus();return;}
+      if(!/^[가-힣a-zA-Z0-9]{2,12}$/.test(nick)){alert('닉네임은 한글·영어·숫자 2~12자로 적어줘. 띄어쓰기와 특수문자는 안 돼!');if(topInp)topInp.focus();return;}
+      var norm=nick.replace(/\s+/g,'').toLowerCase();
+      var mine=htNormNick(lockedNick);
+      if(mine&&mine!==norm){alert('닉네임은 시즌마다 한 사람당 1개만 만들 수 있어!');return;}
+      if(mine!==norm&&['히나','hina','히나툰','hinatoon','운영자','관리자','admin'].some(function(w){return norm.indexOf(w)>=0;})){alert('작가 닉네임이라 사용할 수 없어. 다른 닉네임을 적어줘!');if(topInp)topInp.focus();return;}
+      var btn=document.getElementById('htTopNickCreate');
+      if(btn){btn.disabled=true;btn.textContent='확인 중…';}
+      window.htCreateNick=true;
+      if(nickInp)nickInp.value=nick;
+      if(joinBtn)joinBtn.click();
+      setTimeout(function(){var b=document.getElementById('htTopNickCreate');if(b&&!state.rankNick){b.disabled=false;b.textContent='만들기';}},4000);
     };
     var shareBtn=document.getElementById('htShareBtn');
     if(shareBtn)shareBtn.onclick=function(){
