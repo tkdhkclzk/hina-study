@@ -847,6 +847,7 @@ function rankBadge(rank,size){
     };
     var shareBtn=document.getElementById('htShareBtn');
     if(shareBtn)shareBtn.onclick=function(){
+      if(!htMyNick()){alert('닉네임을 먼저 설정해줘! 닉네임을 입력해야 포인트를 받을 수 있어!');var _ni=document.getElementById('htTopNick');if(_ni){_ni.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){_ni.focus();},350);}return;}
         var pg0=htPeriodGains();
       var url='https://tkdhkclzk.github.io/hina-study/attendance.html#challenge='+encodeURIComponent(state.points+'_'+state.streak+'_'+todayKey())+'&rank='+encodeURIComponent(rankOf(state.points).cur.name+' 계급 · '+state.points+'점');
       var today=new Date().toDateString();
