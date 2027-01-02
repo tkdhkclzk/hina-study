@@ -319,6 +319,9 @@ function submitComment(){
   var ta=document.getElementById('htcText'),btn=document.getElementById('htcSubmit'),msg=document.getElementById('htcMsg');
   var text=(ta.value||'').trim();
   if(!text){msg.textContent='댓글 내용을 적어줘!';return;}
+  var bad=['씨발','시발','ㅅㅂ','병신','ㅂㅅ','개새끼','새끼','좆','지랄','미친놈','미친년','죽어라','꺼져','fuck','shit','bitch'];
+  var low=text.toLowerCase().replace(/\s/g,'');
+  for(var i=0;i<bad.length;i++){if(low.indexOf(bad[i])>=0){msg.textContent='욕이나 비속어가 들어간 댓글은 달 수 없어!';return;}}
   var last=0;try{last=Number(localStorage.getItem('hinatoon_comment_last')||0);}catch(e){}
   if(Date.now()-last<10000){msg.textContent='조금만 기다렸다가 다시 달아줘!';return;}
   btn.disabled=true;btn.textContent='다는 중…';msg.textContent='';
