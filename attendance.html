@@ -861,12 +861,22 @@ function rankBadge(rank,size){
       function showCopy(){
         if(box){box.innerHTML='공유창이 안 열리면 아래 링크를 복사해서 친구에게 보내줘 💌<br/>복사만으로는 포인트가 안 올라가. 폰에서 공유를 완료해야 +20점이야!<br/><input type="text" readonly value="'+url+'" onclick="this.select()" style="width:100%;padding:10px;border-radius:10px;border:0;margin-top:6px;font-size:14px"/>';}
       }
-      htShareCard({title:'히나툰 출석체크',scoreText:state.points.toLocaleString()+'점',grid:'💗👑💗',rankText:rankOf(state.points).cur.name+' 계급 · 오늘 +'+pg0.today+'점',url:url,text:'💗 히나툰 출석체크 결과카드\n'+rankOf(state.points).cur.name+' 계급 · '+state.points.toLocaleString()+'점 · 🔥 오늘 +'+pg0.today+'점 · 이번 주 +'+pg0.week+'점 · 연속 '+state.streak+'일\n너도 출석하고 계급 올려봐! '+url})
-        .then(function(ok){if(ok)grant();else if(box)box.textContent='공유가 완료되지 않았어. 친구에게 실제로 공유를 완료하면 +20점을 받아!';});
-      if(false){
+      if(box)box.textContent='';
+      if(navigator.share){
+        var shareStart=Date.now(),shareHiddenAt=0,shareHiddenMs=0,shareBlurred=false;
+        var shareVis=function(){if(document.hidden)shareHiddenAt=Date.now();else if(shareHiddenAt){shareHiddenMs+=Date.now()-shareHiddenAt;shareHiddenAt=0;}};
+        var shareBlur=function(){shareBlurred=true;};
+        document.addEventListener('visibilitychange',shareVis);window.addEventListener('blur',shareBlur);window.addEventListener('pagehide',shareBlur);
         navigator.share({title:'히나툰',text:'로맨스 웹툰 히나툰, 출석하고 왕관 계급 올려봐! 👑',url:url})
-          .then(grant)
+          .then(function(){
+            document.removeEventListener('visibilitychange',shareVis);window.removeEventListener('blur',shareBlur);window.removeEventListener('pagehide',shareBlur);
+            if(shareHiddenAt)shareHiddenMs+=Date.now()-shareHiddenAt;
+            var elapsed=Date.now()-shareStart;
+            if(elapsed>=500&&(shareHiddenMs>=1200||shareBlurred||elapsed>=3000))grant();
+            else if(box)box.textContent='공유가 완료되지 않았어. 친구에게 실제로 공유를 완료하면 +20점을 받아!';
+          })
           .catch(function(err){
+            document.removeEventListener('visibilitychange',shareVis);window.removeEventListener('blur',shareBlur);window.removeEventListener('pagehide',shareBlur);
             if(err&&err.name==='AbortError'){
               if(box)box.textContent='공유가 취소됐어. 공유를 완료하면 +20점을 받아!';
               return;
