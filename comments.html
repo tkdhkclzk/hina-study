@@ -284,15 +284,7 @@ function translateNode(root){
   root.querySelectorAll&&root.querySelectorAll('input[placeholder],textarea[placeholder]').forEach(function(el){el.placeholder=translateText(el.placeholder);});
   if(root.placeholder)root.placeholder=translateText(root.placeholder);
 }
-function addOperatorFlag(){
-  document.querySelectorAll('.ht-operator,.study-operator,.games-operator').forEach(function(el){
-    if(el.querySelector('.hina-flag'))return;
-    el.style.display='flex';el.style.alignItems='center';el.style.justifyContent='center';el.style.gap='8px';
-    var s=document.createElement('span');s.innerHTML=flagSpan('KR');s.style.marginLeft='auto';el.appendChild(s.firstChild);
-  });
-}
 function init(){
-  addOperatorFlag();
   if(isKorean)return;
   document.title=translateText(document.title);
   translateNode(document.body);
@@ -301,8 +293,7 @@ function init(){
       if(m.type==='characterData')translateNode(m.target);
       m.addedNodes&&m.addedNodes.forEach(function(n){translateNode(n);});
     });
-    addOperatorFlag();
-  });
+    });
   obs.observe(document.body,{childList:true,subtree:true,characterData:true});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
@@ -599,7 +590,7 @@ function load(){
       var cur=(normNick(c.nick) in pointsByNick)?pointsByNick[normNick(c.nick)]:c.points;
       var html='<div class="htc-item'+(isReply?' htc-reply':'')+'"><div class="htc-badge">'+badgeHtml(c.nick,cur)+'</div><div class="htc-main">'
         +'<div class="htc-head"><span class="htc-nick">'+esc(c.nick)+'</span><span class="htc-rank">'+esc(rankLabel(c.nick,cur))+'</span>'
-        +'<span class="htc-date">'+fmtDate(c.ts)+'</span>'+window.HinaGlobal.flagSpan(c.country,true)+'</div>'
+        +'<span class="htc-date">'+fmtDate(c.ts)+'</span>'+(['히나툰','히나스터디','히나게임즈'].indexOf(String(c.nick||'').replace(/\s+/g,'').toLowerCase())>=0?'':window.HinaGlobal.flagSpan(c.country,true))+'</div>'
         +'<div class="htc-text">'+esc(c.text)+'</div>';
       if(!isReply)html+='<button type="button" class="htc-reply-btn" data-reply="'+esc(c.id)+'">답글 달기</button>';
       html+='</div></div>';

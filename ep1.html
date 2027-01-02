@@ -188,15 +188,7 @@ function translateNode(root){
   root.querySelectorAll&&root.querySelectorAll('input[placeholder],textarea[placeholder]').forEach(function(el){el.placeholder=translateText(el.placeholder);});
   if(root.placeholder)root.placeholder=translateText(root.placeholder);
 }
-function addOperatorFlag(){
-  document.querySelectorAll('.ht-operator,.study-operator,.games-operator').forEach(function(el){
-    if(el.querySelector('.hina-flag'))return;
-    el.style.display='flex';el.style.alignItems='center';el.style.justifyContent='center';el.style.gap='8px';
-    var s=document.createElement('span');s.innerHTML=flagSpan('KR');s.style.marginLeft='auto';el.appendChild(s.firstChild);
-  });
-}
 function init(){
-  addOperatorFlag();
   if(isKorean)return;
   document.title=translateText(document.title);
   translateNode(document.body);
@@ -205,8 +197,7 @@ function init(){
       if(m.type==='characterData')translateNode(m.target);
       m.addedNodes&&m.addedNodes.forEach(function(n){translateNode(n);});
     });
-    addOperatorFlag();
-  });
+    });
   obs.observe(document.body,{childList:true,subtree:true,characterData:true});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
