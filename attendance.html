@@ -74,6 +74,42 @@
   .ht-code input{width:100%;border:0;border-radius:10px;padding:11px;font-size:13px}
   .ht-code-btns{display:flex;gap:8px;margin-top:8px}
   .ht-code-btns button{flex:1;border:0;border-radius:10px;padding:11px;font-weight:900;font-size:14px;background:#fff;color:#2b1b4d;cursor:pointer}
+  /* PC 넓은 화면: 히나스터디·히나게임즈와 같은 860px로 크게 (모바일은 그대로) */
+  @media(min-width:900px){
+    body{padding:36px 24px 48px}
+    #hinatoonAttendance{max-width:860px;border-radius:28px;padding:36px 40px}
+    #hinatoonAttendance>a{font-size:19px!important;padding:17px 24px!important;border-radius:16px!important;margin-bottom:20px!important}
+    .ht-ttl{font-size:36px}
+    .ht-sub{font-size:16px;margin-top:6px}
+    .ht-badge{margin-top:14px}
+    .ht-badge svg{width:118px;height:118px}
+    .ht-pts{font-size:21px;margin-top:8px}
+    .ht-bar{height:15px;margin:16px 4px 7px}
+    .ht-next{font-size:16px}
+    #htTopNick{font-size:18px!important;padding:16px!important;border-radius:14px!important;margin-top:14px!important}
+    .ht-btn{font-size:20px;padding:16px;border-radius:16px;margin-top:16px}
+    .ht-msg{font-size:17px;padding:16px;border-radius:16px}
+    .ht-cal-ttl{font-size:20px;margin:22px 0 10px}
+    .ht-cal{gap:7px}
+    .ht-day{font-size:16px;padding:15px 0;border-radius:12px}
+    .ht-stamp{width:44px;height:44px;font-size:27px}
+    .ht-all{gap:10px;margin-top:24px}
+    .ht-mini{width:84px;font-size:14px}
+    .ht-mini svg{width:64px;height:64px}
+    .ht-mini-pt{font-size:13px}
+    .ht-all+div{font-size:13px!important;margin-top:6px!important}
+    .ht-note{font-size:15.5px;line-height:1.7;margin-top:20px}
+    .ht-note button{font-size:17px!important;padding:12px 20px!important;border-radius:14px!important;margin:6px!important}
+    .ht-operator{font-size:17px;padding:7px 14px;margin:12px 0;border-radius:14px}
+    #htRankList>div{font-size:20px!important;gap:14px!important;padding:11px 18px!important;margin:8px 0!important;border-radius:14px!important}
+    #htPrevSeason{font-size:17px!important}
+    #htRankingBox>div{font-size:16px!important}
+    #htRankingBox>.ht-operator{font-size:17px!important}
+    .ht-code{padding:20px;border-radius:18px;margin-top:18px}
+    .ht-code input{font-size:16px;padding:15px;border-radius:14px}
+    .ht-code-btns{gap:12px;margin-top:12px}
+    .ht-code-btns button{font-size:17px;padding:15px;border-radius:14px}
+  }
 </style>
 <script>const RANKS=[
  {name:'해골',icon:'💀',need:0,c:['#f5f0e1','#b8ad94'],gem:'#e7dfc8',trim:'#57503f'},
@@ -377,7 +413,7 @@ function rankBadge(rank,size){
         if(!list.length){el.textContent='아직 순위가 없어. 오늘 올리면 내일부터 보여!';return;}
         var medals=[];
         window.htRankAll=list;window.htRankShow=10;
-        function htRenderRank(){var el2=document.getElementById('htRankList');if(!el2)return;el2.innerHTML=window.htRankAll.slice(0,window.htRankShow).map(function(x,i){var st=i===0?'background:linear-gradient(135deg,#f7c948,#f59e0b);color:#3a2400;box-shadow:0 0 18px rgba(247,201,72,.65)':i===1?'background:rgba(226,232,240,.22)':i===2?'background:rgba(217,119,6,.25)':'background:rgba(255,255,255,.08)';return '<div style="'+st+';display:flex;align-items:center;border-radius:12px;padding:5px 10px;margin:4px 0;font-size:16px;line-height:1.4;white-space:nowrap;text-align:left">'+'<span style="flex:0 0 44px;text-align:right">'+((i+1)+'위')+'</span><span style="flex:0 0 40px;display:flex;align-items:center;justify-content:center">'+rankBadge(rankOf(x.points).cur,({'3봉왕관':33,'금관':32,'은관':30,'동관':28,'달':26,'별':24,'해골':22}[rankOf(x.points).cur.name]||26))+'</span><b>'+x.nick.replace(/[<>&"]/g,'')+'</b> · '+x.points.toLocaleString()+'점'+'</div>';}).join('')+(window.htRankAll.length>window.htRankShow?'<button type="button" onclick="window.htRankShow=100;window.htRenderRankFn()" style="margin:6px 0;background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:10px;padding:7px 16px;font-weight:900;font-size:13px;cursor:pointer">랭킹 100위까지 보기 ▾</button>':window.htRankShow>10?'<button type="button" onclick="window.htRankShow=10;window.htRenderRankFn()" style="margin:6px 0;background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:10px;padding:7px 16px;font-weight:900;font-size:13px;cursor:pointer">TOP 10만 보기 ▴</button>':'');}
+        function htRenderRank(){var el2=document.getElementById('htRankList');if(!el2)return;el2.innerHTML=window.htRankAll.slice(0,window.htRankShow).map(function(x,i){var st=i===0?'background:linear-gradient(135deg,#f7c948,#f59e0b);color:#3a2400;box-shadow:0 0 18px rgba(247,201,72,.65)':i===1?'background:rgba(226,232,240,.22)':i===2?'background:rgba(217,119,6,.25)':'background:rgba(255,255,255,.08)';var rk=rankOf(x.points).cur;return '<div style="'+st+';display:flex;align-items:center;gap:10px;border-radius:12px;padding:8px 14px;margin:6px 0;font-size:16px;line-height:1.4;white-space:nowrap;text-align:left">'+'<span style="flex:0 0 48px;text-align:right">'+((i+1)+'위')+'</span><span style="flex:0 0 40px;display:flex;align-items:center;justify-content:center">'+rankBadge(rk,({'3봉왕관':33,'금관':32,'은관':30,'동관':28,'달':26,'별':24,'해골':22}[rk.name]||26))+'</span><span style="flex:0 0 auto">'+rk.name+'</span><b style="flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis">'+x.nick.replace(/[<>&"]/g,'')+'</b><span style="flex:0 0 auto;margin-left:auto">'+x.points.toLocaleString()+'점</span>'+'</div>';}).join('')+(window.htRankAll.length>window.htRankShow?'<button type="button" onclick="window.htRankShow=100;window.htRenderRankFn()" style="margin:6px 0;background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:10px;padding:7px 16px;font-weight:900;font-size:13px;cursor:pointer">랭킹 100위까지 보기 ▾</button>':window.htRankShow>10?'<button type="button" onclick="window.htRankShow=10;window.htRenderRankFn()" style="margin:6px 0;background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:10px;padding:7px 16px;font-weight:900;font-size:13px;cursor:pointer">TOP 10만 보기 ▴</button>':'');}
         window.htRenderRankFn=htRenderRank;htRenderRank();
       }).catch(function(){var el=document.getElementById('htRankList');if(el)el.textContent='랭킹을 불러오지 못했어. 잠시 뒤 다시 봐줘.';});
     }
