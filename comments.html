@@ -27,6 +27,14 @@ html,body{margin:0;padding:0;background:#fff;color:#222;font-family:-apple-syste
 .htc-gate p{font-size:14.5px;line-height:1.6;margin:0 0 12px}
 .htc-gate a{display:inline-block;background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;text-decoration:none;border-radius:12px;padding:12px 20px;font-weight:900;font-size:15px}
 .htc-msg{font-size:13.5px;font-weight:800;color:#db2777;margin-top:9px;min-height:18px}
+.htc-reply{margin-left:38px;border-top:0;padding-top:8px;padding-bottom:8px;background:#fdfaff;border-radius:12px;padding-right:10px;margin-bottom:6px}
+.htc-reply .htc-badge{flex-basis:34px}
+.htc-reply-btn{margin-top:6px;background:none;border:0;color:#7c3aed;font-weight:900;font-size:13px;cursor:pointer;padding:4px 2px}
+.htc-reply-form{margin:8px 0 4px 38px;background:#faf7ff;border:1px solid #e9e2ff;border-radius:14px;padding:12px}
+.htc-reply-form textarea{width:100%;min-height:64px;border:1px solid #ddd;border-radius:12px;padding:10px;font-size:15px;font-family:inherit;resize:vertical}
+.htc-cancel{background:#fff;color:#7c3aed;border:1px solid #d8c9ff;border-radius:12px;padding:10px 16px;font-weight:900;font-size:14px;cursor:pointer}
+.htc-gate-inline{margin:8px 0 4px 38px;background:#faf7ff;border:1px solid #e9e2ff;border-radius:14px;padding:14px;text-align:center;font-size:14px;line-height:1.6}
+.htc-gate-inline a{display:inline-block;margin-top:8px;background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;text-decoration:none;border-radius:12px;padding:10px 18px;font-weight:900}
 </style>
 <style>/* 히나 자체 계급 배지: 해골·별·달·동관·은관·금관·3봉왕관으로 올라간다 (외부 게임 아이콘 복제 아님) */
   .rankbadge{display:inline-block;vertical-align:middle;line-height:0}
@@ -105,7 +113,7 @@ html,body{margin:0;padding:0;background:#fff;color:#222;font-family:-apple-syste
 </head><body>
 <div id="htComments">
   <div class="htc-ttl">💬 댓글 <span id="htcCount"></span></div>
-  <p class="htc-sub">닉네임을 등록한 독자만 댓글을 쓸 수 있어요. 댓글 옆에는 지금 계급이 표시돼요.</p>
+  <p class="htc-sub">닉네임을 등록하고 별 계급(200점) 이상인 독자만 댓글·답글을 쓸 수 있어요. 댓글 옆에는 지금 계급이 표시돼요.</p>
   <div id="htcList"><div class="htc-empty">댓글을 불러오는 중이야…</div></div>
   <div id="htcFormWrap"></div>
 </div>
@@ -281,7 +289,7 @@ function fetchAllDocs(){var docs=[];function page(token){var u=RANK_API+'/rankin
     if(d.nextPageToken&&docs.length<5000)return page(d.nextPageToken);return docs;});}
   return page('');}
 function field(d,k){var f=(d.fields||{})[k]||{};return f.stringValue!==undefined?f.stringValue:(f.integerValue!==undefined?Number(f.integerValue):'');}
-var pointsByNick={},myPoints=null,me=myNick();
+var pointsByNick={},myPoints=null,me=myNick(),isRegistered=false,openReplyId=null;
 function badgeHtml(nick,points){
   if(normNick(nick)==='히나툰')return '<span class="rankbadge topcrown" role="img" aria-label="작가 다이아몬드 왕관">'+AUTHOR_SVG+'</span>';
   var r=rankOf(points||0);
@@ -292,6 +300,38 @@ function rankLabel(nick,points){return normNick(nick)==='히나툰'?'작가':ran
 function fmtDate(ts){var d=new Date(ts);if(isNaN(d))return '';
   return d.getFullYear()+'.'+(d.getMonth()+1)+'.'+d.getDate()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
 function sendHeight(){try{parent.postMessage({type:'hinatoon-comments-height',height:document.documentElement.scrollHeight},'*');}catch(e){}}
+
+function canWrite(){return !!me&&isRegistered&&(normNick(me)==='히나툰'||(myPoints||0)>=200);}
+function hasBadWord(text){
+  var bad=['씨발','시발','ㅅㅂ','병신','ㅂㅅ','개새끼','새끼','좆','지랄','미친놈','미친년','죽어라','꺼져','fuck','shit','bitch'];
+  var low=text.toLowerCase().replace(/\s/g,'');
+  for(var i=0;i<bad.length;i++){if(low.indexOf(bad[i])>=0)return true;}
+  return false;
+}
+function gateHtml(){
+  if(!me||!isRegistered)return '<div class="htc-gate-inline">답글은 <b>닉네임을 등록한 독자</b>만 쓸 수 있어요.<br/><a href="https://tkdhkclzk.github.io/hina-study/attendance.html" target="_top">닉네임 등록하러 가기</a></div>';
+  return '<div class="htc-gate-inline">해골 계급은 답글을 쓸 수 없어요.<br/><b>별 계급(200점)부터</b> 답글을 쓸 수 있어요. 출석체크에서 포인트를 모아줘!<br/><a href="https://tkdhkclzk.github.io/hina-study/attendance.html" target="_top">출석체크 하러 가기</a></div>';
+}
+function replyFormHtml(parentId){
+  if(!canWrite())return gateHtml();
+  return '<div class="htc-reply-form"><div class="htc-me"><span class="htc-badge" style="flex-basis:34px">'+badgeHtml(me,myPoints)+'</span>'
+    +'<span>'+esc(me)+'</span><span class="htc-rank">'+esc(rankLabel(me,myPoints))+'</span></div>'
+    +'<textarea id="htcReplyText" maxlength="300" placeholder="답글을 적어줘 (최대 300자)"></textarea>'
+    +'<div class="htc-row"><span class="htc-count"><span id="htcReplyLen">0</span>/300</span>'
+    +'<span><button type="button" class="htc-cancel" id="htcReplyCancel">취소</button> '
+    +'<button type="button" class="htc-btn" id="htcReplySubmit">답글 달기</button></span></div>'
+    +'<div class="htc-msg" id="htcReplyMsg"></div></div>';
+}
+function bindReplyForm(parentId){
+  var ta=document.getElementById('htcReplyText');
+  if(ta){
+    ta.addEventListener('input',function(){document.getElementById('htcReplyLen').textContent=ta.value.length;});
+    document.getElementById('htcReplySubmit').onclick=function(){submitReply(parentId);};
+    document.getElementById('htcReplyCancel').onclick=function(){openReplyId=null;load();};
+    ta.focus();
+  }
+  sendHeight();
+}
 function renderForm(registered){
   var w=document.getElementById('htcFormWrap');
   if(!me||!registered){
@@ -315,25 +355,32 @@ function renderForm(registered){
   document.getElementById('htcSubmit').onclick=submitComment;
   sendHeight();
 }
-function submitComment(){
-  var ta=document.getElementById('htcText'),btn=document.getElementById('htcSubmit'),msg=document.getElementById('htcMsg');
-  var text=(ta.value||'').trim();
-  if(!text){msg.textContent='댓글 내용을 적어줘!';return;}
-  var bad=['씨발','시발','ㅅㅂ','병신','ㅂㅅ','개새끼','새끼','좆','지랄','미친놈','미친년','죽어라','꺼져','fuck','shit','bitch'];
-  var low=text.toLowerCase().replace(/\s/g,'');
-  for(var i=0;i<bad.length;i++){if(low.indexOf(bad[i])>=0){msg.textContent='욕이나 비속어가 들어간 댓글은 달 수 없어!';return;}}
+function postComment(text,parentId,btn,msg,ta,lenEl,btnLabel){
+  if(!text){msg.textContent=(parentId?'답글':'댓글')+' 내용을 적어줘!';return;}
+  if(hasBadWord(text)){msg.textContent='욕이나 비속어가 들어간 '+(parentId?'답글':'댓글')+'은 달 수 없어!';return;}
   var last=0;try{last=Number(localStorage.getItem('hinatoon_comment_last')||0);}catch(e){}
   if(Date.now()-last<10000){msg.textContent='조금만 기다렸다가 다시 달아줘!';return;}
   btn.disabled=true;btn.textContent='다는 중…';msg.textContent='';
   var ts=Date.now();
   var id='hinatoon_comment_'+EP+'_'+ts+'_'+Math.random().toString(36).slice(2,8);
-  var body={fields:{nick:{stringValue:me},points:{integerValue:String(myPoints||0)},app:{stringValue:'hinatoon-comment'},
+  var fields={nick:{stringValue:me},points:{integerValue:String(myPoints||0)},app:{stringValue:'hinatoon-comment'},
     season:{stringValue:seasonKey()},day:{stringValue:new Date(ts).toISOString().slice(0,10)},
-    ep:{stringValue:EP},text:{stringValue:text.slice(0,300)},ts:{integerValue:String(ts)}}};
+    ep:{stringValue:EP},text:{stringValue:text.slice(0,300)},ts:{integerValue:String(ts)}};
+  if(parentId)fields.parentId={stringValue:parentId};
+  var body={fields:fields};
   fetch(RANK_API+'/rankings/'+encodeURIComponent(id)+'?key='+RANK_KEY,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
     .then(function(r){if(!r.ok)throw 0;try{localStorage.setItem('hinatoon_comment_last',String(ts));}catch(e){}
-      ta.value='';document.getElementById('htcLen').textContent='0';btn.disabled=false;btn.textContent='댓글 달기';load();})
-    .catch(function(){btn.disabled=false;btn.textContent='댓글 달기';msg.textContent='댓글 달기에 실패했어. 잠시 뒤 다시 눌러줘.';});
+      ta.value='';if(lenEl)lenEl.textContent='0';btn.disabled=false;btn.textContent=btnLabel;openReplyId=null;load();})
+    .catch(function(){btn.disabled=false;btn.textContent=btnLabel;msg.textContent=(parentId?'답글':'댓글')+' 달기에 실패했어. 잠시 뒤 다시 눌러줘.';});
+}
+function submitComment(){
+  var ta=document.getElementById('htcText'),btn=document.getElementById('htcSubmit'),msg=document.getElementById('htcMsg');
+  postComment((ta.value||'').trim(),'',btn,msg,ta,document.getElementById('htcLen'),'댓글 달기');
+}
+function submitReply(parentId){
+  var ta=document.getElementById('htcReplyText'),btn=document.getElementById('htcReplySubmit'),msg=document.getElementById('htcReplyMsg');
+  if(!ta||!btn||!msg)return;
+  postComment((ta.value||'').trim(),parentId,btn,msg,ta,document.getElementById('htcReplyLen'),'답글 달기');
 }
 function load(){
   fetchAllDocs().then(function(docs){
@@ -345,20 +392,41 @@ function load(){
         if(k&&(!(k in pointsByNick)||p>pointsByNick[k]))pointsByNick[k]=p;
       }
       if(app==='hinatoon-comment'&&String(field(d,'ep'))===EP){
-        comments.push({nick:field(d,'nick'),text:field(d,'text'),ts:Number(field(d,'ts')||0),points:Number(field(d,'points')||0)});
+        comments.push({id:String(d.name||'').split('/').pop(),parentId:String(field(d,'parentId')||''),nick:field(d,'nick'),text:field(d,'text'),ts:Number(field(d,'ts')||0),points:Number(field(d,'points')||0)});
       }
     });
     comments.sort(function(a,b){return a.ts-b.ts;});
     document.getElementById('htcCount').textContent=comments.length?comments.length+'개':'';
     var list=document.getElementById('htcList');
-    if(!comments.length){list.innerHTML='<div class="htc-empty">아직 댓글이 없어. 첫 댓글을 달아봐!</div>';}
-    else list.innerHTML=comments.map(function(c){
+    var registered0=!!me&&(normNick(me) in pointsByNick);
+    isRegistered=registered0;
+    myPoints=registered0?pointsByNick[normNick(me)]:null;
+    function itemHtml(c,isReply){
       var cur=(normNick(c.nick) in pointsByNick)?pointsByNick[normNick(c.nick)]:c.points;
-      return '<div class="htc-item"><div class="htc-badge">'+badgeHtml(c.nick,cur)+'</div><div class="htc-main">'
+      var html='<div class="htc-item'+(isReply?' htc-reply':'')+'"><div class="htc-badge">'+badgeHtml(c.nick,cur)+'</div><div class="htc-main">'
         +'<div class="htc-head"><span class="htc-nick">'+esc(c.nick)+'</span><span class="htc-rank">'+esc(rankLabel(c.nick,cur))+'</span>'
         +'<span class="htc-date">'+fmtDate(c.ts)+'</span></div>'
-        +'<div class="htc-text">'+esc(c.text)+'</div></div></div>';
-    }).join('');
+        +'<div class="htc-text">'+esc(c.text)+'</div>';
+      if(!isReply)html+='<button type="button" class="htc-reply-btn" data-reply="'+esc(c.id)+'">답글 달기</button>';
+      html+='</div></div>';
+      if(!isReply&&openReplyId===c.id)html+=replyFormHtml(c.id);
+      return html;
+    }
+    if(!comments.length){list.innerHTML='<div class="htc-empty">아직 댓글이 없어. 첫 댓글을 달아봐!</div>';}
+    else{
+      var ids={};comments.forEach(function(c){ids[c.id]=true;});
+      var tops=comments.filter(function(c){return !c.parentId||!ids[c.parentId];});
+      var repliesByParent={};
+      comments.forEach(function(c){if(c.parentId&&ids[c.parentId]){(repliesByParent[c.parentId]=repliesByParent[c.parentId]||[]).push(c);}});
+      list.innerHTML=tops.map(function(c){
+        var html=itemHtml(c,false);
+        (repliesByParent[c.id]||[]).forEach(function(r){html+=itemHtml(r,true);});
+        return html;
+      }).join('');
+      var btns=list.querySelectorAll('[data-reply]');
+      for(var bi=0;bi<btns.length;bi++){btns[bi].onclick=(function(id){return function(){openReplyId=(openReplyId===id?null:id);load();};})(btns[bi].getAttribute('data-reply'));}
+      if(openReplyId)bindReplyForm(openReplyId);
+    }
     var registered=!!me&&(normNick(me) in pointsByNick);
     myPoints=registered?pointsByNick[normNick(me)]:null;
     renderForm(registered);
