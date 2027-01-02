@@ -293,7 +293,7 @@ var pointsByNick={},myPoints=null,me=myNick(),isRegistered=false,openReplyId=nul
 function badgeHtml(nick,points){
   if(normNick(nick)==='히나툰')return '<span class="rankbadge topcrown" role="img" aria-label="작가 다이아몬드 왕관">'+AUTHOR_SVG+'</span>';
   var r=rankOf(points||0);
-  var size={'3봉왕관':34,'금관':32,'은관':30,'동관':28,'달':26,'별':26,'해골':26}[r.name]||26;
+  var size={'3봉왕관':34,'금관':32,'은관':30,'동관':28,'달':26,'별':24,'해골':22}[r.name]||26;
   return rankBadge(r,size);
 }
 function rankLabel(nick,points){return normNick(nick)==='히나툰'?'작가':rankOf(points||0).name;}
