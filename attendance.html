@@ -61,8 +61,28 @@ function flagSVG(code){
   var name=code; try{name=new Intl.DisplayNames([uiLang],{type:'region'}).of(code)||code;}catch(e){}
   return '<svg width="36" height="24" viewBox="0 0 36 24" role="img" aria-label="'+name+'" title="'+name+'" style="display:block;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.25)"><title>'+name+'</title>'+inner+'</svg>';
 }
-function flagSpan(code,small){
-  return '<span class="hina-flag" style="flex:0 0 auto;line-height:0;display:inline-flex;vertical-align:middle'+(small?';transform:scale(.78);transform-origin:left center;margin-right:-6px':'')+'">'+flagSVG(code)+'</span>';
+/* 1위 국기 꽃가루 효과: 랭킹 1위 국기 주변에만 분홍·금빛·흰색 꽃가루가 떨어진다 */
+(function(){
+  if(document.getElementById('hina-rank1-flag-style'))return;
+  var st=document.createElement('style');
+  st.id='hina-rank1-flag-style';
+  st.textContent='.hina-rank1-flag{position:relative;margin:0 8px}'
+    +'.hina-rank1-flag>svg{position:relative;z-index:2;border-radius:3px;box-shadow:0 0 0 2px #ffe066,0 0 12px 3px rgba(255,200,40,.9)}'
+    +'.hina-flag-petal{position:absolute;top:-22px;z-index:3;width:7px;height:10px;border-radius:80% 0 80% 0;pointer-events:none;opacity:0;animation:hinaFlagPetalFall var(--d,2.6s) linear infinite;animation-delay:var(--delay,0s)}'
+    +'@keyframes hinaFlagPetalFall{0%{transform:translate(0,-6px) rotate(0deg);opacity:0}12%{opacity:1}45%{transform:translate(var(--sway,8px),24px) rotate(190deg);opacity:1}82%{opacity:1}100%{transform:translate(calc(var(--sway,8px) * -0.6),52px) rotate(380deg);opacity:0}}'
+    +'@media (prefers-reduced-motion:reduce){.hina-flag-petal{animation:none;opacity:.85}}';
+  (document.head||document.documentElement).appendChild(st);
+})();
+function flagSpan(code,small,champion){
+  var petals=champion
+    ? '<span class="hina-flag-petal" aria-hidden="true" style="left:-8px;background:#ffb7d5;--d:2.6s;--delay:0s;--sway:8px"></span>'
+      +'<span class="hina-flag-petal" aria-hidden="true" style="left:3px;background:#ffd93d;--d:2.3s;--delay:.6s;--sway:-7px"></span>'
+      +'<span class="hina-flag-petal" aria-hidden="true" style="left:14px;background:#fff;--d:2.9s;--delay:1.1s;--sway:6px"></span>'
+      +'<span class="hina-flag-petal" aria-hidden="true" style="left:25px;background:#ff8fb8;--d:2.5s;--delay:.3s;--sway:-8px"></span>'
+      +'<span class="hina-flag-petal" aria-hidden="true" style="left:36px;background:#ffe066;--d:2.8s;--delay:1.6s;--sway:7px"></span>'
+      +'<span class="hina-flag-petal" aria-hidden="true" style="left:9px;background:#ffc2dd;--d:3.1s;--delay:2s;--sway:-6px"></span>'
+    : '';
+  return '<span class="hina-flag'+(champion?' hina-rank1-flag':'')+'" style="flex:0 0 auto;line-height:0;display:inline-flex;vertical-align:middle'+(small?';transform:scale(.78);transform-origin:left center;margin-right:-6px':'')+'">'+flagSVG(code)+petals+'</span>';
 }
 /* 번역 사전: [en,ja,zh,es,fr,de,vi,th,id,tl] */
 var D={
@@ -604,7 +624,7 @@ function rankBadge(rank,size){
         if(!list.length){el.textContent='아직 순위가 없어. 오늘 올리면 내일부터 보여!';return;}
         var medals=[];
         window.htRankAll=list;window.htRankShow=10;
-        function htRenderRank(){var el2=document.getElementById('htRankList');if(!el2)return;el2.innerHTML=window.htRankAll.slice(0,window.htRankShow).map(function(x,i){var st=i===0?'background:linear-gradient(135deg,#f7c948,#f59e0b);color:#3a2400;box-shadow:0 0 18px rgba(247,201,72,.65)':i===1?'background:rgba(226,232,240,.22)':i===2?'background:rgba(217,119,6,.25)':'background:rgba(255,255,255,.08)';var rk=rankOf(x.points).cur;return '<div style="'+st+';display:flex;align-items:center;gap:10px;border-radius:12px;padding:8px 14px;margin:6px 0;font-size:16px;line-height:1.4;white-space:nowrap;text-align:left">'+'<span style="flex:0 0 48px;text-align:right">'+window.HinaGlobal.rankText(i+1)+'</span><span style="flex:0 0 44px;display:flex;align-items:center;justify-content:center;line-height:0">'+rankBadge(rk,({'3봉왕관':33,'금관':32,'은관':30,'동관':29,'달':28,'별':27,'해골':38}[rk.name]||38))+'</span><span style="flex:0 0 auto">'+window.HinaGlobal.rankName(rk.name)+'</span><b style="flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis">'+x.nick.replace(/[<>&"]/g,'')+'</b><span style="flex:0 0 auto;margin-left:auto">'+window.HinaGlobal.pointsText(x.points)+'</span>'+window.HinaGlobal.flagSpan(x.country)+'</div>';}).join('')+(window.htRankAll.length>window.htRankShow?'<button type="button" onclick="window.htRankShow=100;window.htRenderRankFn()" style="margin:6px 0;background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:10px;padding:7px 16px;font-weight:900;font-size:13px;cursor:pointer">랭킹 100위까지 보기 ▾</button>':window.htRankShow>10?'<button type="button" onclick="window.htRankShow=10;window.htRenderRankFn()" style="margin:6px 0;background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:10px;padding:7px 16px;font-weight:900;font-size:13px;cursor:pointer">TOP 10만 보기 ▴</button>':'');}
+        function htRenderRank(){var el2=document.getElementById('htRankList');if(!el2)return;el2.innerHTML=window.htRankAll.slice(0,window.htRankShow).map(function(x,i){var st=i===0?'background:linear-gradient(135deg,#f7c948,#f59e0b);color:#3a2400;box-shadow:0 0 18px rgba(247,201,72,.65)':i===1?'background:rgba(226,232,240,.22)':i===2?'background:rgba(217,119,6,.25)':'background:rgba(255,255,255,.08)';var rk=rankOf(x.points).cur;return '<div style="'+st+';display:flex;align-items:center;gap:10px;border-radius:12px;padding:8px 14px;margin:6px 0;font-size:16px;line-height:1.4;white-space:nowrap;text-align:left">'+'<span style="flex:0 0 48px;text-align:right">'+window.HinaGlobal.rankText(i+1)+'</span><span style="flex:0 0 44px;display:flex;align-items:center;justify-content:center;line-height:0">'+rankBadge(rk,({'3봉왕관':33,'금관':32,'은관':30,'동관':29,'달':28,'별':27,'해골':38}[rk.name]||38))+'</span><span style="flex:0 0 auto">'+window.HinaGlobal.rankName(rk.name)+'</span><b style="flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis">'+x.nick.replace(/[<>&"]/g,'')+'</b><span style="flex:0 0 auto;margin-left:auto">'+window.HinaGlobal.pointsText(x.points)+'</span>'+window.HinaGlobal.flagSpan(x.country,false,i===0)+'</div>';}).join('')+(window.htRankAll.length>window.htRankShow?'<button type="button" onclick="window.htRankShow=100;window.htRenderRankFn()" style="margin:6px 0;background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:10px;padding:7px 16px;font-weight:900;font-size:13px;cursor:pointer">랭킹 100위까지 보기 ▾</button>':window.htRankShow>10?'<button type="button" onclick="window.htRankShow=10;window.htRenderRankFn()" style="margin:6px 0;background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:10px;padding:7px 16px;font-weight:900;font-size:13px;cursor:pointer">TOP 10만 보기 ▴</button>':'');}
         window.htRenderRankFn=htRenderRank;htRenderRank();
       }).catch(function(){var el=document.getElementById('htRankList');if(el)el.textContent='랭킹을 불러오지 못했어. 잠시 뒤 다시 봐줘.';});
     }
