@@ -499,6 +499,8 @@ function hasBadWord(text){
   for(var i=0;i<bad.length;i++){if(low.indexOf(bad[i])>=0)return true;}
   return false;
 }
+function hasHinaWord(text){var low=String(text||'').toLowerCase().replace(/[^가-힣a-z0-9]/g,'');return low.indexOf('히나')>=0||low.indexOf('hina')>=0;}
+function isOperatorNick(nick){return ['히나툰','히나스터디','히나게임즈'].indexOf(normNick(nick))>=0;}
 function gateHtml(){
   return '<div class="htc-gate-inline">답글은 <b>닉네임을 등록한 독자</b>만 쓸 수 있어요.<br/><a href="https://tkdhkclzk.github.io/hina-study/attendance.html" target="_top">닉네임 등록하러 가기</a></div>';
 }
@@ -543,6 +545,7 @@ function renderForm(registered){
 function postComment(text,parentId,btn,msg,ta,lenEl,btnLabel){
   if(!text){msg.textContent=(parentId?'답글':'댓글')+' 내용을 적어줘!';return;}
   if(hasBadWord(text)){msg.textContent='욕이나 비속어가 들어간 '+(parentId?'답글':'댓글')+'은 달 수 없어!';return;}
+  if(hasHinaWord(text)&&!isOperatorNick(me)){msg.textContent='‘히나’가 들어간 '+(parentId?'답글':'댓글')+'은 달 수 없어!';return;}
   var last=0;try{last=Number(localStorage.getItem('hinatoon_comment_last')||0);}catch(e){}
   if(Date.now()-last<10000){msg.textContent='조금만 기다렸다가 다시 달아줘!';return;}
   btn.disabled=true;btn.textContent='다는 중…';msg.textContent='';
