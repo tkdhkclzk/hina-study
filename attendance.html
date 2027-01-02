@@ -559,11 +559,11 @@ function rankBadge(rank,size){
     tick();
   };
   window.htAnswerEpisode=function(i){
+    if(!htRequireNick())return;
     if(!epCurrent)return;
     state.episodes=state.episodes||[];
     if(state.episodes.indexOf(epCurrent.id)>=0){alert('이미 포인트를 받은 회차야!');return;}
     if(i!==epCurrent.answer){alert('아쉬워! 회차를 다시 보고 골라봐.');return;}
-    if(!htMyNick()){htRequireNick();return;}
     state.episodes.push(epCurrent.id);
     htClaimPending();state.points+=80;
     save(state);
@@ -760,8 +760,7 @@ function rankBadge(rank,size){
     };
     var shareBtn=document.getElementById('htShareBtn');
     if(shareBtn)shareBtn.onclick=function(){
-      if(!htMyNick()){htRequireNick();return;}
-      var pg0=htPeriodGains();
+        var pg0=htPeriodGains();
       var url='https://tkdhkclzk.github.io/hina-study/attendance.html#challenge='+encodeURIComponent(state.points+'_'+state.streak+'_'+todayKey())+'&rank='+encodeURIComponent(rankOf(state.points).cur.name+' 계급 · '+state.points+'점');
       var today=new Date().toDateString();
       if(state.shareDay===today){alert('오늘 공유 포인트는 이미 받았어. 내일 또 와줘!');return;}
