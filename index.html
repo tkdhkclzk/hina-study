@@ -206,6 +206,11 @@
   .savecodebtns button{border:none;border-radius:12px;padding:10px 8px;font-size:14px;font-weight:900;cursor:pointer;background:linear-gradient(90deg,#7c3aed,#db2777);color:#fff;overflow-wrap:anywhere}
   .savecodebtns button.secondary{background:rgba(124,58,237,.14);color:inherit}
   .savecodebtns button.wide{grid-column:1/-1;background:linear-gradient(90deg,#0b7a55,#14a06f)}
+  #homeShareBtn{grid-column:1/-1;justify-self:center;width:min(100%,260px);padding:11px 16px;border:none;border-radius:14px;background:linear-gradient(90deg,#db2777,#9333ea);color:#fff;font-size:15px;font-weight:900;letter-spacing:-.2px;cursor:pointer;transition:filter .12s ease,opacity .12s ease;-webkit-tap-highlight-color:transparent}
+  #homeShareBtn:hover{filter:brightness(1.08)}
+  #homeShareBtn:active{opacity:.85}
+  #homeShareBtn:focus-visible{outline:3px solid #ffd166;outline-offset:3px}
+  @media(prefers-reduced-motion:reduce){#homeShareBtn{transition:none}}
   #saveCodeStatus{margin-top:8px;font-size:13px;font-weight:800;line-height:1.55;min-height:20px}
 
   /* 댓글: 닉네임 등록자만 작성 가능 (계급 상관없음), 대댓글·욕설 차단 */
