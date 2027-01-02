@@ -113,7 +113,7 @@ html,body{margin:0;padding:0;background:#fff;color:#222;font-family:-apple-syste
 </head><body>
 <div id="htComments">
   <div class="htc-ttl">💬 댓글 <span id="htcCount"></span></div>
-  <p class="htc-sub">닉네임을 등록하고 별 계급(200점) 이상인 독자만 댓글·답글을 쓸 수 있어요. 댓글 옆에는 지금 계급이 표시돼요.</p>
+  <p class="htc-sub">닉네임을 등록한 독자만 댓글·답글을 쓸 수 있어요. 계급 상관없이 쓸 수 있고, 댓글 옆에는 지금 계급이 표시돼요.</p>
   <div id="htcList"><div class="htc-empty">댓글을 불러오는 중이야…</div></div>
   <div id="htcFormWrap"></div>
 </div>
@@ -301,7 +301,7 @@ function fmtDate(ts){var d=new Date(ts);if(isNaN(d))return '';
   return d.getFullYear()+'.'+(d.getMonth()+1)+'.'+d.getDate()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
 function sendHeight(){try{parent.postMessage({type:'hinatoon-comments-height',height:document.documentElement.scrollHeight},'*');}catch(e){}}
 
-function canWrite(){return !!me&&isRegistered&&(normNick(me)==='히나툰'||(myPoints||0)>=200);}
+function canWrite(){return !!me&&isRegistered;}
 function hasBadWord(text){
   var bad=['씨발','시발','ㅅㅂ','병신','ㅂㅅ','개새끼','새끼','좆','지랄','미친놈','미친년','죽어라','꺼져','fuck','shit','bitch'];
   var low=text.toLowerCase().replace(/\s/g,'');
@@ -309,8 +309,7 @@ function hasBadWord(text){
   return false;
 }
 function gateHtml(){
-  if(!me||!isRegistered)return '<div class="htc-gate-inline">답글은 <b>닉네임을 등록한 독자</b>만 쓸 수 있어요.<br/><a href="https://tkdhkclzk.github.io/hina-study/attendance.html" target="_top">닉네임 등록하러 가기</a></div>';
-  return '<div class="htc-gate-inline">해골 계급은 답글을 쓸 수 없어요.<br/><b>별 계급(200점)부터</b> 답글을 쓸 수 있어요. 출석체크에서 포인트를 모아줘!<br/><a href="https://tkdhkclzk.github.io/hina-study/attendance.html" target="_top">출석체크 하러 가기</a></div>';
+  return '<div class="htc-gate-inline">답글은 <b>닉네임을 등록한 독자</b>만 쓸 수 있어요.<br/><a href="https://tkdhkclzk.github.io/hina-study/attendance.html" target="_top">닉네임 등록하러 가기</a></div>';
 }
 function replyFormHtml(parentId){
   if(!canWrite())return gateHtml();
@@ -337,11 +336,6 @@ function renderForm(registered){
   if(!me||!registered){
     w.innerHTML='<div class="htc-form htc-gate"><p>댓글은 <b>닉네임을 등록한 독자</b>만 쓸 수 있어요.<br/>출석체크에서 닉네임을 정하고 오면 계급이랑 같이 댓글이 달려요!</p>'
       +'<a href="https://tkdhkclzk.github.io/hina-study/attendance.html" target="_top">닉네임 등록하러 가기</a></div>';
-    sendHeight();return;
-  }
-  if(me&&registered&&normNick(me)!=='히나툰'&&(myPoints||0)<200){
-    w.innerHTML='<div class="htc-form htc-gate"><p>해골 계급은 댓글을 쓸 수 없어요.<br/><b>별 계급(200점)부터</b> 댓글을 쓸 수 있어요. 출석체크에서 포인트를 모아줘!</p>'
-      +'<a href="https://tkdhkclzk.github.io/hina-study/attendance.html" target="_top">출석체크 하러 가기</a></div>';
     sendHeight();return;
   }
   w.innerHTML='<div class="htc-form"><div class="htc-me"><span class="htc-badge" style="flex-basis:34px">'+badgeHtml(me,myPoints)+'</span>'
