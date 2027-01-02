@@ -267,8 +267,21 @@ window.HinaGlobal={isKorean:isKorean,lang:uiLang,country:country,flagSVG:flagSVG
   .ht-bar{height:11px;background:rgba(255,255,255,.22);border-radius:99px;margin:12px 4px 5px;overflow:hidden}
   .ht-bar i{display:block;height:100%;background:linear-gradient(90deg,#f7c948,#fb7185);border-radius:99px;transition:width .5s}
   .ht-next{font-size:13px;opacity:.92}
-  .ht-btn{width:100%;margin:10px 0 2px;background:linear-gradient(180deg,#f7c948,#d97706);color:#3b1d00;font-weight:900;font-size:15px;border:0;border-radius:12px;padding:9px;cursor:pointer}
-  .ht-btn:disabled{background:rgba(255,255,255,.25);color:#fff;cursor:default}
+/* 출석체크 3D 빨간 왕관 버튼 (A안) */
+  .hina3d-attend{position:relative;overflow:hidden;width:100%;margin:9px 0 10px;background:linear-gradient(180deg,#7c3aed,#4c1d95);color:#fff;border:0;border-radius:18px;padding:16px 20px;font-weight:900;font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:12px;box-shadow:0 8px 0 #2e1065,0 14px 24px rgba(76,29,149,.35),inset 0 2px 0 rgba(255,255,255,.4);transition:transform .08s,box-shadow .08s;-webkit-tap-highlight-color:transparent}
+  .hina3d-attend:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.28),transparent 45%);pointer-events:none}
+  .hina3d-attend:after{content:"";position:absolute;top:-40%;left:-70%;width:42%;height:180%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:rotate(20deg);animation:hina3dShine 2.4s infinite;pointer-events:none}
+  @keyframes hina3dShine{0%,55%{left:-70%}85%,100%{left:130%}}
+  .hina3d-attend:active:not(:disabled){transform:translateY(7px);box-shadow:0 1px 0 #2e1065,0 5px 12px rgba(76,29,149,.35),inset 0 2px 0 rgba(255,255,255,.4)}
+  .hina3d-attend:disabled{opacity:.65;cursor:default}
+  .hina3d-attend:disabled:after{animation:none}
+  .hina3d-crown{width:44px;height:44px;flex:0 0 44px;filter:drop-shadow(0 4px 4px rgba(0,0,0,.35));position:relative;z-index:1}
+  .hina3d-txt{position:relative;z-index:1;text-shadow:0 2px 3px rgba(0,0,0,.4)}
+  .hina3d-spark{position:absolute;color:#fff;text-shadow:0 0 8px #fff,0 0 16px #c4b5fd;animation:hina3dTw 1.5s infinite alternate;z-index:1;pointer-events:none}
+  .hina3d-s1{left:18px;top:10px;font-size:16px}.hina3d-s2{right:24px;top:12px;font-size:13px;animation-delay:.4s}.hina3d-s3{right:52px;bottom:9px;font-size:11px;animation-delay:.8s}
+  @keyframes hina3dTw{from{opacity:.35;transform:scale(.8)}to{opacity:1;transform:scale(1.2) rotate(20deg)}}
+  @media(prefers-reduced-motion:reduce){.hina3d-attend:after,.hina3d-spark{animation:none}}
+  .ht-btn{margin:14px 0 10px;font-size:17px}
   .ht-msg{margin-top:10px;background:rgba(255,255,255,.16);border-radius:12px;padding:10px;font-weight:800;font-size:14px}
   .ht-cal-ttl{font-weight:900;margin:12px 0 6px}
   .ht-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
@@ -298,7 +311,8 @@ window.HinaGlobal={isKorean:isKorean,lang:uiLang,country:country,flagSVG:flagSVG
     .ht-bar{height:15px;margin:16px 4px 7px}
     .ht-next{font-size:16px}
     #htTopNick{font-size:18px!important;padding:16px!important;border-radius:14px!important;margin-top:14px!important}
-    .ht-btn{font-size:20px;padding:16px;border-radius:16px;margin-top:16px}
+    .ht-btn{font-size:22px;padding:18px 22px;border-radius:18px;margin-top:18px}
+    .ht-btn .hina3d-crown{width:52px;height:52px;flex-basis:52px}
     .ht-msg{font-size:17px;padding:16px;border-radius:16px}
     .ht-cal-ttl{font-size:20px;margin:22px 0 10px}
     .ht-cal{gap:7px}
@@ -579,7 +593,7 @@ function rankBadge(rank,size){
       +'<div class="ht-pts">'+(lockedNick?lockedNick.replace(/[<>&"]/g,'')+' · ':'')+'Lv.'+(1+Math.floor(state.points/100))+' '+r.cur.name+' · '+state.points.toLocaleString()+'점<span id="htMyRank"></span> · 연속 '+state.streak+'일</div>'
       +'<div class="ht-bar"><i style="width:'+(state.points%100)+'%"></i></div><div class="ht-next">다음 레벨까지 '+(100-state.points%100)+'점 · '+nextTxt+'</div>'
       +((lockedNick||state.rankNick)?'':'<input id="htTopNick" type="text" maxlength="12" placeholder="닉네임 정하면 쌓인 포인트 바로 받아 (한글·영어·숫자 2~12자)" style="width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:0;margin:8px 0 2px;font-size:15px;text-align:center"/>')
-      +'<button type="button" id="htCheckBtn" class="ht-btn"'+(done?' disabled':'')+'>'+(done?'오늘 출석 완료! 내일 또 와줘':'오늘 출석하기 +30점 (달력 오늘 날짜를 눌러도 돼)')+'</button>'
+      +'<button type="button" id="htCheckBtn" class="ht-btn hina3d-attend"'+(done?' disabled':'')+'><span class="hina3d-spark hina3d-s1">✦</span><span class="hina3d-spark hina3d-s2">✦</span><span class="hina3d-spark hina3d-s3">✦</span><svg class="hina3d-crown" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="hinaRedCrownHt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fca5a5"/><stop offset="1" stop-color="#dc2626"/></linearGradient></defs><path d="M8 44L5 20l14 10L32 10l13 20 14-10-3 24z" fill="url(#hinaRedCrownHt)" stroke="#7f1d1d" stroke-width="2" stroke-linejoin="round"/><rect x="8" y="44" width="48" height="9" rx="4" fill="#dc2626"/><circle cx="32" cy="34" r="6" fill="#ef4444" stroke="#7f1d1d" stroke-width="2"/><circle cx="17" cy="38" r="4" fill="#b91c1c"/><circle cx="47" cy="38" r="4" fill="#b91c1c"/></svg><span class="hina3d-txt">'+(done?'오늘 출석 완료! 내일 또 와줘':'오늘 출석하기 +30점 (달력 오늘 날짜를 눌러도 돼)')+'</span></button>'
       +(msg?'<div class="ht-msg">'+msg+'</div>':'')
       +'<div class="ht-cal-ttl">'+y+'년 '+(m+1)+'월 출석달력 (포인트 30점)</div><div class="ht-cal">'+cal+'</div>'
       +'<div class="ht-all">'+all+'</div><div style="text-align:center;font-size:11px;opacity:.75;margin-top:2px">© 2027 히나툰 · 계급 배지 그림의 무단 복제·저장·재배포를 금지합니다</div>'
