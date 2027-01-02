@@ -742,13 +742,13 @@ function rankingHTML(list){
   if(!list.length)return '아직 순위가 없어요. 오늘 올리면 내일부터 보여요!';
   const medals=['🥇','🥈','🥉'];
   const topStyles=[
-    'display:block;background:linear-gradient(135deg,#f7c948,#f59e0b,#fde68a);color:#3b1d00;border-radius:12px;padding:3px 12px;margin:4px 0;font-size:19px;font-weight:900;box-shadow:0 0 10px rgba(247,201,72,.7),0 3px 10px rgba(0,0,0,.2)',
-    'display:block;background:linear-gradient(135deg,#e5e7eb,#c0c6d4,#f3f4f6);color:#1f2937;border-radius:12px;padding:9px 12px;margin:4px 0;font-size:20px;font-weight:900;box-shadow:0 0 10px rgba(192,198,212,.7)',
-    'display:block;background:linear-gradient(135deg,#f0b27a,#cd7f32,#f5c99b);color:#3a1f08;border-radius:12px;padding:9px 12px;margin:4px 0 8px;font-size:20px;font-weight:900;box-shadow:0 0 10px rgba(205,127,50,.6)'
+    'display:flex;align-items:center;background:linear-gradient(135deg,#f7c948,#f59e0b,#fde68a);color:#3b1d00;border-radius:12px;padding:3px 12px;margin:4px 0;font-size:19px;font-weight:900;box-shadow:0 0 10px rgba(247,201,72,.7),0 3px 10px rgba(0,0,0,.2)',
+    'display:flex;align-items:center;background:linear-gradient(135deg,#e5e7eb,#c0c6d4,#f3f4f6);color:#1f2937;border-radius:12px;padding:9px 12px;margin:4px 0;font-size:20px;font-weight:900;box-shadow:0 0 10px rgba(192,198,212,.7)',
+    'display:flex;align-items:center;background:linear-gradient(135deg,#f0b27a,#cd7f32,#f5c99b);color:#3a1f08;border-radius:12px;padding:9px 12px;margin:4px 0 8px;font-size:20px;font-weight:900;box-shadow:0 0 10px rgba(205,127,50,.6)'
   ];
   return list.map((x,i)=>{
-    const ri=rankInfo(x.points);const line='<span style="display:inline-block;width:52px;text-align:right;vertical-align:middle">'+((i+1)+'위')+'</span><span style="display:inline-block;width:44px;text-align:center;vertical-align:middle;line-height:0">'+rankBadge(ri.cur,38)+'</span> <b>'+x.nick.replace(/[<>&"]/g,'')+'</b> · '+x.points.toLocaleString()+'점';
-    return i<3?'<span style="'+topStyles[i]+'">'+line+'</span>':line;
+    const ri=rankInfo(x.points);const line='<span style="flex:0 0 52px;text-align:right">'+((i+1)+'위')+'</span><span style="flex:0 0 44px;display:flex;align-items:center;justify-content:center;line-height:0">'+rankBadge(ri.cur,({'3봉왕관':33,'금관':32,'은관':30,'동관':28,'달':26,'별':24,'해골':22}[ri.cur.name]||26))+'</span> <b>'+x.nick.replace(/[<>&"]/g,'')+'</b> · '+x.points.toLocaleString()+'점';
+    return '<span style="'+(i<3?topStyles[i]:'display:flex;align-items:center')+'">'+line+'</span>';
   }).join('<br>');
 }
 
