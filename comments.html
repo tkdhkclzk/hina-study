@@ -299,6 +299,11 @@ function renderForm(registered){
       +'<a href="https://tkdhkclzk.github.io/hina-study/attendance.html" target="_top">닉네임 등록하러 가기</a></div>';
     sendHeight();return;
   }
+  if(me&&registered&&normNick(me)!=='히나툰'&&(myPoints||0)<200){
+    w.innerHTML='<div class="htc-form htc-gate"><p>해골 계급은 댓글을 쓸 수 없어요.<br/><b>별 계급(200점)부터</b> 댓글을 쓸 수 있어요. 출석체크에서 포인트를 모아줘!</p>'
+      +'<a href="https://tkdhkclzk.github.io/hina-study/attendance.html" target="_top">출석체크 하러 가기</a></div>';
+    sendHeight();return;
+  }
   w.innerHTML='<div class="htc-form"><div class="htc-me"><span class="htc-badge" style="flex-basis:34px">'+badgeHtml(me,myPoints)+'</span>'
     +'<span>'+esc(me)+'</span><span class="htc-rank">'+esc(rankLabel(me,myPoints))+'</span></div>'
     +'<textarea id="htcText" maxlength="300" placeholder="댓글을 적어줘 (최대 300자)"></textarea>'
