@@ -740,9 +740,9 @@ function rankBadge(rank,size){
           var regSet={};
           (data.documents||[]).forEach(function(d){var f=d.fields||{};var a=(f.app||{}).stringValue;if((a==='hinatoon'||a==='hinatoon-pending')&&(f.season||{}).stringValue===seasonKey()){var nn=htNormNick((f.nick||{}).stringValue);if(nn&&nn!=='히나툰')regSet[nn]=1;}});
           var regCount=Object.keys(regSet).length;
-          var visits=0;
-          (data.documents||[]).forEach(function(d){if(d.name&&d.name.indexOf('hinatoon_visits')>=0){visits=Number(((d.fields||{}).points||{}).integerValue||0);}});
-          opEl.innerHTML='방문자수(출석 화면 누적): <b>'+visits.toLocaleString()+'회</b><br/>닉네임 등록 유저: <b>'+regCount.toLocaleString()+'명</b> (이번 시즌)';
+          var visits=0,ep1v=0,ep2v=0;
+          (data.documents||[]).forEach(function(d){if(!d.name)return;var pv=Number(((d.fields||{}).points||{}).integerValue||0);if(d.name.indexOf('hinatoon_visits')>=0)visits=pv;if(d.name.indexOf('hinatoon_ep1_views')>=0)ep1v=pv;if(d.name.indexOf('hinatoon_ep2_views')>=0)ep2v=pv;});
+          opEl.innerHTML='방문자수(출석 화면 누적): <b>'+visits.toLocaleString()+'회</b><br/>닉네임 등록 유저: <b>'+regCount.toLocaleString()+'명</b> (이번 시즌)<br/>1화 조회수: <b>'+ep1v.toLocaleString()+'회</b><br/>2화 조회수: <b>'+ep2v.toLocaleString()+'회</b>';
         }
         var allList=window.htRankLists[window.htRankTab]||[];
         var list=allList.slice(0,100);
