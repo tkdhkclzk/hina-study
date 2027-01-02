@@ -11,7 +11,18 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="히나스터디">
 <title>히나 언어퀴즈 | 히나스터디</title>
-<meta name="description" content="히나스터디 학생용 세계 언어 퀴즈. 한국어·영어·일본어·중국어·스페인어·프랑스어·독일어·베트남어·태국어 중 골라 풀고, 초급·중급·고급·트리플S급 난이도로 매번 다른 문제가 랜덤으로 나와요.">
+<meta name="description" content="한국어·영어·일본어·중국어·스페인어·프랑스어·독일어·베트남어·태국어를 퀴즈로 배우는 무료 언어 학습. Learn Korean and world languages with fun quizzes, ranks and daily challenges.">
+<link rel="canonical" href="https://tkdhkclzk.github.io/hina-study/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hina Study">
+<meta property="og:title" content="Hina Language Quiz | Learn Korean & World Languages">
+<meta property="og:description" content="Learn Korean, English, Japanese and more with free daily language quizzes. Earn points, climb ranks and challenge friends!">
+<meta property="og:url" content="https://tkdhkclzk.github.io/hina-study/">
+<meta property="og:image" content="https://tkdhkclzk.github.io/hina-study/icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Hina Language Quiz | Learn Korean & World Languages">
+<meta name="twitter:description" content="Free Korean and world-language quizzes with daily challenges, points and ranks.">
+<meta name="keywords" content="learn Korean,Korean quiz,language quiz,한국어 퀴즈,언어퀴즈,韓国語クイズ,韩语测验,aprender coreano,apprendre le coréen,Koreanisch lernen,học tiếng Hàn,เรียนภาษาเกาหลี">
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{overflow-x:hidden;max-width:100%}
@@ -20,6 +31,9 @@
   .brand{font-size:12px;letter-spacing:4px;color:#0b7a55;font-weight:900}
   h1{font-size:36px;font-weight:950;margin:6px 0 8px;letter-spacing:-.5px}
   .sub{color:#52627d;font-size:13px;line-height:1.7}
+  .uilangs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:14px auto 0;max-width:540px}
+  .uilang{border:1.5px solid #cbd5e1;background:rgba(255,255,255,.88);color:#334155;border-radius:999px;padding:7px 10px;font-size:12.5px;font-weight:850;cursor:pointer}
+  .uilang.selected{border-color:#0b7a55;background:#0b7a55;color:#fff}
   main{width:100%;max-width:540px;min-width:0;margin-top:20px}
   .card{min-width:0;overflow:hidden;background:rgba(255,255,255,.94);border:1px solid #dbe7f5;border-radius:24px;padding:24px 22px;box-shadow:0 12px 32px rgba(23,35,59,.08);margin-bottom:14px}
   .intro{text-align:center;line-height:1.65;font-size:15px;color:#33415c}
@@ -274,27 +288,28 @@
 <body>
 <header>
   <div class="brand">HINA STUDY</div>
-  <h1>히나 언어퀴즈</h1>
+  <h1 id="mainTitle">히나 언어퀴즈</h1>
   <div class="sub" id="subLangs">영어 · 일본어 · 한국어 · 중국어 · 스페인어 · 프랑스어 · 독일어 · 베트남어 · 태국어<br>초급 · 중급 · 고급 · 트리플S급 · 매번 다른 문제 10개</div>
+  <nav class="uilangs" id="uiLangs" aria-label="Display language"></nav>
 </header>
 <main>
   <section class="card" id="home">
     <div class="savecode" id="rankingBox">
-      <h2>🏆 시즌 랭킹 TOP 10</h2>
-      <p style="font-size:14px;line-height:1.6;margin:6px 0">닉네임을 정해야 포인트를 받을 수 있어요! 닉네임을 정하고 출석하면 랭킹에 자동으로 올라가고, 포인트를 받을 때마다 자동 반영돼요. 랭킹은 매일 밤 12시에 갱신되고, 오늘 점수는 내일 목록에 반영돼요.</p>
+      <h2 id="rankTitle">🏆 시즌 랭킹 TOP 10</h2>
+      <p id="rankIntro" style="font-size:14px;line-height:1.6;margin:6px 0">닉네임을 정해야 포인트를 받을 수 있어요! 닉네임을 정하고 출석하면 랭킹에 자동으로 올라가고, 포인트를 받을 때마다 자동 반영돼요. 랭킹은 매일 밤 12시에 갱신되고, 오늘 점수는 내일 목록에 반영돼요.</p>
       <div class="study-operator"><span class="study-opspark" style="animation-delay:0s">✦</span> <svg width="34" height="34" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="htDiaBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#bdeaff"/><stop offset=".62" stop-color="#5cc8f5"/><stop offset=".85" stop-color="#dff6ff"/><stop offset="1" stop-color="#38a8dd"/></linearGradient><linearGradient id="htDiaBand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#8fdcff"/><stop offset="1" stop-color="#2b93c9"/></linearGradient><radialGradient id="htDiaOrb" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#c9f1ff"/><stop offset="1" stop-color="#38a8dd"/></radialGradient></defs><g class="rankrays" fill="#bae6fd" opacity=".3"><path d="M60 6 L65 34 L55 34Z" transform="rotate(0 60 58)"/><path d="M60 6 L65 34 L55 34Z" transform="rotate(30 60 58)"/><path d="M60 6 L65 34 L55 34Z" transform="rotate(60 60 58)"/><path d="M60 6 L65 34 L55 34Z" transform="rotate(90 60 58)"/><path d="M60 6 L65 34 L55 34Z" transform="rotate(120 60 58)"/><path d="M60 6 L65 34 L55 34Z" transform="rotate(150 60 58)"/><path d="M60 6 L65 34 L55 34Z" transform="rotate(180 60 58)"/><path d="M60 6 L65 34 L55 34Z" transform="rotate(210 60 58)"/><path d="M60 6 L65 34 L55 34Z" transform="rotate(240 60 58)"/><path d="M60 6 L65 34 L55 34Z" transform="rotate(270 60 58)"/><path d="M60 6 L65 34 L55 34Z" transform="rotate(300 60 58)"/><path d="M60 6 L65 34 L55 34Z" transform="rotate(330 60 58)"/></g><ellipse cx="60" cy="109" rx="40" ry="6.5" fill="rgba(0,0,0,.35)"/><path d="M16 94 L11 24 L42 54 L60 10 L78 54 L109 24 L104 94Z" fill="url(#htDiaBody)" stroke="#eaf9ff" stroke-width="3.6" stroke-linejoin="round"/><path d="M11 24 L42 54 L34 94 L16 94Z" fill="#ffffff" opacity=".45"/><path d="M60 10 L42 54 L60 94Z" fill="#ffffff" opacity=".5"/><path d="M60 10 L78 54 L60 94Z" fill="#0369a1" opacity=".22"/><path d="M109 24 L104 94 L86 94 L78 54Z" fill="#0369a1" opacity=".28"/><path d="M25 66 L38 56 L36 88 L23 88Z" fill="#7dd3fc" stroke="#eaf9ff" stroke-width="2" stroke-linejoin="round" opacity=".85"/><path d="M95 66 L82 56 L84 88 L97 88Z" fill="#38bdf8" stroke="#eaf9ff" stroke-width="2" stroke-linejoin="round" opacity=".85"/><polygon points="11,8 18,18 11,28 4,18" fill="url(#htDiaOrb)" stroke="#ffffff" stroke-width="2.2"/><polygon points="109,8 116,18 109,28 102,18" fill="url(#htDiaOrb)" stroke="#ffffff" stroke-width="2.2"/><polygon points="60,-2 69,9 60,20 51,9" fill="url(#htDiaOrb)" stroke="#ffffff" stroke-width="2.4"/><path d="M51 9 H69 M60 -2 V20" stroke="#ffffff" stroke-width="1.3" opacity=".8"/><path d="M60 34 L76 58 L60 84 L44 58Z" fill="url(#htDiaOrb)" stroke="#ffffff" stroke-width="2.6" stroke-linejoin="round"/><path d="M44 58 H76 M60 34 V84 M44 58 L60 44 L76 58" stroke="#ffffff" stroke-width="1.5" fill="none" opacity=".75"/><circle cx="55" cy="49" r="3.2" fill="#ffffff"/><rect x="14" y="88" width="92" height="15" fill="url(#htDiaBand)" stroke="#eaf9ff" stroke-width="3.2"/><rect x="14" y="88" width="92" height="6" fill="#ffffff" opacity=".45"/><polygon points="34,90 38,95.5 34,101 30,95.5" fill="#ffffff"/><polygon points="60,89 65,95.5 60,102 55,95.5" fill="#ffffff"/><polygon points="86,90 90,95.5 86,101 82,95.5" fill="#ffffff"/><path class="rankspark goldspark" style="animation-delay:0s" d="M12 10 l3 8.6 8.6 3 -8.6 3 -3 8.6 -3-8.6 -8.6-3 8.6-3Z" fill="#ffffff"/><path class="rankspark goldspark" style="animation-delay:.16s" d="M108 12 l2.6 7.5 7.5 2.6 -7.5 2.6 -2.6 7.5 -2.6-7.5 -7.5-2.6 7.5-2.6Z" fill="#e0f7ff"/><path class="rankspark goldspark" style="animation-delay:.32s" d="M100 92 l3 8.6 8.6 3 -8.6 3 -3 8.6 -3-8.6 -8.6-3 8.6-3Z" fill="#ffffff"/><path class="rankspark goldspark" style="animation-delay:.48s" d="M18 94 l2.4 7 7 2.4 -7 2.4 -2.4 7 -2.4-7 -7-2.4 7-2.4Z" fill="#e0f7ff"/><path class="rankspark goldspark" style="animation-delay:.24s" d="M34 30 l1.8 5.2 5.2 1.8 -5.2 1.8 -1.8 5.2 -1.8-5.2 -5.2-1.8 5.2-1.8Z" fill="#ffffff"/><path class="rankspark goldspark" style="animation-delay:.4s" d="M86 30 l1.8 5.2 5.2 1.8 -5.2 1.8 -1.8 5.2 -1.8-5.2 -5.2-1.8 5.2-1.8Z" fill="#ffffff"/></svg> 운영자 · 히나스터디 <span class="study-opspark" style="animation-delay:.24s">✦</span> <span class="study-opspark" style="animation-delay:.48s">✦</span></div>
       <div class="savecodebtns"><button type="button" id="homeShareBtn">💌 친구에게 공유 +20점</button></div>
       <div id="nickNote" style="font-size:12.5px;line-height:1.6;margin-top:8px;opacity:.9">닉네임은 한글·영어·숫자 2~12자, 띄어쓰기·특수문자는 안 돼요. 시즌마다 한 사람당 1개만 만들 수 있으니 신중히 정해 주세요!</div>
-      <div style="font-size:12.5px;line-height:1.6;margin-top:4px;opacity:.9">닉네임을 정한 뒤 공유를 완료하면 하루 한 번 +20점!</div>
+      <div id="shareNote" style="font-size:12.5px;line-height:1.6;margin-top:4px;opacity:.9">닉네임을 정한 뒤 공유를 완료하면 하루 한 번 +20점!</div>
       <div id="rankList" style="font-size:19px;font-weight:700;line-height:1.9;margin-top:8px">랭킹을 불러오는 중이에요…</div>
       <button type="button" id="rankMoreBtn" onclick="toggleRankMore()" style="display:none;margin-top:10px;background:rgba(124,58,237,.14);color:inherit;border:1px solid rgba(124,58,237,.45);border-radius:10px;padding:8px 16px;font-weight:900;font-size:14px;cursor:pointer">랭킹 100위까지 보기</button>
       <div id="prevSeasonRecord" style="font-size:15px;font-weight:800;line-height:1.6;margin-top:6px"></div>
     </div>
-    <p class="intro">풀고 싶은 언어를 골라주세요.<br><b>다른 언어는 우측 화살표</b>를 눌러보세요.</p>
+    <p class="intro" id="chooseIntro">풀고 싶은 언어를 골라주세요.<br><b>다른 언어는 우측 화살표</b>를 눌러보세요.</p>
     <div class="langwrap" id="langWrap"><div id="mainLangs"></div><button class="langarrow" id="langToggle" aria-label="다른 언어 보기" aria-expanded="false">›</button></div>
     <div class="otherlangs hidden" id="otherLangs"></div>
     <p class="langhint" id="langHint"></p>
-    <div class="label">난이도</div>
+    <div class="label" id="levelLabel">난이도</div>
     <div class="levels" id="levels">
       <button class="level selected" data-level="전체">전체</button>
       <button class="level" data-level="초급">초급</button>
@@ -305,16 +320,16 @@
     <div class="note" id="poolNote"></div>
     <button class="btn" id="startBtn">퀴즈 시작하기</button>
     <div class="streak" id="streakBox"></div>
-    <div class="label">재미 모드</div>
+    <div class="label" id="modeLabel">재미 모드</div>
     <div class="modes">
       <button class="modebtn daily" id="dailyBtn">⚡ 오늘의 1분 단어 배틀<small id="dailyNote">오늘의 문제 10개 · 문제당 6초 · 친구와 같은 문제</small></button>
-      <button class="modebtn" id="listenBtn">🎧 발음 듣고 고르기<small>소리만 듣고 뜻 맞히기</small></button>
-      <button class="modebtn" id="orderBtn">🧩 문장 순서 맞추기<small>조각을 눌러 문장 완성</small></button>
+      <button class="modebtn" id="listenBtn"><span id="listenTitle">🎧 발음 듣고 고르기</span><small id="listenSub">소리만 듣고 뜻 맞히기</small></button>
+      <button class="modebtn" id="orderBtn"><span id="orderTitle">🧩 문장 순서 맞추기</span><small id="orderSub">조각을 눌러 문장 완성</small></button>
       <button class="modebtn" id="wrongBtn" style="grid-column:1/-1">⚔️ 틀린 단어 복습전</button>
     </div>
     <button class="reset" id="resetBtn">학습 기록 초기화</button>
     <div class="savecode commentbox" id="commentBox">
-      <h2>💬 댓글</h2>
+      <h2 id="commentTitle">💬 댓글</h2>
       <p class="comment-gate" id="commentGate">댓글을 불러오는 중이에요…</p>
       <textarea class="comment-input" id="commentText" maxlength="200" placeholder="댓글을 남겨보세요 (200자까지)" aria-label="댓글 입력"></textarea>
       <div class="comment-row">
@@ -326,7 +341,7 @@
       <button type="button" class="comment-refresh" id="commentRefreshBtn">🔄 댓글 새로고침</button>
     </div>
     <div class="savecode" id="saveCodeBox">
-      <h2>🔁 모바일·PC 계급 연동해서 이어가기</h2>
+      <h2 id="saveTitle">🔁 모바일·PC 계급 연동해서 이어가기</h2>
       <textarea id="saveCodeText" placeholder="저장 코드 붙여넣기" aria-label="저장 코드"></textarea>
       <div class="savecodebtns">
         <button type="button" id="saveCodeSendBtn">📤 코드 보내기</button>
@@ -370,9 +385,9 @@
     <button class="btn secondary" id="homeBtn">🏠 홈으로</button>
   </section>
 
-  <div class="sponsor"><b>스폰서 슬롯</b>학생에게 도움이 되는 광고가 들어갈 자리예요</div>
+  <div class="sponsor"><b id="sponsorTitle">스폰서 슬롯</b><span id="sponsorText">학생에게 도움이 되는 광고가 들어갈 자리예요</span></div>
 </main>
-<footer>히나스터디 · 히나 언어퀴즈<br>© 2027 히나스터디. 모든 콘텐츠의 무단 복제·배포를 금지합니다.</footer>
+<footer id="footerText">히나스터디 · 히나 언어퀴즈<br>© 2027 히나스터디. 모든 콘텐츠의 무단 복제·배포를 금지합니다.</footer>
 
 <script src="questions.js"></script>
 <script>
@@ -389,15 +404,117 @@ const LANGS={
   vi:{name:'베트남어',flag:'🇻🇳',speech:'vi-VN'},
   th:{name:'태국어',flag:'🇹🇭',speech:'th-TH'}
 };
-// 브라우저 언어가 한국어면 현지어인 한국어 퀴즈는 숨긴다.
-const browserLang=(navigator.language||(navigator.languages&&navigator.languages[0])||'').toLowerCase();
-const hideKorean=browserLang.startsWith('ko');
-const MAIN_LANGS=hideKorean?['en','ja']:['en','ja','ko'];
-let selectedLang=hideKorean?'en':'ko', selectedLevel='전체', othersOpen=false;
-if(hideKorean){
-  $('langWrap').classList.add('two-main');
-  $('subLangs').innerHTML='영어 · 일본어 · 중국어 · 스페인어 · 프랑스어 · 독일어 · 베트남어 · 태국어<br>초급 · 중급 · 고급 · 트리플S급 · 매번 다른 문제 10개';
+const I18N={
+ko:{title:'히나 언어퀴즈 | 히나스터디',h1:'히나 언어퀴즈',desc:'한국어·영어·일본어·중국어·스페인어·프랑스어·독일어·베트남어·태국어를 퀴즈로 배우는 무료 언어 학습',sub:'영어 · 일본어 · 중국어 · 스페인어 · 프랑스어 · 독일어 · 베트남어 · 태국어<br>초급 · 중급 · 고급 · 트리플S급 · 매번 다른 문제 10개',choose:'풀고 싶은 언어를 골라주세요.<br><b>다른 언어는 우측 화살표</b>를 눌러보세요.',level:'난이도',levels:{'전체':'전체','초급':'초급','중급':'중급','고급':'고급','트리플S급':'트리플S급'},start:'퀴즈 시작하기',modes:'재미 모드',daily:'⚡ 오늘의 1분 단어 배틀',dailySub:'오늘의 문제 10개 · 문제당 6초 · 친구와 같은 문제',listen:'🎧 발음 듣고 고르기',listenSub:'소리만 듣고 뜻 맞히기',order:'🧩 문장 순서 맞추기',orderSub:'조각을 눌러 문장 완성',wrong:'⚔️ 틀린 단어 복습전',wrongNone:'아직 틀린 문제가 없어요',wrongCount:n=>'틀린 문제 '+n+'개만 다시 나와요',reset:'학습 기록 초기화',home:'🏠 홈으로',speak:'🔊 발음 듣기',speakAgain:'🔊 다시 듣기',speakSentence:'🔊 완성 문장 듣기 (힌트)',quit:'그만하고 처음으로',next:'다음 문제',result:'결과 보기',again:'새 문제로 다시 풀기',retryWrong:'틀린 문제만 다시 풀기',shareScore:'📤 점수 공유하기',shareFriend:'💌 친구에게 공유 +20점',rankTitle:'🏆 시즌 랭킹 TOP 10',comment:'💬 댓글',commentPh:'댓글을 남겨보세요 (200자까지)',commentSubmit:'댓글 등록',commentRefresh:'🔄 댓글 새로고침',save:'🔁 모바일·PC 계급 연동해서 이어가기',savePh:'저장 코드 붙여넣기',saveSend:'📤 코드 보내기',saveCopy:'📋 코드 복사',saveImport:'✅ 이어하기',sponsor:'스폰서 슬롯',sponsorText:'학생에게 도움이 되는 광고가 들어갈 자리예요',footer:'히나스터디 · 히나 언어퀴즈<br>© 2027 히나스터디. 모든 콘텐츠의 무단 복제·배포를 금지합니다.',newLeft:(a,b)=>'새 문제 '+a+'개 남음<br>'+b,best:n=>'최고 '+n+' / 10',noRecord:'아직 기록 없음',otherHint:'중국어·스페인어 등 다른 언어는 우측 화살표를 눌러보세요.',otherOpen:'다른 언어를 골라보세요. 화살표를 다시 누르면 접혀요.',selected:n=>'선택 중: '+n+' · 다른 언어는 우측 화살표를 눌러보세요.',pool:(l,v,n,u)=>'<b>'+l+' · '+v+'</b> 문제 '+n+'개 중 새 문제가 <b>'+u+'개</b> 남았어요.',poolAll:'<br>이번 10문제는 전부 새 문제로 나와요.',poolRepeat:'<br>새 문제가 모자란 만큼 가장 오래전에 푼 문제부터 다시 나와요.',hard:'<br>🔥 최고 난이도예요. 고급 어휘와 미묘한 뜻 차이를 묻습니다.',sec:'초',listenQ:'🎧 발음을 듣고 알맞은 뜻을 골라보세요.',orderQ:'🧩 조각을 순서대로 눌러 문장을 완성해 보세요.',correct:'⭕ 정답! ',timeout:'❌ 시간 초과! ',wrongMsg:'❌ 아쉬워요! ',answer:'정답',heard:'들은 말',sentence:'완성 문장',review:'복습',modeNames:{normal:'언어퀴즈',daily:'오늘의 1분 단어 배틀',wrong:'틀린 단어 복습전',listen:'발음 듣고 고르기',order:'문장 순서 맞추기'},shareText:'언어퀴즈 풀고 왕관 계급 올려봐! 👑',challenge:'너도 도전해봐!',vocab:'단어',meaning:w=>'「'+w+'」의 뜻은 무엇일까요?',explain:(w,m)=>'「'+w+'」는 “'+m+'”라는 뜻이에요.'},
+en:{title:'Hina Language Quiz | Learn Korean & World Languages',h1:'Hina Language Quiz',desc:'Learn Korean, English, Japanese, Chinese, Spanish, French, German, Vietnamese and Thai with free daily quizzes, points and ranks.',sub:'Korean · English · Japanese · Chinese · Spanish · French · German · Vietnamese · Thai<br>Beginner to Triple-S · 10 new questions every time',choose:'Choose a language to learn.<br><b>Tap the arrow</b> for more languages.',level:'Difficulty',levels:{'전체':'All','초급':'Beginner','중급':'Intermediate','고급':'Advanced','트리플S급':'Triple-S'},start:'Start Quiz',modes:'Fun Modes',daily:'⚡ 1-Minute Word Battle',dailySub:'10 questions today · 6 seconds each · Same as friends',listen:'🎧 Listen & Choose',listenSub:'Hear it and pick the meaning',order:'🧩 Sentence Order',orderSub:'Tap pieces to build the sentence',wrong:'⚔️ Review Wrong Words',wrongNone:'No wrong questions yet',wrongCount:n=>'Only your '+n+' wrong questions',reset:'Reset learning records',home:'🏠 Home',speak:'🔊 Listen',speakAgain:'🔊 Listen again',speakSentence:'🔊 Hear the sentence (hint)',quit:'Quit and go home',next:'Next question',result:'See result',again:'Play new questions',retryWrong:'Retry wrong questions',shareScore:'📤 Share score',shareFriend:'💌 Share with friends +20 pts',rankTitle:'🏆 Season Ranking TOP 10',comment:'💬 Comments',commentPh:'Leave a comment (up to 200 characters)',commentSubmit:'Post comment',commentRefresh:'🔄 Refresh comments',save:'🔁 Continue on mobile & PC',savePh:'Paste your save code',saveSend:'📤 Send code',saveCopy:'📋 Copy code',saveImport:'✅ Continue',sponsor:'Sponsor',sponsorText:'A space for ads that help learners',footer:'Hina Study · Hina Language Quiz<br>© 2027 Hina Study. All rights reserved.',newLeft:(a,b)=>a+' new questions left<br>'+b,best:n=>'Best '+n+' / 10',noRecord:'No record yet',otherHint:'Tap the arrow for Chinese, Spanish and more languages.',otherOpen:'Choose another language. Tap the arrow again to close.',selected:n=>'Selected: '+n+' · Tap the arrow for more languages.',pool:(l,v,n,u)=>'<b>'+l+' · '+v+'</b>: <b>'+u+'</b> new questions out of '+n+'.',poolAll:'<br>All 10 questions this time are new.',poolRepeat:'<br>Older questions return when new ones run out.',hard:'<br>🔥 Highest difficulty: advanced words and subtle meanings.',sec:'s',listenQ:'🎧 Listen and choose the correct meaning.',orderQ:'🧩 Tap the pieces in order to complete the sentence.',correct:'⭕ Correct! ',timeout:'❌ Time up! ',wrongMsg:'❌ Not quite! ',answer:'Answer',heard:'You heard',sentence:'Sentence',review:'Review',modeNames:{normal:'Language Quiz',daily:'1-Minute Word Battle',wrong:'Wrong Word Review',listen:'Listen & Choose',order:'Sentence Order'},shareText:'Play the language quiz and climb the crown ranks! 👑',challenge:'Try it too!',vocab:'Vocabulary',meaning:w=>'What does “'+w+'” mean?',explain:(w,m)=>'“'+w+'” means “'+m+'”.'},
+ja:{title:'ヒナ言語クイズ | 韓国語と世界言語を学ぼう',h1:'ヒナ言語クイズ',desc:'韓国語・英語・日本語・中国語など9言語を無料クイズで学べます。毎日挑戦してポイントと階級を上げよう。',sub:'韓国語 · 英語 · 日本語 · 中国語 · スペイン語 · フランス語 · ドイツ語 · ベトナム語 · タイ語<br>初級からトリプルS級 · 毎回新しい10問',choose:'学びたい言語を選んでください。<br><b>右の矢印</b>で他の言語も見られます。',level:'難易度',levels:{'전체':'すべて','초급':'初級','중급':'中級','고급':'上級','트리플S급':'トリプルS級'},start:'クイズ開始',modes:'楽しいモード',daily:'⚡ 今日の1分単語バトル',dailySub:'今日の10問 · 1問6秒 · 友達と同じ問題',listen:'🎧 発音を聞いて選ぶ',listenSub:'音だけ聞いて意味を当てる',order:'🧩 文の順番クイズ',orderSub:'ピースを押して文を完成',wrong:'⚔️ 間違えた単語の復習',wrongNone:'まだ間違えた問題はありません',wrongCount:n=>'間違えた'+n+'問だけ出ます',reset:'学習記録をリセット',home:'🏠 ホーム',speak:'🔊 発音を聞く',speakAgain:'🔊 もう一度聞く',speakSentence:'🔊 完成文を聞く（ヒント）',quit:'やめてホームへ',next:'次の問題',result:'結果を見る',again:'新しい問題で再挑戦',retryWrong:'間違えた問題だけ再挑戦',shareScore:'📤 スコアを共有',shareFriend:'💌 友達に共有 +20点',rankTitle:'🏆 シーズンランキング TOP 10',comment:'💬 コメント',commentPh:'コメントを書いてください（200文字まで）',commentSubmit:'コメント投稿',commentRefresh:'🔄 コメント更新',save:'🔁 モバイル・PCで引き継ぐ',savePh:'セーブコードを貼り付け',saveSend:'📤 コードを送る',saveCopy:'📋 コードをコピー',saveImport:'✅ 引き継ぐ',sponsor:'スポンサー',sponsorText:'学習者に役立つ広告のスペースです',footer:'ヒナスタディ · ヒナ言語クイズ<br>© 2027 ヒナスタディ. 無断転載を禁止します。',newLeft:(a,b)=>'新しい問題が'+a+'問<br>'+b,best:n=>'最高 '+n+' / 10',noRecord:'まだ記録なし',otherHint:'中国語・スペイン語などは右の矢印を押してください。',otherOpen:'他の言語を選んでください。矢印をもう一度押すと閉じます。',selected:n=>'選択中: '+n+' · 他の言語は右の矢印から。',pool:(l,v,n,u)=>'<b>'+l+' · '+v+'</b> 全'+n+'問中、新しい問題が<b>'+u+'問</b>あります。',poolAll:'<br>今回の10問はすべて新しい問題です。',poolRepeat:'<br>新しい問題が足りない分は古い問題から出ます。',hard:'<br>🔥 最高難易度です。上級語彙と微妙な意味の違いを聞きます。',sec:'秒',listenQ:'🎧 発音を聞いて正しい意味を選んでください。',orderQ:'🧩 ピースを順番に押して文を完成してください。',correct:'⭕ 正解！ ',timeout:'❌ 時間切れ！ ',wrongMsg:'❌ 残念！ ',answer:'正解',heard:'聞いた言葉',sentence:'完成文',review:'復習',modeNames:{normal:'言語クイズ',daily:'今日の1分単語バトル',wrong:'間違えた単語の復習',listen:'発音を聞いて選ぶ',order:'文の順番クイズ'},shareText:'言語クイズで王冠階級を上げよう！ 👑',challenge:'あなたも挑戦してね！',vocab:'単語',meaning:w=>'「'+w+'」の意味は何ですか？',explain:(w,m)=>'「'+w+'」は「'+m+'」という意味です。'},
+zh:{title:'Hina 语言测验 | 学习韩语和世界语言',h1:'Hina 语言测验',desc:'免费学习韩语、英语、日语、中文等9种语言。每天答题赚积分，提升等级。',sub:'韩语 · 英语 · 日语 · 中文 · 西班牙语 · 法语 · 德语 · 越南语 · 泰语<br>初级到三S级 · 每次10道新题',choose:'请选择想学的语言。<br><b>点击右侧箭头</b>查看更多语言。',level:'难度',levels:{'전체':'全部','초급':'初级','중급':'中级','고급':'高级','트리플S급':'三S级'},start:'开始测验',modes:'趣味模式',daily:'⚡ 今日1分钟单词战',dailySub:'今日10题 · 每题6秒 · 与朋友同题',listen:'🎧 听发音选意思',listenSub:'只听声音猜意思',order:'🧩 句子排序',orderSub:'点击碎片拼成句子',wrong:'⚔️ 错词复习',wrongNone:'还没有错题',wrongCount:n=>'只出'+n+'道错题',reset:'重置学习记录',home:'🏠 首页',speak:'🔊 听发音',speakAgain:'🔊 再听一次',speakSentence:'🔊 听完整句（提示）',quit:'退出回首页',next:'下一题',result:'查看结果',again:'换新题再玩',retryWrong:'只重做错题',shareScore:'📤 分享成绩',shareFriend:'💌 分享给朋友 +20分',rankTitle:'🏆 赛季排名 TOP 10',comment:'💬 评论',commentPh:'写下评论（最多200字）',commentSubmit:'发布评论',commentRefresh:'🔄 刷新评论',save:'🔁 手机·电脑同步进度',savePh:'粘贴存档代码',saveSend:'📤 发送代码',saveCopy:'📋 复制代码',saveImport:'✅ 继续',sponsor:'赞助',sponsorText:'为学习者提供帮助的广告位',footer:'Hina Study · Hina 语言测验<br>© 2027 Hina Study. 保留所有权利。',newLeft:(a,b)=>'还剩'+a+'道新题<br>'+b,best:n=>'最高 '+n+' / 10',noRecord:'暂无记录',otherHint:'点击右侧箭头查看中文、西班牙语等语言。',otherOpen:'请选择其他语言。再点箭头可收起。',selected:n=>'已选：'+n+' · 点击箭头查看更多语言。',pool:(l,v,n,u)=>'<b>'+l+' · '+v+'</b> 共'+n+'题，还有<b>'+u+'</b>道新题。',poolAll:'<br>本次10题全是新题。',poolRepeat:'<br>新题不足时将从旧题开始重复。',hard:'<br>🔥 最高难度：高级词汇和细微词义。',sec:'秒',listenQ:'🎧 听发音，选择正确意思。',orderQ:'🧩 按顺序点击碎片，完成句子。',correct:'⭕ 答对了！ ',timeout:'❌ 时间到！ ',wrongMsg:'❌ 很可惜！ ',answer:'答案',heard:'听到的词',sentence:'完整句',review:'复习',modeNames:{normal:'语言测验',daily:'今日1分钟单词战',wrong:'错词复习',listen:'听发音选意思',order:'句子排序'},shareText:'来玩语言测验，提升皇冠等级！ 👑',challenge:'你也来挑战！',vocab:'单词',meaning:w=>'“'+w+'”是什么意思？',explain:(w,m)=>'“'+w+'”的意思是“'+m+'”。'},
+es:{title:'Hina Quiz de Idiomas | Aprende coreano y más',h1:'Hina Quiz de Idiomas',desc:'Aprende coreano, inglés, japonés y más con quizzes gratuitos diarios, puntos y rangos.',sub:'Coreano · Inglés · Japonés · Chino · Español · Francés · Alemán · Vietnamita · Tailandés<br>De principiante a Triple-S · 10 preguntas nuevas',choose:'Elige un idioma para aprender.<br><b>Toca la flecha</b> para ver más idiomas.',level:'Dificultad',levels:{'전체':'Todo','초급':'Principiante','중급':'Intermedio','고급':'Avanzado','트리플S급':'Triple-S'},start:'Empezar quiz',modes:'Modos divertidos',daily:'⚡ Batalla de palabras de 1 minuto',dailySub:'10 preguntas hoy · 6 segundos cada una',listen:'🎧 Escucha y elige',listenSub:'Escucha y adivina el significado',order:'🧩 Ordena la frase',orderSub:'Toca las piezas para formar la frase',wrong:'⚔️ Repasar errores',wrongNone:'Aún no hay errores',wrongCount:n=>'Solo tus '+n+' errores',reset:'Borrar registros',home:'🏠 Inicio',speak:'🔊 Escuchar',speakAgain:'🔊 Escuchar otra vez',speakSentence:'🔊 Escuchar la frase (pista)',quit:'Salir e ir al inicio',next:'Siguiente pregunta',result:'Ver resultado',again:'Nuevas preguntas',retryWrong:'Repetir errores',shareScore:'📤 Compartir puntuación',shareFriend:'💌 Compartir +20 pts',rankTitle:'🏆 Ranking de temporada TOP 10',comment:'💬 Comentarios',commentPh:'Escribe un comentario (200 caracteres)',commentSubmit:'Publicar',commentRefresh:'🔄 Actualizar comentarios',save:'🔁 Continuar en móvil y PC',savePh:'Pega tu código',saveSend:'📤 Enviar código',saveCopy:'📋 Copiar código',saveImport:'✅ Continuar',sponsor:'Patrocinador',sponsorText:'Espacio para anuncios útiles',footer:'Hina Study · Hina Quiz de Idiomas<br>© 2027 Hina Study.',newLeft:(a,b)=>a+' preguntas nuevas<br>'+b,best:n=>'Mejor '+n+' / 10',noRecord:'Sin récord',otherHint:'Toca la flecha para más idiomas.',otherOpen:'Elige otro idioma. Toca la flecha para cerrar.',selected:n=>'Seleccionado: '+n,pool:(l,v,n,u)=>'<b>'+l+' · '+v+'</b>: <b>'+u+'</b> preguntas nuevas de '+n+'.',poolAll:'<br>Las 10 preguntas son nuevas.',poolRepeat:'<br>Las preguntas antiguas vuelven si faltan nuevas.',hard:'<br>🔥 Dificultad máxima.',sec:'s',listenQ:'🎧 Escucha y elige el significado correcto.',orderQ:'🧩 Toca las piezas en orden.',correct:'⭕ ¡Correcto! ',timeout:'❌ ¡Tiempo! ',wrongMsg:'❌ Casi. ',answer:'Respuesta',heard:'Escuchaste',sentence:'Frase',review:'Repaso',modeNames:{normal:'Quiz de idiomas',daily:'Batalla de 1 minuto',wrong:'Repasar errores',listen:'Escucha y elige',order:'Ordena la frase'},shareText:'¡Juega y sube de rango corona! 👑',challenge:'¡Inténtalo tú también!',vocab:'Vocabulario',meaning:w=>'¿Qué significa “'+w+'”?',explain:(w,m)=>'“'+w+'” significa “'+m+'”.'},
+fr:{title:'Hina Quiz de Langues | Apprenez le coréen',h1:'Hina Quiz de Langues',desc:'Apprenez le coréen, l’anglais, le japonais et plus avec des quiz gratuits quotidiens.',sub:'Coréen · Anglais · Japonais · Chinois · Espagnol · Français · Allemand · Vietnamien · Thaï<br>Débutant à Triple-S · 10 nouvelles questions',choose:'Choisissez une langue à apprendre.<br><b>Touchez la flèche</b> pour plus de langues.',level:'Difficulté',levels:{'전체':'Tout','초급':'Débutant','중급':'Intermédiaire','고급':'Avancé','트리플S급':'Triple-S'},start:'Commencer le quiz',modes:'Modes amusants',daily:'⚡ Bataille de mots en 1 minute',dailySub:'10 questions · 6 secondes chacune',listen:'🎧 Écouter et choisir',listenSub:'Écoutez et devinez le sens',order:'🧩 Ordre de la phrase',orderSub:'Touchez les morceaux dans l’ordre',wrong:'⚔️ Réviser les erreurs',wrongNone:'Aucune erreur pour le moment',wrongCount:n=>'Vos '+n+' erreurs seulement',reset:'Réinitialiser',home:'🏠 Accueil',speak:'🔊 Écouter',speakAgain:'🔊 Réécouter',speakSentence:'🔊 Écouter la phrase (indice)',quit:'Quitter',next:'Question suivante',result:'Voir le résultat',again:'Nouvelles questions',retryWrong:'Refaire les erreurs',shareScore:'📤 Partager le score',shareFriend:'💌 Partager +20 pts',rankTitle:'🏆 Classement TOP 10',comment:'💬 Commentaires',commentPh:'Écrivez un commentaire (200 caractères)',commentSubmit:'Publier',commentRefresh:'🔄 Actualiser',save:'🔁 Continuer sur mobile et PC',savePh:'Collez votre code',saveSend:'📤 Envoyer le code',saveCopy:'📋 Copier le code',saveImport:'✅ Continuer',sponsor:'Sponsor',sponsorText:'Espace publicitaire utile',footer:'Hina Study · Hina Quiz de Langues<br>© 2027 Hina Study.',newLeft:(a,b)=>a+' nouvelles questions<br>'+b,best:n=>'Meilleur '+n+' / 10',noRecord:'Aucun record',otherHint:'Touchez la flèche pour plus de langues.',otherOpen:'Choisissez une autre langue.',selected:n=>'Sélection : '+n,pool:(l,v,n,u)=>'<b>'+l+' · '+v+'</b> : <b>'+u+'</b> nouvelles questions sur '+n+'.',poolAll:'<br>Les 10 questions sont nouvelles.',poolRepeat:'<br>Les anciennes reviennent si besoin.',hard:'<br>🔥 Difficulté maximale.',sec:'s',listenQ:'🎧 Écoutez et choisissez le bon sens.',orderQ:'🧩 Touchez les morceaux dans l’ordre.',correct:'⭕ Correct ! ',timeout:'❌ Temps écoulé ! ',wrongMsg:'❌ Pas tout à fait. ',answer:'Réponse',heard:'Vous avez entendu',sentence:'Phrase',review:'Révision',modeNames:{normal:'Quiz de langues',daily:'Bataille 1 minute',wrong:'Réviser les erreurs',listen:'Écouter et choisir',order:'Ordre de la phrase'},shareText:'Jouez et montez en rang couronne ! 👑',challenge:'Essayez aussi !',vocab:'Vocabulaire',meaning:w=>'Que signifie « '+w+' » ?',explain:(w,m)=>'« '+w+' » signifie « '+m+' ».'},
+de:{title:'Hina Sprachquiz | Koreanisch lernen',h1:'Hina Sprachquiz',desc:'Lerne Koreanisch, Englisch, Japanisch und mehr mit kostenlosen täglichen Quizfragen.',sub:'Koreanisch · Englisch · Japanisch · Chinesisch · Spanisch · Französisch · Deutsch · Vietnamesisch · Thai<br>Anfänger bis Triple-S · 10 neue Fragen',choose:'Wähle eine Sprache zum Lernen.<br><b>Tippe auf den Pfeil</b> für mehr Sprachen.',level:'Schwierigkeit',levels:{'전체':'Alle','초급':'Anfänger','중급':'Mittel','고급':'Fortgeschritten','트리플S급':'Triple-S'},start:'Quiz starten',modes:'Spaßmodi',daily:'⚡ 1-Minuten-Wortbattle',dailySub:'10 Fragen heute · 6 Sekunden pro Frage',listen:'🎧 Hören & wählen',listenSub:'Hören und Bedeutung wählen',order:'🧩 Satzreihenfolge',orderSub:'Teile in Reihenfolge antippen',wrong:'⚔️ Fehler wiederholen',wrongNone:'Noch keine Fehler',wrongCount:n=>'Nur deine '+n+' Fehler',reset:'Lernstand zurücksetzen',home:'🏠 Start',speak:'🔊 Anhören',speakAgain:'🔊 Noch einmal hören',speakSentence:'🔊 Satz hören (Tipp)',quit:'Beenden',next:'Nächste Frage',result:'Ergebnis ansehen',again:'Neue Fragen spielen',retryWrong:'Fehler wiederholen',shareScore:'📤 Punktestand teilen',shareFriend:'💌 Teilen +20 Punkte',rankTitle:'🏆 Saisonrangliste TOP 10',comment:'💬 Kommentare',commentPh:'Kommentar schreiben (200 Zeichen)',commentSubmit:'Kommentar posten',commentRefresh:'🔄 Kommentare aktualisieren',save:'🔁 Auf Handy & PC fortsetzen',savePh:'Code einfügen',saveSend:'📤 Code senden',saveCopy:'📋 Code kopieren',saveImport:'✅ Fortsetzen',sponsor:'Sponsor',sponsorText:'Platz für hilfreiche Werbung',footer:'Hina Study · Hina Sprachquiz<br>© 2027 Hina Study.',newLeft:(a,b)=>a+' neue Fragen übrig<br>'+b,best:n=>'Bestleistung '+n+' / 10',noRecord:'Noch kein Rekord',otherHint:'Tippe auf den Pfeil für mehr Sprachen.',otherOpen:'Wähle eine andere Sprache.',selected:n=>'Ausgewählt: '+n,pool:(l,v,n,u)=>'<b>'+l+' · '+v+'</b>: <b>'+u+'</b> neue Fragen von '+n+'.',poolAll:'<br>Alle 10 Fragen sind neu.',poolRepeat:'<br>Alte Fragen kommen bei Bedarf zurück.',hard:'<br>🔥 Höchste Schwierigkeit.',sec:'s',listenQ:'🎧 Höre zu und wähle die richtige Bedeutung.',orderQ:'🧩 Tippe die Teile in Reihenfolge an.',correct:'⭕ Richtig! ',timeout:'❌ Zeit um! ',wrongMsg:'❌ Knapp daneben. ',answer:'Antwort',heard:'Gehört',sentence:'Satz',review:'Wiederholung',modeNames:{normal:'Sprachquiz',daily:'1-Minuten-Battle',wrong:'Fehler wiederholen',listen:'Hören & wählen',order:'Satzreihenfolge'},shareText:'Spiel mit und steige im Kronenrang auf! 👑',challenge:'Versuch es auch!',vocab:'Wortschatz',meaning:w=>'Was bedeutet „'+w+'“?',explain:(w,m)=>'„'+w+'“ bedeutet „'+m+'“.'},
+vi:{title:'Hina Quiz Ngôn Ngữ | Học tiếng Hàn',h1:'Hina Quiz Ngôn Ngữ',desc:'Học tiếng Hàn, tiếng Anh, tiếng Nhật và nhiều ngôn ngữ với quiz miễn phí mỗi ngày.',sub:'Tiếng Hàn · Anh · Nhật · Trung · Tây Ban Nha · Pháp · Đức · Việt · Thái<br>Sơ cấp đến Triple-S · 10 câu mới mỗi lần',choose:'Chọn ngôn ngữ bạn muốn học.<br><b>Chạm mũi tên</b> để xem thêm ngôn ngữ.',level:'Độ khó',levels:{'전체':'Tất cả','초급':'Sơ cấp','중급':'Trung cấp','고급':'Nâng cao','트리플S급':'Triple-S'},start:'Bắt đầu quiz',modes:'Chế độ vui',daily:'⚡ Đấu từ 1 phút hôm nay',dailySub:'10 câu hôm nay · 6 giây mỗi câu',listen:'🎧 Nghe và chọn',listenSub:'Nghe và đoán nghĩa',order:'🧩 Sắp xếp câu',orderSub:'Chạm các mảnh để tạo câu',wrong:'⚔️ Ôn từ sai',wrongNone:'Chưa có câu sai',wrongCount:n=>'Chỉ '+n+' câu sai của bạn',reset:'Đặt lại tiến trình',home:'🏠 Trang chủ',speak:'🔊 Nghe phát âm',speakAgain:'🔊 Nghe lại',speakSentence:'🔊 Nghe câu hoàn chỉnh (gợi ý)',quit:'Thoát về trang chủ',next:'Câu tiếp theo',result:'Xem kết quả',again:'Chơi câu mới',retryWrong:'Làm lại câu sai',shareScore:'📤 Chia sẻ điểm',shareFriend:'💌 Chia sẻ +20 điểm',rankTitle:'🏆 Bảng xếp hạng TOP 10',comment:'💬 Bình luận',commentPh:'Viết bình luận (tối đa 200 ký tự)',commentSubmit:'Đăng bình luận',commentRefresh:'🔄 Làm mới bình luận',save:'🔁 Tiếp tục trên điện thoại & PC',savePh:'Dán mã lưu',saveSend:'📤 Gửi mã',saveCopy:'📋 Sao chép mã',saveImport:'✅ Tiếp tục',sponsor:'Nhà tài trợ',sponsorText:'Không gian quảng cáo hữu ích',footer:'Hina Study · Hina Quiz Ngôn Ngữ<br>© 2027 Hina Study.',newLeft:(a,b)=>'Còn '+a+' câu mới<br>'+b,best:n=>'Cao nhất '+n+' / 10',noRecord:'Chưa có kỷ lục',otherHint:'Chạm mũi tên để xem thêm ngôn ngữ.',otherOpen:'Chọn ngôn ngữ khác.',selected:n=>'Đã chọn: '+n,pool:(l,v,n,u)=>'<b>'+l+' · '+v+'</b>: còn <b>'+u+'</b> câu mới trong '+n+' câu.',poolAll:'<br>Cả 10 câu lần này đều mới.',poolRepeat:'<br>Câu cũ sẽ quay lại khi hết câu mới.',hard:'<br>🔥 Độ khó cao nhất.',sec:'giây',listenQ:'🎧 Nghe và chọn nghĩa đúng.',orderQ:'🧩 Chạm các mảnh theo thứ tự để hoàn thành câu.',correct:'⭕ Đúng rồi! ',timeout:'❌ Hết giờ! ',wrongMsg:'❌ Chưa đúng. ',answer:'Đáp án',heard:'Bạn đã nghe',sentence:'Câu hoàn chỉnh',review:'Ôn tập',modeNames:{normal:'Quiz ngôn ngữ',daily:'Đấu từ 1 phút',wrong:'Ôn từ sai',listen:'Nghe và chọn',order:'Sắp xếp câu'},shareText:'Chơi quiz và leo hạng vương miện! 👑',challenge:'Bạn cũng thử nhé!',vocab:'Từ vựng',meaning:w=>'“'+w+'” nghĩa là gì?',explain:(w,m)=>'“'+w+'” nghĩa là “'+m+'”.'},
+th:{title:'Hina แบบทดสอบภาษา | เรียนภาษาเกาหลี',h1:'Hina แบบทดสอบภาษา',desc:'เรียนภาษาเกาหลี อังกฤษ ญี่ปุ่น และอีกหลายภาษาด้วยแบบทดสอบฟรีทุกวัน',sub:'เกาหลี · อังกฤษ · ญี่ปุ่น · จีน · สเปน · ฝรั่งเศส · เยอรมัน · เวียดนาม · ไทย<br>เริ่มต้นถึง Triple-S · 10 ข้อใหม่ทุกครั้ง',choose:'เลือกภาษาที่อยากเรียน<br><b>แตะลูกศร</b>เพื่อดูภาษาอื่น',level:'ระดับความยาก',levels:{'전체':'ทั้งหมด','초급':'เริ่มต้น','중급':'กลาง','고급':'สูง','트리플S급':'Triple-S'},start:'เริ่มแบบทดสอบ',modes:'โหมดสนุก',daily:'⚡ แข่งคำศัพท์ 1 นาทีวันนี้',dailySub:'10 ข้อวันนี้ · ข้อละ 6 วินาที',listen:'🎧 ฟังและเลือก',listenSub:'ฟังเสียงและทายความหมาย',order:'🧩 เรียงประโยค',orderSub:'แตะชิ้นส่วนเพื่อสร้างประโยค',wrong:'⚔️ ทบทวนข้อที่ผิด',wrongNone:'ยังไม่มีข้อที่ผิด',wrongCount:n=>'เฉพาะข้อที่ผิด '+n+' ข้อ',reset:'รีเซ็ตประวัติการเรียน',home:'🏠 หน้าแรก',speak:'🔊 ฟังเสียง',speakAgain:'🔊 ฟังอีกครั้ง',speakSentence:'🔊 ฟังประโยคเต็ม (คำใบ้)',quit:'ออกไปหน้าแรก',next:'ข้อถัดไป',result:'ดูผลลัพธ์',again:'เล่นข้อใหม่',retryWrong:'ทำข้อที่ผิดอีกครั้ง',shareScore:'📤 แชร์คะแนน',shareFriend:'💌 แชร์ +20 คะแนน',rankTitle:'🏆 อันดับฤดูกาล TOP 10',comment:'💬 ความคิดเห็น',commentPh:'เขียนความคิดเห็น (ไม่เกิน 200 ตัวอักษร)',commentSubmit:'โพสต์ความคิดเห็น',commentRefresh:'🔄 รีเฟรชความคิดเห็น',save:'🔁 เล่นต่อบนมือถือและ PC',savePh:'วางรหัสบันทึก',saveSend:'📤 ส่งรหัส',saveCopy:'📋 คัดลอกรหัส',saveImport:'✅ เล่นต่อ',sponsor:'ผู้สนับสนุน',sponsorText:'พื้นที่โฆษณาที่มีประโยชน์',footer:'Hina Study · Hina แบบทดสอบภาษา<br>© 2027 Hina Study.',newLeft:(a,b)=>'เหลือข้อใหม่ '+a+' ข้อ<br>'+b,best:n=>'ดีที่สุด '+n+' / 10',noRecord:'ยังไม่มีสถิติ',otherHint:'แตะลูกศรเพื่อดูภาษาอื่น',otherOpen:'เลือกภาษาอื่น',selected:n=>'เลือกแล้ว: '+n,pool:(l,v,n,u)=>'<b>'+l+' · '+v+'</b>: เหลือข้อใหม่ <b>'+u+'</b> จาก '+n+' ข้อ',poolAll:'<br>10 ข้อครั้งนี้เป็นข้อใหม่ทั้งหมด',poolRepeat:'<br>ข้อเก่าจะกลับมาเมื่อข้อใหม่หมด',hard:'<br>🔥 ระดับยากที่สุด',sec:'วิ',listenQ:'🎧 ฟังและเลือกความหมายที่ถูกต้อง',orderQ:'🧩 แตะชิ้นส่วนตามลำดับเพื่อสร้างประโยค',correct:'⭕ ถูกต้อง! ',timeout:'❌ หมดเวลา! ',wrongMsg:'❌ ยังไม่ใช่ ',answer:'คำตอบ',heard:'คำที่ได้ยิน',sentence:'ประโยคเต็ม',review:'ทบทวน',modeNames:{normal:'แบบทดสอบภาษา',daily:'แข่ง 1 นาที',wrong:'ทบทวนข้อที่ผิด',listen:'ฟังและเลือก',order:'เรียงประโยค'},shareText:'เล่นแบบทดสอบและไต่อันดับมงกุฎ! 👑',challenge:'ลองเล่นดูสิ!',vocab:'คำศัพท์',meaning:w=>'“'+w+'” แปลว่าอะไร?',explain:(w,m)=>'“'+w+'” แปลว่า “'+m+'”'}
+};
+const UI_LANGS=['ko','en','ja','zh','es','fr','de','vi','th'];
+function detectUiLang(){
+  try{const saved=localStorage.getItem('hinaStudy_uiLang');if(UI_LANGS.includes(saved))return saved;}catch(e){}
+  const langs=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'en']);
+  for(const raw of langs){const code=String(raw||'').toLowerCase().split('-')[0];if(UI_LANGS.includes(code))return code;}
+  return 'en';
 }
+let uiLang=detectUiLang();
+function t(){return I18N[uiLang]||I18N.en}
+function langName(code){
+  try{return new Intl.DisplayNames([uiLang],{type:'language'}).of(code)||LANGS[code].name;}catch(e){return LANGS[code].name;}
+}
+function levelName(level){return (t().levels&&t().levels[level])||level;}
+function modeName(m){return (t().modeNames&&t().modeNames[m])||MODE_NAMES[m];}
+// 외국인을 위한 한국어 학습 문제: 화면 언어로 뜻을 고른다.
+const KOREAN_LEARN=[
+['안녕하세요','annyeonghaseyo','Hello','こんにちは','你好','Hola','Bonjour','Hallo','Xin chào','สวัสดี'],
+['감사합니다','gamsahamnida','Thank you','ありがとうございます','谢谢','Gracias','Merci','Danke','Cảm ơn','ขอบคุณ'],
+['네','ne','Yes','はい','是','Sí','Oui','Ja','Vâng','ใช่'],
+['아니요','aniyo','No','いいえ','不','No','Non','Nein','Không','ไม่'],
+['물','mul','Water','水','水','Agua','Eau','Wasser','Nước','น้ำ'],
+['밥','bap','Rice / meal','ご飯','米饭','Arroz / comida','Riz / repas','Reis / Essen','Cơm','ข้าว'],
+['학교','hakgyo','School','学校','学校','Escuela','École','Schule','Trường học','โรงเรียน'],
+['집','jip','House / home','家','家','Casa','Maison','Haus','Nhà','บ้าน'],
+['친구','chingu','Friend','友達','朋友','Amigo','Ami','Freund','Bạn','เพื่อน'],
+['사랑','sarang','Love','愛','爱','Amor','Amour','Liebe','Tình yêu','ความรัก'],
+['오늘','oneul','Today','今日','今天','Hoy','Aujourd’hui','Heute','Hôm nay','วันนี้'],
+['내일','naeil','Tomorrow','明日','明天','Mañana','Demain','Morgen','Ngày mai','พรุ่งนี้'],
+['어제','eoje','Yesterday','昨日','昨天','Ayer','Hier','Gestern','Hôm qua','เมื่อวาน'],
+['크다','keuda','Big','大きい','大','Grande','Grand','Groß','Lớn','ใหญ่'],
+['작다','jakda','Small','小さい','小','Pequeño','Petit','Klein','Nhỏ','เล็ก'],
+['빠르다','ppareuda','Fast','速い','快','Rápido','Rapide','Schnell','Nhanh','เร็ว'],
+['느리다','neurida','Slow','遅い','慢','Lento','Lent','Langsam','Chậm','ช้า'],
+['맛있다','masitda','Delicious','おいしい','好吃','Delicioso','Délicieux','Lecker','Ngon','อร่อย'],
+['예쁘다','yeppeuda','Pretty','きれい','漂亮','Bonito','Joli','Hübsch','Đẹp','สวย'],
+['행복하다','haengbokhada','Happy','幸せ','幸福','Feliz','Heureux','Glücklich','Hạnh phúc','มีความสุข'],
+['공부하다','gongbuhada','To study','勉強する','学习','Estudiar','Étudier','Lernen','Học','เรียน'],
+['일하다','ilhada','To work','働く','工作','Trabajar','Travailler','Arbeiten','Làm việc','ทำงาน'],
+['가다','gada','To go','行く','去','Ir','Aller','Gehen','Đi','ไป'],
+['오다','oda','To come','来る','来','Venir','Venir','Kommen','Đến','มา'],
+['먹다','meokda','To eat','食べる','吃','Comer','Manger','Essen','Ăn','กิน'],
+['마시다','masida','To drink','飲む','喝','Beber','Boire','Trinken','Uống','ดื่ม'],
+['보다','boda','To see / watch','見る','看','Ver','Voir','Sehen','Xem','ดู'],
+['듣다','deutda','To listen','聞く','听','Escuchar','Écouter','Hören','Nghe','ฟัง'],
+['말하다','malhada','To speak','話す','说话','Hablar','Parler','Sprechen','Nói','พูด'],
+['읽다','ikda','To read','読む','读','Leer','Lire','Lesen','Đọc','อ่าน'],
+['쓰다','sseuda','To write','書く','写','Escribir','Écrire','Schreiben','Viết','เขียน'],
+['얼마예요?','eolmayeyo','How much is it?','いくらですか？','多少钱？','¿Cuánto cuesta?','Combien ça coûte ?','Wie viel kostet es?','Bao nhiêu tiền?','ราคาเท่าไหร่?'],
+['어디예요?','eodiyeyo','Where is it?','どこですか？','在哪里？','¿Dónde está?','Où est-ce ?','Wo ist es?','Ở đâu?','อยู่ที่ไหน?'],
+['죄송합니다','joesonghamnida','I am sorry','すみません','对不起','Lo siento','Pardon','Es tut mir leid','Xin lỗi','ขอโทษ'],
+['축하합니다','chukahamnida','Congratulations','おめでとうございます','恭喜','Felicidades','Félicitations','Glückwunsch','Chúc mừng','ยินดีด้วย'],
+['사랑해요','saranghaeyo','I love you','愛しています','我爱你','Te quiero','Je t’aime','Ich liebe dich','Anh yêu em / Em yêu anh','ฉันรักคุณ']
+];
+const ORIGINAL_KO_QUESTIONS=QUESTIONS.ko;
+function buildKoreanLearnQuestions(){
+  const idx={en:2,ja:3,zh:4,es:5,fr:6,de:7,vi:8,th:9}[uiLang]||2;
+  return KOREAN_LEARN.map((row,i)=>{
+    const answer=row[idx];
+    const choices=[answer,KOREAN_LEARN[(i+7)%KOREAN_LEARN.length][idx],KOREAN_LEARN[(i+13)%KOREAN_LEARN.length][idx],KOREAN_LEARN[(i+21)%KOREAN_LEARN.length][idx]];
+    return {id:'ko-learn-'+uiLang+'-'+(i+1),level:i<18?'초급':i<30?'중급':'고급',type:t().vocab,q:t().meaning(row[0])+'\n('+row[1]+')',speak:row[0],choices,answer,explain:t().explain(row[0],answer)+' ('+row[1]+')'};
+  });
+}
+function applyUiLanguage(){
+  const x=t();
+  document.documentElement.lang=uiLang;
+  document.title=x.title;
+  const setMeta=(sel,val)=>{const el=document.querySelector(sel);if(el)el.setAttribute('content',val);};
+  setMeta('meta[name="description"]',x.desc);setMeta('meta[property="og:title"]',x.title);setMeta('meta[property="og:description"]',x.desc);setMeta('meta[name="twitter:title"]',x.title);setMeta('meta[name="twitter:description"]',x.desc);
+  const setText=(id,val)=>{const el=$(id);if(el)el.textContent=val;};
+  const setHtml=(id,val)=>{const el=$(id);if(el)el.innerHTML=val;};
+  setText('mainTitle',x.h1);setHtml('subLangs',x.sub);setHtml('chooseIntro',x.choose);
+  setText('levelLabel',x.level);setText('startBtn',x.start);setText('modeLabel',x.modes);
+  const daily=$('dailyBtn');if(daily)daily.childNodes[0].textContent=x.daily;
+  setText('dailyNote',x.dailySub);setText('listenTitle',x.listen);setText('listenSub',x.listenSub);setText('orderTitle',x.order);setText('orderSub',x.orderSub);
+  setText('resetBtn',x.reset);setText('rankTitle',x.rankTitle);setText('homeShareBtn',x.shareFriend);
+  setText('commentTitle',x.comment);setText('commentSubmitBtn',x.commentSubmit);setText('commentRefreshBtn',x.commentRefresh);
+  const ct=$('commentText');if(ct)ct.placeholder=x.commentPh;
+  setText('saveTitle',x.save);setText('saveCodeSendBtn',x.saveSend);setText('saveCodeCopyBtn',x.saveCopy);setText('saveCodeImportBtn',x.saveImport);
+  const sc=$('saveCodeText');if(sc)sc.placeholder=x.savePh;
+  setText('sponsorTitle',x.sponsor);setText('sponsorText',x.sponsorText);setHtml('footerText',x.footer);
+  setText('quizHomeBtn',x.home);setText('homeBtn',x.home);setText('quitBtn',x.quit);setText('shareBtn',x.shareScore);setText('retryWrongBtn',x.retryWrong);
+  document.querySelectorAll('.level').forEach(b=>{b.textContent=levelName(b.dataset.level);});
+  const nav=$('uiLangs');
+  if(nav){nav.innerHTML='';UI_LANGS.forEach(code=>{const b=document.createElement('button');b.type='button';b.className='uilang'+(code===uiLang?' selected':'');b.textContent=LANGS[code].flag+' '+langName(code);b.setAttribute('aria-pressed',String(code===uiLang));b.onclick=()=>setUiLang(code);nav.appendChild(b);});}
+  QUESTIONS.ko=uiLang==='ko'?ORIGINAL_KO_QUESTIONS:buildKoreanLearnQuestions();
+}
+function setUiLang(code){
+  if(!UI_LANGS.includes(code))return;
+  uiLang=code;
+  try{localStorage.setItem('hinaStudy_uiLang',code);}catch(e){}
+  if(code==='ko'&&selectedLang==='ko')selectedLang='en';
+  if(code!=='ko')selectedLang='ko';
+  applyUiLanguage();
+  renderHome();
+}
+
+// 한국 사람(화면 언어 한국어)에게는 한국어 퀴즈를 숨기고, 외국 언어로 접속하면 한국어 학습을 먼저 보여준다.
+function hideKorean(){return uiLang==='ko';}
+function mainLangs(){return hideKorean()?['en','ja']:['ko','en','ja'];}
+let selectedLang=hideKorean()?'en':'ko', selectedLevel='전체', othersOpen=false;
 let quiz=[], idx=0, results=[], wrongNow=[], timer=null, remain=20, totalTime=20, answered=false, retryMode=false;
 let mode='normal'; // normal | daily | wrong | listen | order
 let hintUsed=false;
@@ -1099,27 +1216,24 @@ function makeLangButton(code,isMain){
   const best=load(bestKey(code),null);
   const b=document.createElement('button');
   b.className='lang'+(isMain?' main':'')+(code===selectedLang?' selected':'');
-  b.innerHTML='<span class="flag">'+info.flag+'</span><b>'+info.name+'</b><small>새 문제 '+(total-seenCount)+'개 남음<br>'+(best===null?'아직 기록 없음':'최고 '+best+' / 10')+'</small>';
+  b.innerHTML='<span class="flag">'+info.flag+'</span><b>'+langName(code)+'</b><small>'+t().newLeft(total-seenCount,best===null?t().noRecord:t().best(best))+'</small>';
   b.onclick=()=>{selectedLang=code;renderHome()};
   return b;
 }
 function renderHome(){
   const mainBox=$('mainLangs');mainBox.innerHTML='';
-  MAIN_LANGS.forEach(code=>mainBox.appendChild(makeLangButton(code,true)));
+  $('langWrap').classList.toggle('two-main',hideKorean());
+  mainLangs().forEach(code=>mainBox.appendChild(makeLangButton(code,true)));
   const otherBox=$('otherLangs');otherBox.innerHTML='';
-  Object.keys(LANGS).filter(code=>!MAIN_LANGS.includes(code)&&!(hideKorean&&code==='ko'))
+  Object.keys(LANGS).filter(code=>!mainLangs().includes(code)&&!(hideKorean()&&code==='ko'))
     .forEach(code=>otherBox.appendChild(makeLangButton(code,false)));
   otherBox.classList.toggle('hidden',!othersOpen);
   const toggle=$('langToggle');
   toggle.classList.toggle('open',othersOpen);
   toggle.textContent=othersOpen?'⌄':'›';
   toggle.setAttribute('aria-expanded',String(othersOpen));
-  toggle.setAttribute('aria-label',othersOpen?'다른 언어 접기':'다른 언어 보기');
-  $('langHint').textContent=othersOpen
-    ?'중국어·스페인어·프랑스어·독일어·베트남어·태국어예요. 화살표를 다시 누르면 접혀요.'
-    :(!MAIN_LANGS.includes(selectedLang)
-      ?'선택 중: '+LANGS[selectedLang].name+' · 다른 언어는 우측 화살표를 눌러보세요.'
-      :'중국어·스페인어 등 다른 언어는 우측 화살표를 눌러보세요.');
+  toggle.setAttribute('aria-label',othersOpen?t().otherOpen:t().otherHint);
+  $('langHint').textContent=othersOpen?t().otherOpen:(!mainLangs().includes(selectedLang)?t().selected(langName(selectedLang)):t().otherHint);
   document.querySelectorAll('.level').forEach(b=>{
     b.classList.toggle('selected',b.dataset.level===selectedLevel);
     b.onclick=()=>{selectedLevel=b.dataset.level;renderHome()};
@@ -1127,11 +1241,10 @@ function renderHome(){
   const pool=poolFor(selectedLang,selectedLevel);
   const seenSet=new Set(getSeen(selectedLang));
   const unseen=pool.filter(q=>!seenSet.has(q.id)).length;
-  $('poolNote').innerHTML='<b>'+LANGS[selectedLang].name+' · '+selectedLevel+'</b> 문제 '+pool.length+'개 중 새 문제가 <b>'+unseen+'개</b> 남았어요.'+(selectedLevel==='트리플S급'?'<br>🔥 최고 난이도예요. 고급 어휘와 미묘한 뜻 차이를 묻습니다.':'')+
-    (unseen>=10?'<br>이번 10문제는 전부 새 문제로 나와요.':'<br>새 문제가 모자란 만큼 가장 오래전에 푼 문제부터 다시 나와요.');
+  $('poolNote').innerHTML=t().pool(langName(selectedLang),levelName(selectedLevel),pool.length,unseen)+(selectedLevel==='트리플S급'?t().hard:'')+(unseen>=10?t().poolAll:t().poolRepeat);
   const wrongCount=getWrong(selectedLang).length;
   $('wrongBtn').disabled=wrongCount===0;
-  $('wrongBtn').innerHTML=wrongCount?('⚔️ 틀린 단어 복습전<small>틀린 문제 '+wrongCount+'개만 다시 나와요</small>'):'⚔️ 틀린 단어 복습전<small>아직 틀린 문제가 없어요</small>';
+  $('wrongBtn').innerHTML=t().wrong+'<small>'+(wrongCount?t().wrongCount(wrongCount):t().wrongNone)+'</small>';
   const st=getStreak();
   const daysToReward=((7-(st.count%7))%7)||7;
   const rk=myRank();
@@ -1166,7 +1279,7 @@ function renderHome(){
         catch(e){prompt('아래 링크를 복사해서 친구에게 보내주세요. 공유를 완료해야 +20점을 받아요 💌',url);}
         return;
       }
-      try{await navigator.share({title:'히나스터디 언어퀴즈',text:'언어퀴즈 풀고 왕관 계급 올려봐! 👑',url});}
+      try{await navigator.share({title:t().title,text:t().shareText,url});}
       catch(e){
         if(e&&e.name==='AbortError')alert('공유가 취소됐어요. 공유를 완료하면 +20점을 받아요!');
         else alert('공유를 완료하지 못했어요. 공유를 완료하면 +20점을 받아요!');
@@ -1176,7 +1289,7 @@ function renderHome(){
       alert('💌 공유 포인트 +20점 받았어요!');
     };
   }
-  $('dailyNote').textContent='오늘의 문제 10개 · 문제당 6초 · 친구와 같은 문제'+(dailyBest===null?'':' · 오늘 최고 '+dailyBest+' / 10');
+  $('dailyNote').textContent=t().dailySub+(dailyBest===null?'':' · '+t().best(dailyBest));
 }
 function start(m='normal'){
   mode=(m===true)?'wrong':(m===false?'normal':m);
@@ -1221,17 +1334,17 @@ function renderQuestion(){
   totalTime=mode==='daily'?6:mode==='order'?40:mode==='listen'?15:20;
   remain=totalTime;
   const q=quiz[idx];
-  $('progress').textContent=(idx+1)+' / '+quiz.length+' · '+MODE_NAMES[mode];
-  $('langBadge').textContent=LANGS[selectedLang].flag+' '+LANGS[selectedLang].name;
-  $('typeBadge').textContent=q.level+' · '+q.type;
+  $('progress').textContent=(idx+1)+' / '+quiz.length+' · '+modeName(mode);
+  $('langBadge').textContent=LANGS[selectedLang].flag+' '+langName(selectedLang);
+  $('typeBadge').textContent=levelName(q.level)+' · '+q.type;
   $('explain').style.display='none';
   $('nextBtn').classList.add('hidden');
   $('choices').innerHTML='';
   $('orderArea').classList.toggle('hidden',mode!=='order');
   $('choices').classList.toggle('hidden',mode==='order');
   if(mode==='listen'){
-    $('question').textContent='🎧 발음을 듣고 알맞은 뜻을 골라보세요.';
-    $('speakBtn').textContent='🔊 다시 듣기';
+    $('question').textContent=t().listenQ;
+    $('speakBtn').textContent=t().speakAgain;
     shuffled(q.choices).forEach(text=>{
       const b=document.createElement('button');
       b.className='choice';b.textContent=text;
@@ -1240,14 +1353,14 @@ function renderQuestion(){
     });
     setTimeout(speakCurrent,250);
   }else if(mode==='order'){
-    $('question').textContent='🧩 조각을 순서대로 눌러 문장을 완성해 보세요.';
-    $('speakBtn').textContent='🔊 완성 문장 듣기 (힌트)';
+    $('question').textContent=t().orderQ;
+    $('speakBtn').textContent=t().speakSentence;
     orderTokens=sentenceTokens(q.speak);
     orderBuilt=[];
     renderOrder();
   }else{
     $('question').textContent=q.q;
-    $('speakBtn').textContent='🔊 발음 듣기';
+    $('speakBtn').textContent=t().speak;
     shuffled(q.choices).forEach(text=>{
       const b=document.createElement('button');
       b.className='choice';b.textContent=text;
@@ -1283,7 +1396,7 @@ function speakCurrent(){
   speechSynthesis.speak(u);
 }
 function updateTimer(){
-  $('timerText').textContent=Math.max(0,remain).toFixed(0)+'초';
+  $('timerText').textContent=Math.max(0,remain).toFixed(0)+t().sec;
   $('timerFill').style.width=Math.max(0,remain/totalTime*100)+'%';
 }
 function answer(text,btn){
@@ -1304,11 +1417,11 @@ function answer(text,btn){
     else if(b===btn)b.classList.add('wrong');
   });
   if(mode==='order')renderOrder();
-  $('explain').innerHTML=(correct?'⭕ 정답! ':'❌ '+(text===null&&mode!=='order'?'시간 초과! ':'아쉬워요! '))
-    +(mode==='order'?'<b>완성 문장: '+q.speak+'</b><br>':mode==='listen'?'<b>들은 말: '+(q.speak||'')+'</b><br><b>정답: '+q.answer+'</b><br>':'<b>정답: '+q.answer+'</b><br>')
+  $('explain').innerHTML=(correct?t().correct:(text===null&&mode!=='order'?t().timeout:t().wrongMsg))
+    +(mode==='order'?'<b>'+t().sentence+': '+q.speak+'</b><br>':mode==='listen'?'<b>'+t().heard+': '+(q.speak||'')+'</b><br><b>'+t().answer+': '+q.answer+'</b><br>':'<b>'+t().answer+': '+q.answer+'</b><br>')
     +q.explain;
   $('explain').style.display='block';
-  $('nextBtn').textContent=idx===quiz.length-1?'결과 보기':'다음 문제';
+  $('nextBtn').textContent=idx===quiz.length-1?t().result:t().next;
   $('nextBtn').classList.remove('hidden');
 }
 function finish(){
@@ -1322,7 +1435,7 @@ function finish(){
     const prev=load(dailyKey(selectedLang),-1);
     if(score>prev)save(dailyKey(selectedLang),score);
   }
-  $('resultTitle').textContent=LANGS[selectedLang].name+' · '+MODE_NAMES[mode]+' 결과';
+  $('resultTitle').textContent=langName(selectedLang)+' · '+modeName(mode);
   $('resultStreak').innerHTML='<span style="display:block">'+rankBadge(myRank().cur,76)+'</span>'+(lastPromotion?'🎉 계급 승급! '+rankLabel()+'가 됐어요!\n':'')+rankLabel()+' · 🔥 연속 출석 '+st.count+'일'
     +(st.attendancePoints?' 📅 출석 포인트 +'+st.attendancePoints+'점 받았어요!':'')+(st.justEarned?' 🎉 7일 개근 보상! 보너스 100점 + 트리플S급 힌트권 1장 받았어요! (보유 '+(st.hints||0)+'장)':' 🎟️ 힌트권 '+(st.hints||0)+'장');
   $('score').textContent=score+' / '+results.length;
@@ -1335,11 +1448,11 @@ function finish(){
   wrongNow.forEach(q=>{
     const d=document.createElement('div');
     d.className='review-item';
-    d.innerHTML='<b>복습</b>\n'+q.q+'\n정답: '+q.answer+'\n'+q.explain;
+    d.innerHTML='<b>'+t().review+'</b>\n'+q.q+'\n'+t().answer+': '+q.answer+'\n'+q.explain;
     review.appendChild(d);
   });
   $('retryWrongBtn').disabled=wrongNow.length===0;
-  $('againBtn').textContent=mode==='daily'?'오늘 배틀 다시 도전하기':mode==='wrong'?'복습전 다시 하기':'새 문제로 다시 풀기';
+  $('againBtn').textContent=t().again;
   lastResult={score,total:results.length,grid:$('emojiGrid').textContent,mode};
   show('result');
 }
@@ -1383,13 +1496,13 @@ $('resetBtn').onclick=()=>{
 };
 $('shareBtn').onclick=async()=>{
   const st=getStreak();
-  const text='📚 히나 언어퀴즈 · '+LANGS[selectedLang].name+' '+MODE_NAMES[lastResult.mode]
+  const text='📚 '+t().h1+' · '+langName(selectedLang)+' '+modeName(lastResult.mode)
     +(lastResult.mode==='daily'?' ('+todayStr()+')':'')
     +'\n'+lastResult.score+' / '+lastResult.total+'\n'+lastResult.grid
     +'\n'+rankLabel()+(st.count>0?' · 🔥 연속 출석 '+st.count+'일':'')
-    +'\n너도 도전해봐! '+location.href.split('#')[0]+'#rank='+encodeURIComponent(rankLabel())
+    +'\n'+t().challenge+' '+location.href.split('#')[0]+'#rank='+encodeURIComponent(rankLabel())
     +'\n#히나스터디 #히나언어퀴즈';
-  if(navigator.share){try{await navigator.share({title:'히나 언어퀴즈',text,url:location.href.split('#')[0]+'#rank='+encodeURIComponent(rankLabel())})}catch(e){}}
+  if(navigator.share){try{await navigator.share({title:t().title,text,url:location.href.split('#')[0]+'#rank='+encodeURIComponent(rankLabel())})}catch(e){}}
   else{await navigator.clipboard.writeText(text);$('shareBtn').textContent='복사 완료! 붙여넣어 공유하세요';setTimeout(()=>$('shareBtn').textContent='📤 점수 공유하기',2000)}
 };
 $('langToggle').onclick=()=>{othersOpen=!othersOpen;renderHome()};
@@ -1497,6 +1610,7 @@ function checkSaveCodeLink(){
     history.replaceState(null,'',location.pathname+location.search);
   },350);
 }
+applyUiLanguage();
 renderHome();
 checkSaveCodeLink();
 </script>
