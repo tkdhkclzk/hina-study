@@ -1560,7 +1560,7 @@ function renderHome(){
     +'<br>출석 +30점 · 7일 개근 +100점·힌트권 1장 (다음 보상까지 '+daysToReward+'일)'
     +(rk.cur.name==='3봉왕관'?(st.topReward?'<br>👑 <b>황금 왕관 칭호</b> 획득 완료 · 힌트권 10장 받았어요!':'<br><button type="button" onclick="claimTopReward()" style="margin-top:8px;background:linear-gradient(180deg,#f7c948,#d97706);color:#3b1d00;border:0;border-radius:12px;padding:11px 16px;font-weight:900;font-size:15px;cursor:pointer">🎁 최고 계급 보상 받기 · 힌트권 10장</button>'):'<br>🎁 3봉왕관(6,000점) 달성 시 힌트권 10장 + 황금 왕관 칭호!')
     +'<br>🏆 <b>'+seasonLabel()+'</b> (2개월마다 새로 시작)'
-    +'<br>랭킹은 밤 12시 갱신 · 오늘 점수는 내일부터 보여요!'
+    +'<br>랭킹은 밤 12시 갱신<br>오늘 점수는 내일부터 보여요!'
     +((rk.points>=6000)?'<br>👑 왕관 장식 <b>'+Math.floor((rk.points-6000)/1000)+'개</b> '+'💎⭐'.repeat(Math.min(5,Math.floor((rk.points-6000)/1000)))+' (최고 계급 뒤 1,000점마다 1개)':'')
     +(((getRankData().honor||[]).length)?'<br>🏅 지난 시즌 명예 기록: '+getRankData().honor.map(h=>h.season+' 시즌 '+h.points+'점').join(' · '):'')
     +'</small>';
