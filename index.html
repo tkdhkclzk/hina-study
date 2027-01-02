@@ -1343,7 +1343,7 @@ function hasBadWord(text){
     return norms.some(n=>n&&wn.some(x=>x&&n.indexOf(x)>=0));
   });
 }
-function hasHinaWord(text){const low=String(text||'').toLowerCase().replace(/[^가-힣a-z0-9]/g,'');return low.indexOf('히나')>=0||low.indexOf('hina')>=0;}
+function hasHinaWord(text){const low=String(text||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').normalize('NFC').replace(/[^\p{L}\p{M}\p{N}]/gu,'');return ['히나','hina','ヒナ','ひな','希娜','希纳','ฮินะ','ฮีน่า','хина','хіна','هينا','هینا','ہینا','हीना','हिना','হিনা','ஹினா','హినా','ഹിന','הינה','χίνα','χινα','ჰინა','հինա','ហ៊ីណា','ຮິນາ','ဟီနာ','හිනා','ሂና','hína','hìna','hïna','hīna','hįna'].some(function(w){return low.indexOf(w)>=0;});}
 function isOperatorNick(nick){return ['히나툰','히나스터디','히나게임즈'].indexOf(normNick(nick))>=0;}
 function commentGateState(){
   const nick=lockedNick();
@@ -1625,7 +1625,7 @@ async function claimAttendance(){
     if(!nick){alert('닉네임을 입력해야 포인트를 받을 수 있어요!');if(topInp)topInp.focus();return;}
     if(!/^[가-힣a-zA-Z0-9]{2,12}$/.test(nick)){alert('닉네임은 한글·영어·숫자 2~12자로 적어 주세요. 띄어쓰기와 특수문자는 안 돼요!');if(topInp)topInp.focus();return;}
     const norm=normNick(nick);
-    if(['히나','hina','히나스터디','hinastudy','운영자','관리자','admin'].some(w=>norm.indexOf(w)>=0)){alert('운영자 닉네임이라 사용할 수 없어요. 다른 닉네임을 적어 주세요!');if(topInp)topInp.focus();return;}
+    if(['히나','hina','ヒナ','ひな','希娜','希纳','ฮินะ','ฮีน่า','хина','хіна','هينا','هینا','ہینا','हीना','हिना','হিনা','ஹினா','హినా','ഹിന','הינה','χίνα','χινα','ჰინა','հինա','ហ៊ីណា','ຮິນາ','ဟီနာ','හිනා','ሂና','hína','hìna','hïna','hīna','hįna','히나스터디','hinastudy','운영자','관리자','admin'].some(w=>norm.indexOf(w)>=0)){alert('운영자 닉네임이라 사용할 수 없어요. 다른 닉네임을 적어 주세요!');if(topInp)topInp.focus();return;}
     myNick=nick;
   }
   const st=markAttendance(myNick);
@@ -1641,7 +1641,7 @@ async function createTopNick(){
   if(!/^[가-힣a-zA-Z0-9]{2,12}$/.test(nick)){alert('닉네임은 한글·영어·숫자 2~12자로 적어 주세요. 띄어쓰기와 특수문자는 안 돼요!');if(inp)inp.focus();return;}
   const norm=normNick(nick),mine=normNick(lockedNick());
   if(mine&&mine!==norm){alert('닉네임은 시즌마다 한 사람당 1개만 만들 수 있어요!');return;}
-  if(mine!==norm&&['히나','hina','히나스터디','hinastudy','운영자','관리자','admin'].some(w=>norm.indexOf(w)>=0)){alert('운영자 닉네임이라 사용할 수 없어요. 다른 닉네임을 적어 주세요!');if(inp)inp.focus();return;}
+  if(mine!==norm&&['히나','hina','ヒナ','ひな','希娜','希纳','ฮินะ','ฮีน่า','хина','хіна','هينا','هینا','ہینا','हीना','हिना','হিনা','ஹினா','హినా','ഹിന','הינה','χίνα','χινα','ჰინა','հինա','ហ៊ីណា','ຮິນາ','ဟီနာ','හිනා','ሂና','hína','hìna','hïna','hīna','hįna','히나스터디','hinastudy','운영자','관리자','admin'].some(w=>norm.indexOf(w)>=0)){alert('운영자 닉네임이라 사용할 수 없어요. 다른 닉네임을 적어 주세요!');if(inp)inp.focus();return;}
   const btn=$('studyTopNickCreate');if(btn){btn.disabled=true;btn.textContent='확인 중…';}
   const ok=await autoSubmitRanking(nick);
   if(ok){alert('🎉 닉네임 만들었어요! 이제 포인트를 받을 수 있어요.');renderHome();}
@@ -1651,7 +1651,7 @@ async function claimResultNick(){
   const inp=$('resultNickInput');const nick=inp?(inp.value||'').trim():'';
   if(!/^[가-힣a-zA-Z0-9]{2,12}$/.test(nick)){alert('닉네임은 한글·영어·숫자 2~12자로 적어 주세요. 띄어쓰기와 특수문자는 안 돼요!');if(inp)inp.focus();return;}
   const norm=normNick(nick);
-  if(['히나','hina','히나스터디','hinastudy','운영자','관리자','admin'].some(w=>norm.indexOf(w)>=0)){alert('운영자 닉네임이라 사용할 수 없어요. 다른 닉네임을 적어 주세요!');return;}
+  if(['히나','hina','ヒナ','ひな','希娜','希纳','ฮินะ','ฮีน่า','хина','хіна','هينا','هینا','ہینا','हीना','हिना','হিনা','ஹினா','హినా','ഹിന','הינה','χίνα','χινα','ჰინა','հինա','ហ៊ីណា','ຮິນາ','ဟီနာ','හිනා','ሂና','hína','hìna','hïna','hīna','hįna','히나스터디','hinastudy','운영자','관리자','admin'].some(w=>norm.indexOf(w)>=0)){alert('운영자 닉네임이라 사용할 수 없어요. 다른 닉네임을 적어 주세요!');return;}
   const ok=await autoSubmitRanking(nick);
   if(ok){const box=$('resultNickClaim');if(box)box.innerHTML='<div style="text-align:center;font-weight:900;padding:10px">🎉 '+nick+'님, 포인트 받았어요! 오늘 랭킹에 바로 올라갔어요.</div>';renderHome();}
 }
@@ -1748,7 +1748,7 @@ function renderHome(){
     +(challengeInfo?'<br>👀 도전장 도착! 친구 기록: <b>'+challengeInfo.replace(/[<>&"]/g,'')+'</b>'+(friendRank?' · '+friendRank.replace(/[<>&"]/g,''):'')+' — 같은 문제로 이겨보세요!':friendRank?'<br>👀 도전한 친구 계급: <b>'+friendRank.replace(/[<>&"]/g,'')+'</b> — 이겨보세요!':'')+'</small>'
     +(st.count>0?('🔥 연속 출석 <b>'+st.count+'일</b>'):'🌱 출석체크를 누르면 연속 출석이 시작돼요!')
     +'<br><button type="button" class="hina3d-attend" onclick="claimAttendance()" '+(st.last===todayStr()?'disabled':'')+'><span class="hina3d-spark hina3d-s1">✦</span><span class="hina3d-spark hina3d-s2">✦</span><span class="hina3d-spark hina3d-s3">✦</span><svg class="hina3d-crown" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="hinaRedCrownStudy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fca5a5"/><stop offset="1" stop-color="#dc2626"/></linearGradient></defs><path d="M8 44L5 20l14 10L32 10l13 20 14-10-3 24z" fill="url(#hinaRedCrownStudy)" stroke="#7f1d1d" stroke-width="2" stroke-linejoin="round"/><rect x="8" y="44" width="48" height="9" rx="4" fill="#dc2626"/><circle cx="32" cy="34" r="6" fill="#ef4444" stroke="#7f1d1d" stroke-width="2"/><circle cx="17" cy="38" r="4" fill="#b91c1c"/><circle cx="47" cy="38" r="4" fill="#b91c1c"/></svg><span class="hina3d-txt">'+(st.last===todayStr()?'오늘 출석 완료! 내일 또 와줘':'출석체크하고 +30점 받기')+'</span></button>'
-    +(lockedNick()?'':'<br><span id="studyNickRow" style="display:flex;gap:8px;width:100%;box-sizing:border-box;margin-top:9px"><input id="studyTopNick" type="text" maxlength="12" oninput="previewPrevSeason(this.value)" onkeydown="if(event.key===\'Enter\')createTopNick()" placeholder="닉네임을 입력해야 포인트를 받을 수 있어요 (한글·영어·숫자 2~12자)" style="flex:1 1 auto;min-width:0;box-sizing:border-box;padding:12px;border-radius:12px;border:1.5px solid rgba(124,58,237,.4);font-size:15px;text-align:center;background:rgba(255,255,255,.92);color:#17233b"/><button type="button" id="studyTopNickCreate" onclick="createTopNick()" style="flex:0 0 auto;background:linear-gradient(90deg,#db2777,#9333ea);color:#fff;border:0;border-radius:12px;padding:12px 18px;font-weight:900;font-size:15px;cursor:pointer;white-space:nowrap">만들기</button></span>')
+    +(lockedNick()?'':'<br><span id="studyNickRow" style="display:flex;align-items:stretch;gap:8px;width:100%;height:48px;box-sizing:border-box;margin-top:9px"><input id="studyTopNick" type="text" maxlength="12" oninput="previewPrevSeason(this.value)" onkeydown="if(event.key===\'Enter\')createTopNick()" placeholder="닉네임을 입력해야 포인트를 받을 수 있어요 (한글·영어·숫자 2~12자)" style="flex:1 1 auto;min-width:0;height:48px;min-height:48px;max-height:48px;margin:0;box-sizing:border-box;padding:0 12px;line-height:1.2;vertical-align:top;border-radius:12px;border:1.5px solid rgba(124,58,237,.4);font-size:15px;text-align:center;background:rgba(255,255,255,.92);color:#17233b"/><button type="button" id="studyTopNickCreate" onclick="createTopNick()" style="flex:0 0 auto;height:48px;min-height:48px;max-height:48px;margin:0;box-sizing:border-box;background:linear-gradient(90deg,#db2777,#9333ea);color:#fff;border:0;border-radius:12px;padding:0 18px;line-height:1.2;vertical-align:top;font-weight:900;font-size:15px;cursor:pointer;white-space:nowrap">만들기</button></span>')
     +attendanceCalendar(st)
     +'<small>'+(st.last===todayStr()?'오늘 출석 완료! 내일도 이어가 보세요.':'')+(st.best>1?' (최고 기록 '+st.best+'일)':'')
     +'<br>🎟️ 힌트권 <b>'+(st.hints||0)+'장</b> · 퀴즈 하루 최대 200점'
