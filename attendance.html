@@ -543,6 +543,7 @@ function rankBadge(rank,size){
   ];
   var epTimer=null,epLeft=0,epCurrent=null;
   window.htStartEpisode=function(id){
+    if(!htRequireNick())return;
     epCurrent=EPISODES.filter(function(e){return e.id===id;})[0];
     window.open(epCurrent.url,'_blank');
     epLeft=60;
@@ -571,8 +572,14 @@ function rankBadge(rank,size){
   function htMyNick(){var n=state.rankNick||'';try{if(!n)n=localStorage.getItem('hinatoon_nick')||'';}catch(e){}return n;}
   function htRequireNick(){
     if(htMyNick())return true;
-    alert('닉네임을 먼저 설정해줘! 닉네임을 정해야 포인트를 받을 수 있어!');
     var inp=document.getElementById('htTopNick');
+    var nick=inp?(inp.value||'').trim():'';
+    if(nick&&/^[가-힣a-zA-Z0-9]{2,12}$/.test(nick)&&!['히나툰','hinatoon','운영자','관리자','admin'].some(function(w){return nick.replace(/\s+/g,'').toLowerCase().indexOf(w)>=0;})){
+      state.rankNick=nick;state.rankNickSeason=seasonKey();save(state);
+      try{localStorage.setItem('hinatoon_nick',nick);localStorage.setItem('hinatoon_nick_season',seasonKey());}catch(e){}
+      return true;
+    }
+    alert('닉네임을 입력해야 포인트를 받을 수 있어');
     if(inp){inp.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){inp.focus();},400);}
     return false;
   }
